@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Message
+import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
@@ -63,12 +64,14 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.File
+import java.security.MessageDigest
 
 class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val LOCAL_APP_HOST = "appassets.androidplatform.net"
         private const val LOCAL_APP_URL = "https://appassets.androidplatform.net/index.html"
+        private const val EXPECTED_SIGNING_SHA1 = "7578393fef03a61e20e3f11011b7367cdbb27c85"
     }
 
     private lateinit var rootContainer: FrameLayout
@@ -341,11 +344,116 @@ class MainActivity : AppCompatActivity() {
                 false
             }
         }
+
+        @JavascriptInterface
+        fun getDeviceInfo(): String {
+            return try {
+                val appVer = try {
+                    packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0"
+                } catch (_: Exception) {
+                    "1.0.0"
+                }
+                JSONObject().apply {
+                    put("brand", Build.BRAND ?: "")
+                    put("model", Build.MODEL ?: "")
+                    put("manufacturer", Build.MANUFACTURER ?: "")
+                    put("androidVersion", Build.VERSION.RELEASE ?: "")
+                    put("sdkInt", Build.VERSION.SDK_INT)
+                    put("appVersion", appVer)
+                }.toString()
+            } catch (_: Exception) {
+                "{}"
+            }
+        }
+
+        @JavascriptInterface
+        fun getPermissionsStatus(): String {
+            val notifGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                ContextCompat.checkSelfPermission(
+                    this@MainActivity,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+            } else {
+                true
+            }
+            val installGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                packageManager.canRequestPackageInstalls()
+            } else {
+                true
+            }
+            return JSONObject().apply {
+                put("notifications", notifGranted)
+                put("installPackages", installGranted)
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun requestAllPermissions() {
+            runOnUiThread {
+                requestNotificationPermissionIfNeeded()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+                    try {
+                        val intent = Intent(
+                            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:$packageName")
+                        )
+                        startActivity(intent)
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun setDarkStatusBar(isDark: Boolean) {
+            runOnUiThread {
+                val controller = WindowInsetsControllerCompat(window, window.decorView)
+                controller.isAppearanceLightStatusBars = !isDark
+                controller.isAppearanceLightNavigationBars = !isDark
+            }
+        }
+    }
+
+    private fun verifyApkSignature(): Boolean {
+        return try {
+            val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                val info = packageManager.getPackageInfo(
+                    packageName,
+                    PackageManager.GET_SIGNING_CERTIFICATES
+                )
+                info.signingInfo?.apkContentsSigners ?: emptyArray()
+            } else {
+                @Suppress("DEPRECATION")
+                val info = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
+                @Suppress("DEPRECATION")
+                info.signatures ?: emptyArray()
+            }
+            val md = MessageDigest.getInstance("SHA-1")
+            signatures.any { sig ->
+                val digest = md.digest(sig.toByteArray())
+                val hex = digest.joinToString("") { "%02x".format(it) }
+                hex.equals(EXPECTED_SIGNING_SHA1, ignoreCase = true)
+            }
+        } catch (_: Exception) {
+            true
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Reverse-engineering & repackaging tamper protection
+        WebView.setWebContentsDebuggingEnabled(false)
+        if (!verifyApkSignature()) {
+            Toast.makeText(
+                this,
+                "App integrity check failed. Please install the official JK Store APK.",
+                Toast.LENGTH_LONG
+            ).show()
+            finish()
+            return
+        }
 
         configureEdgeToEdgeDisplay()
         setContentView(R.layout.activity_main)
@@ -425,6 +533,13 @@ class MainActivity : AppCompatActivity() {
         if (::webView.isInitialized) {
             injectSafeAreaCss()
             webView.evaluateJavascript("window.__jkOnAppResume && window.__jkOnAppResume();", null)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (::webView.isInitialized) {
+            webView.evaluateJavascript("window.__jkOnAppBackground && window.__jkOnAppBackground();", null)
         }
     }
 
