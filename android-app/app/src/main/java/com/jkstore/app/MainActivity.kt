@@ -11,6 +11,10 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -54,7 +58,6 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.lifecycle.lifecycleScope
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import androidx.webkit.WebViewAssetLoader
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -76,12 +79,14 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var rootContainer: FrameLayout
     private lateinit var webView: WebView
-    private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var progressBar: ProgressBar
     private lateinit var splashOverlay: LinearLayout
     private lateinit var offlineContainer: LinearLayout
     private lateinit var retryButton: Button
     private lateinit var assetLoader: WebViewAssetLoader
+    private var connectivityManager: ConnectivityManager? = null
+    private var networkCallbackRegistered: Boolean = false
+    private var googleSignInBusy: Boolean = false
 
     private var authDialog: Dialog? = null
     private var authPopupWebView: WebView? = null
@@ -92,6 +97,23 @@ class MainActivity : AppCompatActivity() {
     private var safeBottomDp: Int = 0
     private var safeLeftDp: Int = 0
     private var safeRightDp: Int = 0
+
+    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            dispatchNetworkState(true)
+        }
+
+        override fun onLost(network: Network) {
+            dispatchNetworkState(isNetworkConnected())
+        }
+
+        override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+            val connected = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                (Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
+            dispatchNetworkState(connected)
+        }
+    }
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -149,12 +171,50 @@ class MainActivity : AppCompatActivity() {
         return ""
     }
 
+    private fun isNetworkConnected(): Boolean {
+        return try {
+            val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                ?: return true
+            val network = cm.activeNetwork ?: return false
+            val caps = cm.getNetworkCapabilities(network) ?: return false
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        } catch (_: Exception) {
+            true
+        }
+    }
+
+    private fun dispatchNetworkState(online: Boolean) {
+        if (!::webView.isInitialized) return
+        runOnUiThread {
+            webView.evaluateJavascript(
+                "window.__jkOnNetworkChange && window.__jkOnNetworkChange($online);",
+                null
+            )
+        }
+    }
+
+    private fun registerLiveNetworkMonitor() {
+        try {
+            val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
+            connectivityManager = cm
+            val req = NetworkRequest.Builder()
+                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .build()
+            cm.registerNetworkCallback(req, networkCallback)
+            networkCallbackRegistered = true
+        } catch (_: Exception) {
+            networkCallbackRegistered = false
+        }
+    }
+
     private fun dispatchNativeAuthResult(
         ok: Boolean,
         idToken: String?,
         code: String?,
         message: String?
     ) {
+        googleSignInBusy = false
         val payload = JSONObject().apply {
             put("ok", ok)
             if (idToken != null) put("idToken", idToken)
@@ -170,6 +230,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startNativeGoogleSignIn() {
+        if (googleSignInBusy) return
+        if (!isNetworkConnected()) {
+            dispatchNativeAuthResult(false, null, "NETWORK_ERROR", "No internet connection.")
+            return
+        }
         val clientId = resolveWebClientId()
         if (clientId.isEmpty()) {
             dispatchNativeAuthResult(
@@ -181,6 +246,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
+        googleSignInBusy = true
         lifecycleScope.launch {
             try {
                 val credentialManager = CredentialManager.create(this@MainActivity)
@@ -223,7 +289,21 @@ class MainActivity : AppCompatActivity() {
                 .requestEmail()
                 .build()
             val client = GoogleSignIn.getClient(this, gso)
-            client.signOut().addOnCompleteListener {
+            val existingAccount = GoogleSignIn.getLastSignedInAccount(this)
+            if (existingAccount != null) {
+                client.signOut().addOnCompleteListener {
+                    try {
+                        legacyGoogleSignInLauncher.launch(client.signInIntent)
+                    } catch (e: Exception) {
+                        dispatchNativeAuthResult(
+                            false,
+                            null,
+                            "UNAVAILABLE",
+                            e.message ?: "Google Sign-In unavailable."
+                        )
+                    }
+                }
+            } else {
                 legacyGoogleSignInLauncher.launch(client.signInIntent)
             }
         } catch (e: Exception) {
@@ -241,6 +321,28 @@ class MainActivity : AppCompatActivity() {
         fun isAndroidApp(): Boolean = true
 
         @JavascriptInterface
+        fun isNetworkAvailable(): Boolean = isNetworkConnected()
+
+        @JavascriptInterface
+        fun openNetworkSettings() {
+            runOnUiThread {
+                try {
+                    val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
+                    } else {
+                        Intent(Settings.ACTION_WIRELESS_SETTINGS)
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                    try {
+                        startActivity(Intent(Settings.ACTION_SETTINGS))
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
         fun hasNativeGoogleSignIn(): Boolean = resolveWebClientId().isNotEmpty()
 
         @JavascriptInterface
@@ -254,6 +356,11 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun nativeSignOut() {
             runOnUiThread {
+                googleSignInBusy = false
+                try {
+                    CookieManager.getInstance().flush()
+                } catch (_: Exception) {
+                }
                 lifecycleScope.launch {
                     try {
                         CredentialManager.create(this@MainActivity)
@@ -460,7 +567,6 @@ class MainActivity : AppCompatActivity() {
 
         rootContainer = findViewById(R.id.rootContainer)
         webView = findViewById(R.id.webView)
-        swipeRefresh = findViewById(R.id.swipeRefresh)
         progressBar = findViewById(R.id.progressBar)
         splashOverlay = findViewById(R.id.splashOverlay)
         offlineContainer = findViewById(R.id.offlineContainer)
@@ -475,18 +581,8 @@ class MainActivity : AppCompatActivity() {
 
         requestNotificationPermissionIfNeeded()
         registerApkDownloadReceiver()
+        registerLiveNetworkMonitor()
         configureWebView()
-
-        swipeRefresh.setColorSchemeColors(ContextCompat.getColor(this, R.color.jk_emerald))
-        swipeRefresh.setOnRefreshListener {
-            offlineContainer.visibility = View.GONE
-            webView.visibility = View.VISIBLE
-            webView.reload()
-        }
-
-        swipeRefresh.setOnChildScrollUpCallback { _, _ ->
-            webView.scrollY > 0
-        }
 
         retryButton.setOnClickListener {
             offlineContainer.visibility = View.GONE
@@ -532,6 +628,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         if (::webView.isInitialized) {
             injectSafeAreaCss()
+            dispatchNetworkState(isNetworkConnected())
             webView.evaluateJavascript("window.__jkOnAppResume && window.__jkOnAppResume();", null)
         }
     }
@@ -788,8 +885,8 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
-                swipeRefresh.isRefreshing = false
                 injectSafeAreaCss()
+                dispatchNetworkState(isNetworkConnected())
                 hideSplashOverlay()
             }
 
@@ -829,7 +926,6 @@ class MainActivity : AppCompatActivity() {
                 error: WebResourceError?
             ) {
                 if (request?.isForMainFrame == true) {
-                    swipeRefresh.isRefreshing = false
                     hideSplashOverlay()
                     val urlStr = request.url?.toString() ?: ""
                     if (!urlStr.startsWith("https://$LOCAL_APP_HOST")) {
@@ -930,6 +1026,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         closeAuthPopup()
+        if (networkCallbackRegistered) {
+            try {
+                connectivityManager?.unregisterNetworkCallback(networkCallback)
+            } catch (_: Exception) {
+            }
+            networkCallbackRegistered = false
+        }
         try {
             unregisterReceiver(downloadCompleteReceiver)
         } catch (_: Exception) {
