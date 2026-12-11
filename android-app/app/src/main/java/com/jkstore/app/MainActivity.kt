@@ -2,6 +2,7 @@ package com.jkstore.app
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Dialog
 import android.app.DownloadManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -14,10 +15,14 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.Message
+import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.DownloadListener
+import android.webkit.JavascriptInterface
 import android.webkit.URLUtil
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -41,8 +46,22 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.credentials.ClearCredentialStateRequest
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.lifecycle.lifecycleScope
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import androidx.webkit.WebViewAssetLoader
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.launch
+import org.json.JSONObject
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
@@ -56,15 +75,48 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var progressBar: ProgressBar
+    private lateinit var splashOverlay: LinearLayout
     private lateinit var offlineContainer: LinearLayout
     private lateinit var retryButton: Button
     private lateinit var assetLoader: WebViewAssetLoader
 
+    private var authDialog: Dialog? = null
+    private var authPopupWebView: WebView? = null
     private var pendingApkDownloadId: Long = -1L
     private var pendingApkFileName: String? = null
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    @Suppress("DEPRECATION")
+    private val legacyGoogleSignInLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            try {
+                val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+                val account = task.getResult(ApiException::class.java)
+                val token = account?.idToken
+                if (!token.isNullOrBlank()) {
+                    dispatchNativeAuthResult(true, token, null, null)
+                } else {
+                    dispatchNativeAuthResult(
+                        false,
+                        null,
+                        "NO_TOKEN",
+                        "Could not retrieve Google ID token."
+                    )
+                }
+            } catch (e: ApiException) {
+                val code = when (e.statusCode) {
+                    12501 -> "CANCELLED"
+                    10 -> "DEVELOPER_ERROR"
+                    7 -> "NETWORK_ERROR"
+                    else -> "GMS_${e.statusCode}"
+                }
+                dispatchNativeAuthResult(false, null, code, e.message ?: "Google Sign-In failed.")
+            } catch (e: Exception) {
+                dispatchNativeAuthResult(false, null, "FAILED", e.message ?: "Google Sign-In failed.")
+            }
+        }
 
     private val downloadCompleteReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -75,6 +127,150 @@ class MainActivity : AppCompatActivity() {
                 }
                 pendingApkDownloadId = -1L
                 pendingApkFileName = null
+            }
+        }
+    }
+
+    private fun resolveWebClientId(): String {
+        val configured = getString(R.string.jk_web_client_id).trim()
+        if (configured.isNotEmpty()) return configured
+        val defaultResId = resources.getIdentifier("default_web_client_id", "string", packageName)
+        if (defaultResId != 0) {
+            return getString(defaultResId).trim()
+        }
+        return ""
+    }
+
+    private fun dispatchNativeAuthResult(
+        ok: Boolean,
+        idToken: String?,
+        code: String?,
+        message: String?
+    ) {
+        val payload = JSONObject().apply {
+            put("ok", ok)
+            if (idToken != null) put("idToken", idToken)
+            if (code != null) put("code", code)
+            if (message != null) put("message", message)
+        }.toString()
+        runOnUiThread {
+            webView.evaluateJavascript(
+                "window.__jkNativeGoogleAuthResult && window.__jkNativeGoogleAuthResult($payload);",
+                null
+            )
+        }
+    }
+
+    private fun startNativeGoogleSignIn() {
+        val clientId = resolveWebClientId()
+        if (clientId.isEmpty()) {
+            dispatchNativeAuthResult(
+                false,
+                null,
+                "MISSING_CONFIG",
+                "Android Google Sign-In needs google-services.json or Web Client ID."
+            )
+            return
+        }
+
+        lifecycleScope.launch {
+            try {
+                val credentialManager = CredentialManager.create(this@MainActivity)
+                val googleIdOption = GetGoogleIdOption.Builder()
+                    .setFilterByAuthorizedAccounts(false)
+                    .setServerClientId(clientId)
+                    .setAutoSelectEnabled(false)
+                    .build()
+                val request = GetCredentialRequest.Builder()
+                    .addCredentialOption(googleIdOption)
+                    .build()
+                val result = credentialManager.getCredential(
+                    request = request,
+                    context = this@MainActivity
+                )
+                val credential = result.credential
+                if (credential is CustomCredential &&
+                    credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                ) {
+                    val googleCred = GoogleIdTokenCredential.createFrom(credential.data)
+                    dispatchNativeAuthResult(true, googleCred.idToken, null, null)
+                } else {
+                    launchLegacyGoogleSignIn(clientId)
+                }
+            } catch (_: GetCredentialCancellationException) {
+                dispatchNativeAuthResult(false, null, "CANCELLED", "Sign-in cancelled.")
+            } catch (_: GetCredentialException) {
+                launchLegacyGoogleSignIn(clientId)
+            } catch (_: Exception) {
+                launchLegacyGoogleSignIn(clientId)
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun launchLegacyGoogleSignIn(clientId: String) {
+        try {
+            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(clientId)
+                .requestEmail()
+                .build()
+            val client = GoogleSignIn.getClient(this, gso)
+            client.signOut().addOnCompleteListener {
+                legacyGoogleSignInLauncher.launch(client.signInIntent)
+            }
+        } catch (e: Exception) {
+            dispatchNativeAuthResult(
+                false,
+                null,
+                "UNAVAILABLE",
+                e.message ?: "Google Sign-In unavailable."
+            )
+        }
+    }
+
+    private inner class NativeAppBridge {
+        @JavascriptInterface
+        fun isAndroidApp(): Boolean = true
+
+        @JavascriptInterface
+        fun hasNativeGoogleSignIn(): Boolean = resolveWebClientId().isNotEmpty()
+
+        @JavascriptInterface
+        fun startGoogleSignIn() {
+            runOnUiThread {
+                startNativeGoogleSignIn()
+            }
+        }
+
+        @Suppress("DEPRECATION")
+        @JavascriptInterface
+        fun nativeSignOut() {
+            runOnUiThread {
+                lifecycleScope.launch {
+                    try {
+                        CredentialManager.create(this@MainActivity)
+                            .clearCredentialState(ClearCredentialStateRequest())
+                    } catch (_: Exception) {
+                    }
+                }
+                try {
+                    val clientId = resolveWebClientId()
+                    if (clientId.isNotEmpty()) {
+                        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                            .requestIdToken(clientId)
+                            .requestEmail()
+                            .build()
+                        GoogleSignIn.getClient(this@MainActivity, gso).signOut()
+                    }
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun hapticTap() {
+            runOnUiThread {
+                webView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
             }
         }
     }
@@ -90,12 +286,12 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         swipeRefresh = findViewById(R.id.swipeRefresh)
         progressBar = findViewById(R.id.progressBar)
+        splashOverlay = findViewById(R.id.splashOverlay)
         offlineContainer = findViewById(R.id.offlineContainer)
         retryButton = findViewById(R.id.retryButton)
 
         applyResponsiveSystemInsets()
 
-        // Serve bundled JK Store web app directly from APK assets (Zero 404 Page Not Found)
         assetLoader = WebViewAssetLoader.Builder()
             .setDomain(LOCAL_APP_HOST)
             .addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -112,7 +308,6 @@ class MainActivity : AppCompatActivity() {
             webView.reload()
         }
 
-        // Only allow pull-to-refresh when WebView is scrolled all the way to the top
         swipeRefresh.setOnChildScrollUpCallback { _, _ ->
             webView.scrollY > 0
         }
@@ -125,7 +320,9 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) {
+                if (authDialog?.isShowing == true) {
+                    closeAuthPopup()
+                } else if (webView.canGoBack()) {
                     webView.goBack()
                 } else {
                     finish()
@@ -172,6 +369,36 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(rootContainer)
     }
 
+    private fun cleanChromeUserAgent(defaultUa: String): String {
+        return defaultUa
+            .replace("; wv)", ")")
+            .replace("; wv;", ";")
+            .replace("Version/4.0 ", "")
+    }
+
+    private fun isTrustedAuthHost(host: String): Boolean {
+        val h = host.lowercase()
+        return h == LOCAL_APP_HOST ||
+            h == "accounts.google.com" ||
+            h == "accounts.youtube.com" ||
+            h.endsWith(".firebaseapp.com") ||
+            h.endsWith(".google.com") ||
+            h.endsWith(".gstatic.com") ||
+            h.endsWith(".googleapis.com")
+    }
+
+    private fun hideSplashOverlay() {
+        if (splashOverlay.visibility == View.VISIBLE) {
+            splashOverlay.animate()
+                .alpha(0f)
+                .setDuration(220L)
+                .withEndAction {
+                    splashOverlay.visibility = View.GONE
+                }
+                .start()
+        }
+    }
+
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -207,12 +434,15 @@ class MainActivity : AppCompatActivity() {
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-        settings.setSupportMultipleWindows(false)
+        settings.setSupportMultipleWindows(true)
+        settings.javaScriptCanOpenWindowsAutomatically = true
         settings.cacheMode = WebSettings.LOAD_DEFAULT
+        settings.userAgentString = cleanChromeUserAgent(settings.userAgentString)
 
         webView.overScrollMode = View.OVER_SCROLL_NEVER
         webView.isVerticalScrollBarEnabled = false
         webView.isHorizontalScrollBarEnabled = false
+        webView.addJavascriptInterface(NativeAppBridge(), "JKStoreNative")
 
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
@@ -220,7 +450,88 @@ class MainActivity : AppCompatActivity() {
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
-                progressBar.visibility = if (newProgress in 1..99) View.VISIBLE else View.GONE
+                progressBar.visibility = if (newProgress in 1..99 && splashOverlay.visibility != View.VISIBLE) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+            }
+
+            override fun onCreateWindow(
+                view: WebView?,
+                isDialog: Boolean,
+                isUserGesture: Boolean,
+                resultMsg: Message?
+            ): Boolean {
+                val transport = resultMsg?.obj as? WebView.WebViewTransport ?: return false
+                closeAuthPopup()
+
+                val popupWebView = WebView(this@MainActivity).apply {
+                    layoutParams = ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+                    this.settings.javaScriptEnabled = true
+                    this.settings.domStorageEnabled = true
+                    this.settings.databaseEnabled = true
+                    this.settings.allowFileAccess = false
+                    this.settings.allowContentAccess = false
+                    this.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                    this.settings.setSupportMultipleWindows(false)
+                    this.settings.userAgentString = cleanChromeUserAgent(this.settings.userAgentString)
+                }
+
+                CookieManager.getInstance().setAcceptCookie(true)
+                CookieManager.getInstance().setAcceptThirdPartyCookies(popupWebView, true)
+
+                popupWebView.webChromeClient = object : WebChromeClient() {
+                    override fun onCloseWindow(window: WebView?) {
+                        closeAuthPopup()
+                    }
+                }
+
+                popupWebView.webViewClient = object : WebViewClient() {
+                    override fun shouldInterceptRequest(
+                        v: WebView?,
+                        request: WebResourceRequest?
+                    ): WebResourceResponse? {
+                        val uri = request?.url ?: return null
+                        if (uri.host.equals(LOCAL_APP_HOST, ignoreCase = true)) {
+                            return assetLoader.shouldInterceptRequest(uri)
+                        }
+                        return super.shouldInterceptRequest(v, request)
+                    }
+
+                    override fun shouldOverrideUrlLoading(
+                        v: WebView?,
+                        request: WebResourceRequest?
+                    ): Boolean {
+                        val uri = request?.url ?: return false
+                        val scheme = uri.scheme?.lowercase() ?: return true
+                        if (scheme != "https") return true
+                        val host = uri.host?.lowercase() ?: return true
+                        if (isTrustedAuthHost(host)) {
+                            return false
+                        }
+                        return true
+                    }
+                }
+
+                val dialog = Dialog(this@MainActivity, android.R.style.Theme_DeviceDefault_Light_NoActionBar_Fullscreen)
+                dialog.setContentView(popupWebView)
+                dialog.setOnCancelListener { closeAuthPopup() }
+                dialog.show()
+
+                authPopupWebView = popupWebView
+                authDialog = dialog
+
+                transport.webView = popupWebView
+                resultMsg.sendToTarget()
+                return true
+            }
+
+            override fun onCloseWindow(window: WebView?) {
+                closeAuthPopup()
             }
         }
 
@@ -235,7 +546,6 @@ class MainActivity : AppCompatActivity() {
                     if (assetResponse != null) {
                         return assetResponse
                     }
-                    // SPA route fallback to index.html so no route ever shows 404
                     if (request.isForMainFrame) {
                         return assetLoader.shouldInterceptRequest(Uri.parse(LOCAL_APP_URL))
                     }
@@ -250,6 +560,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 swipeRefresh.isRefreshing = false
+                hideSplashOverlay()
             }
 
             override fun shouldOverrideUrlLoading(
@@ -263,18 +574,16 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 val host = uri.host?.lowercase() ?: return true
-                if (host == LOCAL_APP_HOST) {
+                if (isTrustedAuthHost(host)) {
                     return false
                 }
 
-                // Direct APK/binary links should download seamlessly
                 val pathLower = uri.path?.lowercase() ?: ""
                 if (pathLower.endsWith(".apk") || pathLower.endsWith(".zip")) {
                     startSecureDownload(uri.toString(), webView.settings.userAgentString, "", "application/vnd.android.package-archive")
                     return true
                 }
 
-                // Open external pages & OAuth sign-in cleanly in Chrome Custom Tabs
                 try {
                     val customTabs = CustomTabsIntent.Builder().setShowTitle(true).build()
                     customTabs.launchUrl(this@MainActivity, uri)
@@ -291,6 +600,7 @@ class MainActivity : AppCompatActivity() {
             ) {
                 if (request?.isForMainFrame == true) {
                     swipeRefresh.isRefreshing = false
+                    hideSplashOverlay()
                     val urlStr = request.url?.toString() ?: ""
                     if (!urlStr.startsWith("https://$LOCAL_APP_HOST")) {
                         webView.loadUrl(LOCAL_APP_URL)
@@ -309,6 +619,21 @@ class MainActivity : AppCompatActivity() {
             }
             startSecureDownload(url, userAgent, contentDisposition, mimeType)
         })
+    }
+
+    private fun closeAuthPopup() {
+        try {
+            authPopupWebView?.destroy()
+        } catch (_: Exception) {
+        }
+        authPopupWebView = null
+        try {
+            if (authDialog?.isShowing == true) {
+                authDialog?.dismiss()
+            }
+        } catch (_: Exception) {
+        }
+        authDialog = null
     }
 
     private fun startSecureDownload(
@@ -374,6 +699,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        closeAuthPopup()
         try {
             unregisterReceiver(downloadCompleteReceiver)
         } catch (_: Exception) {

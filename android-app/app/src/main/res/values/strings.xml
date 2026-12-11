@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">JK Store</string>
+    <string name="jk_web_client_id" translatable="false">155987526925-oepkvnmc3qh8nbkfpr04uprq8p6f9350.apps.googleusercontent.com</string>
     <string name="offline_title">Connection unavailable</string>
     <string name="offline_message">Please check your internet connection and try again.</string>
     <string name="retry_button">Retry</string>

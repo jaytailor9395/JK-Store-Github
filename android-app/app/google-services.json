@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "155987526925",
+    "project_id": "jk-store-github",
+    "storage_bucket": "jk-store-github.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:155987526925:android:6b0ad7b07276586a0b9c44",
+        "android_client_info": {
+          "package_name": "com.jkstore.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "155987526925-t2hdqpid6hmmab1rb0gkhqtvjh2td25t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jkstore.app",
+            "certificate_hash": "1e22fc693b88cd65c2701c5350905b04a4066873"
+          }
+        },
+        {
+          "client_id": "155987526925-oepkvnmc3qh8nbkfpr04uprq8p6f9350.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-Kz7hNuvMk8PTNCrypM2ZRgUQStInIeI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "155987526925-oepkvnmc3qh8nbkfpr04uprq8p6f9350.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
