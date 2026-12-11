@@ -12,11 +12,24 @@ android {
         applicationId = "com.jkstore.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 11
-        versionName = "1.0.3"
+        versionCode = 150
+        versionName = "1.0.4"
         vectorDrawables.useSupportLibrary = true
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            val fixedKeystore = file("jkstore-signing.p12")
+            if (fixedKeystore.exists()) {
+                storeFile = fixedKeystore
+                storeType = "PKCS12"
+                storePassword = "android"
+                keyAlias = "jkstorekey"
+                keyPassword = "android"
+            }
+        }
     }
 
     buildTypes {
@@ -30,6 +43,7 @@ android {
         }
         debug {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

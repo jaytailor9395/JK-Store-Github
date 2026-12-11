@@ -1,0 +1,3705 @@
+import { A as normalizeGitHubUrl, B as Download, C as uploadFileToGitHub, D as formatTimestamp, E as formatDownloads, F as Search, G as __toESM, H as Bell, I as RefreshCw, L as Pencil, M as Wrench, N as Trash2, O as getAverageRating, P as Star, R as Package, S as uploadBinaryToGitHubRelease, T as formatBytes, U as createLucideIcon, V as Check, W as require_react, _ as setUserDisabledStatus, a as createAppListing, b as toggleReviewVisibility, c as deleteAppListing, d as deleteUserReview, f as fetchAppReviews, g as saveStoreConfig, h as pushAppVersionUpdate, i as browseGitHubRepo, j as X, k as isAdminEmail, l as deletePushNotification, m as fetchGitHubServerStatus, n as MaintenanceView, o as createPushNotification, p as fetchGitHubReleases, r as require_jsx_runtime, s as createStoreRelease, t as AppIcon, u as deleteStoreRelease, v as subscribeToAllUsers, w as APP_CATEGORIES, x as updateAppListing, y as toggleNotificationActive, z as LoaderCircle } from "./index-Bmg3S5Vq.js";
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronRight = createLucideIcon("chevron-right", [["path", {
+	d: "m9 18 6-6-6-6",
+	key: "mthhwq"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleArrowUp = createLucideIcon("circle-arrow-up", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "m16 12-4-4-4 4",
+		key: "177agl"
+	}],
+	["path", {
+		d: "M12 16V8",
+		key: "1sbj14"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Copy = createLucideIcon("copy", [["rect", {
+	width: "14",
+	height: "14",
+	x: "8",
+	y: "8",
+	rx: "2",
+	ry: "2",
+	key: "17jyea"
+}], ["path", {
+	d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
+	key: "zix9uf"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var EyeOff = createLucideIcon("eye-off", [
+	["path", {
+		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+		key: "ct8e1f"
+	}],
+	["path", {
+		d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+		key: "151rxh"
+	}],
+	["path", {
+		d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+		key: "13bj9a"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Eye = createLucideIcon("eye", [["path", {
+	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+	key: "1nclc0"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "3",
+	key: "1v7zrd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileCode2 = createLucideIcon("file-code-2", [
+	["path", {
+		d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4",
+		key: "1pf5j1"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "m5 12-3 3 3 3",
+		key: "oke12k"
+	}],
+	["path", {
+		d: "m9 18 3-3-3-3",
+		key: "112psh"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FolderGit2 = createLucideIcon("folder-git-2", [
+	["path", {
+		d: "M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5",
+		key: "1w6njk"
+	}],
+	["circle", {
+		cx: "13",
+		cy: "12",
+		r: "2",
+		key: "1j92g6"
+	}],
+	["path", {
+		d: "M18 19c-2.8 0-5-2.2-5-5v8",
+		key: "pkpw2h"
+	}],
+	["circle", {
+		cx: "20",
+		cy: "19",
+		r: "2",
+		key: "1obnsp"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Folder = createLucideIcon("folder", [["path", {
+	d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+	key: "1kt360"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var GitBranch = createLucideIcon("git-branch", [
+	["line", {
+		x1: "6",
+		x2: "6",
+		y1: "3",
+		y2: "15",
+		key: "17qcm7"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "6",
+		r: "3",
+		key: "1h7g24"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}],
+	["path", {
+		d: "M18 9a9 9 0 0 1-9 9",
+		key: "n2h4wq"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Image = createLucideIcon("image", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		ry: "2",
+		key: "1m3agn"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "9",
+		r: "2",
+		key: "af1f0g"
+	}],
+	["path", {
+		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+		key: "1xmnt7"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LayoutDashboard = createLucideIcon("layout-dashboard", [
+	["rect", {
+		width: "7",
+		height: "9",
+		x: "3",
+		y: "3",
+		rx: "1",
+		key: "10lvy0"
+	}],
+	["rect", {
+		width: "7",
+		height: "5",
+		x: "14",
+		y: "3",
+		rx: "1",
+		key: "16une8"
+	}],
+	["rect", {
+		width: "7",
+		height: "9",
+		x: "14",
+		y: "12",
+		rx: "1",
+		key: "1hutg5"
+	}],
+	["rect", {
+		width: "7",
+		height: "5",
+		x: "3",
+		y: "16",
+		rx: "1",
+		key: "ldoo1y"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquare = createLucideIcon("message-square", [["path", {
+	d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+	key: "18887p"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Rocket = createLucideIcon("rocket", [
+	["path", {
+		d: "M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z",
+		key: "m3kijz"
+	}],
+	["path", {
+		d: "m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z",
+		key: "1fmvmk"
+	}],
+	["path", {
+		d: "M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0",
+		key: "1f8sc4"
+	}],
+	["path", {
+		d: "M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5",
+		key: "qeys4"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Send = createLucideIcon("send", [["path", {
+	d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+	key: "1ffxy3"
+}], ["path", {
+	d: "m21.854 2.147-10.94 10.939",
+	key: "12cjpa"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Smartphone = createLucideIcon("smartphone", [["rect", {
+	width: "14",
+	height: "20",
+	x: "5",
+	y: "2",
+	rx: "2",
+	ry: "2",
+	key: "1yt0o3"
+}], ["path", {
+	d: "M12 18h.01",
+	key: "mhygvu"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Upload = createLucideIcon("upload", [
+	["path", {
+		d: "M12 3v12",
+		key: "1x0j5s"
+	}],
+	["path", {
+		d: "m17 8-5-5-5 5",
+		key: "7q97r8"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserCheck = createLucideIcon("user-check", [
+	["path", {
+		d: "m16 11 2 2 4-4",
+		key: "9rsbq5"
+	}],
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserX = createLucideIcon("user-x", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}],
+	["line", {
+		x1: "17",
+		x2: "22",
+		y1: "8",
+		y2: "13",
+		key: "3nzzx3"
+	}],
+	["line", {
+		x1: "22",
+		x2: "17",
+		y1: "8",
+		y2: "13",
+		key: "1swrse"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+// src/components/GitHubAssetPickerModal.tsx
+var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
+var import_jsx_runtime = require_jsx_runtime();
+function GitHubAssetPickerModal({ open, mode, defaultOwner, defaultRepo, defaultBranch, defaultPath = "", title, onClose, onPick }) {
+	const [owner, setOwner] = (0, import_react.useState)(defaultOwner);
+	const [repo, setRepo] = (0, import_react.useState)(defaultRepo);
+	const [branch, setBranch] = (0, import_react.useState)(defaultBranch || "main");
+	const [activeTab, setActiveTab] = (0, import_react.useState)(mode);
+	const [currentPath, setCurrentPath] = (0, import_react.useState)(defaultPath);
+	const [items, setItems] = (0, import_react.useState)([]);
+	const [releases, setReleases] = (0, import_react.useState)([]);
+	const [loading, setLoading] = (0, import_react.useState)(false);
+	const [error, setError] = (0, import_react.useState)("");
+	(0, import_react.useEffect)(() => {
+		if (!open) return;
+		setOwner(defaultOwner);
+		setRepo(defaultRepo);
+		setBranch(defaultBranch || "main");
+		setActiveTab(mode);
+		setCurrentPath(defaultPath);
+		setError("");
+		if (defaultOwner && defaultRepo) {
+			if (mode === "repo-files") loadFolder(defaultOwner, defaultRepo, defaultPath, defaultBranch || "main");
+			else loadReleases(defaultOwner, defaultRepo);
+		}
+	}, [
+		open,
+		mode,
+		defaultOwner,
+		defaultRepo,
+		defaultBranch,
+		defaultPath
+	]);
+	async function loadFolder(o, r, p, b) {
+		if (!o.trim() || !r.trim()) {
+			setError("Enter both GitHub owner and repository name.");
+			return;
+		}
+		setLoading(true);
+		setError("");
+		try {
+			const data = await browseGitHubRepo(o.trim(), r.trim(), p, b.trim() || "main");
+			setItems(data.items);
+			setCurrentPath(data.path);
+		} catch (err) {
+			setItems([]);
+			setError(err instanceof Error ? err.message : "Failed to load GitHub files.");
+		} finally {
+			setLoading(false);
+		}
+	}
+	async function loadReleases(o, r) {
+		if (!o.trim() || !r.trim()) {
+			setError("Enter both GitHub owner and repository name.");
+			return;
+		}
+		setLoading(true);
+		setError("");
+		try {
+			const data = await fetchGitHubReleases(o.trim(), r.trim());
+			setReleases(data.releases);
+			if (data.releases.length === 0) setError("No public GitHub Releases found for this repository.");
+		} catch (err) {
+			setReleases([]);
+			setError(err instanceof Error ? err.message : "Failed to load GitHub releases.");
+		} finally {
+			setLoading(false);
+		}
+	}
+	function handleFetch(e) {
+		e.preventDefault();
+		if (activeTab === "repo-files") loadFolder(owner, repo, "", branch);
+		else loadReleases(owner, repo);
+	}
+	if (!open) return null;
+	const pathParts = currentPath ? currentPath.split("/").filter(Boolean) : [];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": title,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-xl",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5 min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitBranch, { className: "w-4 h-4 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-base font-bold text-slate-900 truncate",
+							children: title
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "Close modal",
+						className: "p-1.5 text-slate-400 hover:text-slate-700 rounded-lg",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: handleFetch,
+					className: "p-4 bg-slate-50 border-b border-slate-200 space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg w-fit",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setActiveTab("repo-files");
+								if (owner && repo) loadFolder(owner, repo, currentPath, branch);
+							},
+							className: `px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${activeTab === "repo-files" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"}`,
+							children: "Repo Files (Icons & Images)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setActiveTab("releases");
+								if (owner && repo) loadReleases(owner, repo);
+							},
+							className: `px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${activeTab === "releases" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"}`,
+							children: "GitHub Releases (APKs)"
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-12 gap-2.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: owner,
+								onChange: (e) => setOwner(e.target.value),
+								placeholder: "GitHub owner (e.g. username)",
+								className: "sm:col-span-4 h-9 px-3 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-emerald-600"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: repo,
+								onChange: (e) => setRepo(e.target.value),
+								placeholder: "Repository (e.g. my-appstore)",
+								className: "sm:col-span-4 h-9 px-3 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-emerald-600"
+							}),
+							activeTab === "repo-files" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: branch,
+								onChange: (e) => setBranch(e.target.value),
+								placeholder: "main",
+								className: "sm:col-span-2 h-9 px-3 text-xs font-mono bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-emerald-600"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "submit",
+								disabled: loading,
+								className: `${activeTab === "repo-files" ? "sm:col-span-2" : "sm:col-span-4"} h-9 px-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap`,
+								children: [loading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-3.5 h-3.5" }), "Load"]
+							})
+						]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex-1 overflow-y-auto p-5 space-y-4",
+					children: [
+						error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "p-3.5 text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl",
+							children: error
+						}),
+						!loading && !error && activeTab === "repo-files" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center flex-wrap gap-1 text-xs text-slate-500 font-mono",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => loadFolder(owner, repo, "", branch),
+									className: "hover:text-emerald-700 font-semibold",
+									children: owner && repo ? `${owner}/${repo}` : "root"
+								}), pathParts.map((seg, i) => {
+									const target = pathParts.slice(0, i + 1).join("/");
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "inline-flex items-center gap-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => loadFolder(owner, repo, target, branch),
+											className: "hover:text-emerald-700",
+											children: seg
+										})]
+									}, target);
+								})]
+							}), items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 py-8 text-center",
+								children: "Enter a public GitHub owner and repository above and click Load to browse files."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "divide-y divide-slate-100 border border-slate-200 rounded-xl",
+								children: items.map((item) => {
+									const isDir = item.type === "dir";
+									const isImage = /\.(png|jpg|jpeg|webp|svg)$/i.test(item.name);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-3 min-w-0",
+											children: [isDir ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Folder, { className: "w-4 h-4 text-amber-600 shrink-0" }) : isImage ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Image, { className: "w-4 h-4 text-emerald-700 shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileCode2, { className: "w-4 h-4 text-slate-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-xs font-medium text-slate-800 truncate",
+												children: item.name
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-3 shrink-0",
+											children: [!isDir && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-xs font-mono text-slate-400 tabular-nums",
+												children: formatBytes(item.size)
+											}), isDir ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => loadFolder(owner, repo, item.path, branch),
+												className: "px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md",
+												children: "Open"
+											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												disabled: !item.downloadUrl,
+												onClick: () => {
+													onPick({
+														url: item.downloadUrl,
+														fileName: item.name,
+														fileSize: formatBytes(item.size),
+														repoFullName: `${owner.trim()}/${repo.trim()}`
+													});
+													onClose();
+												},
+												className: "px-3 py-1 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 rounded-md",
+												children: "Select"
+											})]
+										})]
+									}, item.path);
+								})
+							})]
+						}),
+						!loading && !error && activeTab === "releases" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "space-y-4",
+							children: releases.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 py-8 text-center",
+								children: "Enter a public GitHub repository with Releases to import APK binaries and release notes."
+							}) : releases.map((rel) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "border border-slate-200 rounded-xl p-4 space-y-3 bg-white",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "flex items-center justify-between gap-2",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm font-semibold text-slate-900",
+										children: rel.name || rel.tagName
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs font-mono text-slate-500",
+										children: [
+											"Tag: ",
+											rel.tagName,
+											" · ",
+											rel.publishedAt?.slice(0, 10) || "Published"
+										]
+									})] })
+								}), rel.assets.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-slate-400",
+									children: "No attached binary assets on this release."
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "divide-y divide-slate-100 border border-slate-100 rounded-lg",
+									children: rel.assets.map((asset) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "px-3 py-2 flex items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Package, { className: "w-3.5 h-3.5 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-xs font-mono text-slate-800 truncate",
+												children: asset.name
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-3 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-xs font-mono text-slate-400 tabular-nums",
+												children: formatBytes(asset.size)
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => {
+													onPick({
+														url: asset.downloadUrl,
+														fileName: asset.name,
+														fileSize: formatBytes(asset.size),
+														versionTag: rel.tagName.replace(/^v/i, ""),
+														releaseNotes: rel.body,
+														repoFullName: `${owner.trim()}/${repo.trim()}`
+													});
+													onClose();
+												},
+												className: "px-3 py-1 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-md",
+												children: "Import"
+											})]
+										})]
+									}, asset.id))
+								})]
+							}, rel.id))
+						})
+					]
+				})
+			]
+		})
+	});
+}
+// src/components/AdminPanelView.tsx
+function emptyAppForm(defaultRepo) {
+	return {
+		name: "",
+		packageName: "",
+		developer: "",
+		category: "Tools",
+		tagline: "",
+		description: "",
+		iconUrl: "",
+		bannerUrl: "",
+		screenshots: [],
+		downloadUrl: "",
+		githubRepo: defaultRepo,
+		version: "1.0.0",
+		versionCode: 1,
+		fileSize: "12.0 MB",
+		minAndroid: "Android 8.0+",
+		whatsNew: "Initial free release.",
+		featured: false,
+		published: true
+	};
+}
+function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, storeConfig, onExitAdminMode, onRefreshAll, onNotify }) {
+	const [activeTab, setActiveTab] = (0, import_react.useState)("overview");
+	const [appSearch, setAppSearch] = (0, import_react.useState)("");
+	const [serverGithubStatus, setServerGithubStatus] = (0, import_react.useState)({
+		uploadEnabled: false,
+		defaultRepo: ""
+	});
+	const [editorOpen, setEditorOpen] = (0, import_react.useState)(false);
+	const [editingApp, setEditingApp] = (0, import_react.useState)(null);
+	const [form, setForm] = (0, import_react.useState)(() => emptyAppForm(""));
+	const [screenshotsText, setScreenshotsText] = (0, import_react.useState)("");
+	const [savingApp, setSavingApp] = (0, import_react.useState)(false);
+	const [uploadingTarget, setUploadingTarget] = (0, import_react.useState)(null);
+	const [versionModalApp, setVersionModalApp] = (0, import_react.useState)(null);
+	const [versionBump, setVersionBump] = (0, import_react.useState)({
+		version: "",
+		versionCode: 2,
+		fileSize: "",
+		downloadUrl: "",
+		whatsNew: "",
+		sendPushAlert: true
+	});
+	const [pushingVersion, setPushingVersion] = (0, import_react.useState)(false);
+	const [confirmDeleteAppId, setConfirmDeleteAppId] = (0, import_react.useState)(null);
+	const [releaseForm, setReleaseForm] = (0, import_react.useState)({
+		version: "1.2.0",
+		versionCode: 120,
+		title: "",
+		changelog: "",
+		downloadUrl: "",
+		fileSize: "8.5 MB",
+		sha256: "",
+		mandatory: false,
+		published: true,
+		sendPushAlert: true
+	});
+	const [publishingRelease, setPublishingRelease] = (0, import_react.useState)(false);
+	const [apkBuildVersion, setApkBuildVersion] = (0, import_react.useState)("1.0.2");
+	const [apkBuildCode, setApkBuildCode] = (0, import_react.useState)(3);
+	const [buildingApk, setBuildingApk] = (0, import_react.useState)(false);
+	const [pollingApkBuild, setPollingApkBuild] = (0, import_react.useState)(false);
+	const [showAndroidFirebaseSetup, setShowAndroidFirebaseSetup] = (0, import_react.useState)(false);
+	const [androidGoogleServicesJson, setAndroidGoogleServicesJson] = (0, import_react.useState)(() => {
+		try {
+			return localStorage.getItem("jk_admin_android_gs_json_v1") || "";
+		} catch {
+			return "";
+		}
+	});
+	const [androidWebClientId, setAndroidWebClientId] = (0, import_react.useState)(() => {
+		try {
+			return localStorage.getItem("jk_admin_android_web_cid_v1") || "";
+		} catch {
+			return "";
+		}
+	});
+	const [apkBuildStatus, setApkBuildStatus] = (0, import_react.useState)(null);
+	const parsedAndroidGoogleServices = (0, import_react.useMemo)(() => {
+		const raw = androidGoogleServicesJson.trim();
+		if (!raw) return null;
+		try {
+			const parsed = JSON.parse(raw);
+			const matched = (Array.isArray(parsed.client) ? parsed.client : []).find((c) => c.client_info?.android_client_info?.package_name === "com.jkstore.app");
+			if (!parsed.project_info?.project_id || !matched) return {
+				valid: false,
+				error: "Package name must be \"com.jkstore.app\" in google-services.json.",
+				appId: "",
+				webClientId: ""
+			};
+			const webCid = matched.oauth_client?.find((o) => o.client_type === 3)?.client_id || matched.services?.appinvite_service?.other_platform_oauth_client?.find((o) => o.client_type === 3)?.client_id || "";
+			return {
+				valid: true,
+				error: "",
+				appId: matched.client_info?.mobilesdk_app_id || "",
+				webClientId: webCid
+			};
+		} catch {
+			return {
+				valid: false,
+				error: "Invalid JSON. Paste the full google-services.json downloaded from Firebase.",
+				appId: "",
+				webClientId: ""
+			};
+		}
+	}, [androidGoogleServicesJson]);
+	const handleAndroidGoogleServicesChange = (raw) => {
+		setAndroidGoogleServicesJson(raw);
+		try {
+			if (raw.trim()) localStorage.setItem("jk_admin_android_gs_json_v1", raw);
+			else localStorage.removeItem("jk_admin_android_gs_json_v1");
+		} catch {}
+	};
+	const handleAndroidWebClientIdChange = (raw) => {
+		setAndroidWebClientId(raw);
+		try {
+			if (raw.trim()) localStorage.setItem("jk_admin_android_web_cid_v1", raw.trim());
+			else localStorage.removeItem("jk_admin_android_web_cid_v1");
+		} catch {}
+	};
+	const handleCopyText = async (value, label) => {
+		try {
+			await navigator.clipboard.writeText(value);
+			onNotify(`${label} copied!`, "success");
+		} catch {
+			onNotify(`Copy ${label} manually.`, "error");
+		}
+	};
+	const fetchApkBuildStatus = async (silent = false) => {
+		if (!user) return;
+		try {
+			const token = await user.getIdToken();
+			const params = new URLSearchParams({
+				owner: ghConfig.githubOwner || "jaytailor9395",
+				repo: ghConfig.githubRepo || "JK-Store-Github",
+				versionName: apkBuildVersion || "1.0.2"
+			});
+			const resp = await fetch(`/api/admin/build-apk/status?${params.toString()}`, { headers: { Authorization: `Bearer ${token}` } });
+			if (!resp.ok) return;
+			const data = await resp.json();
+			setApkBuildStatus((prev) => ({
+				...data,
+				needsWorkflowScope: prev?.needsWorkflowScope,
+				message: prev?.message
+			}));
+			if (data.status === "completed" || data.apkDownloadUrl) {
+				if (data.status === "completed") setPollingApkBuild(false);
+				if (!silent && data.apkDownloadUrl) onNotify(`Compiled ${data.apkName || "JK Store APK"} is ready to download!`, "success");
+			}
+		} catch {}
+	};
+	const handleStartCloudApkBuild = async () => {
+		if (!user) return;
+		if (androidGoogleServicesJson.trim() && parsedAndroidGoogleServices && !parsedAndroidGoogleServices.valid) {
+			onNotify(parsedAndroidGoogleServices.error, "error");
+			return;
+		}
+		setBuildingApk(true);
+		try {
+			const token = await user.getIdToken();
+			const resp = await fetch("/api/admin/build-apk", {
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${token}`,
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					owner: ghConfig.githubOwner || "jaytailor9395",
+					repo: ghConfig.githubRepo || "JK-Store-Github",
+					branch: ghConfig.githubBranch || "main",
+					appName: ghConfig.storeName || "JK Store",
+					versionName: apkBuildVersion.trim() || "1.0.2",
+					versionCode: apkBuildCode,
+					googleServicesJson: androidGoogleServicesJson.trim() || void 0,
+					webClientId: androidWebClientId.trim() || (parsedAndroidGoogleServices?.valid ? parsedAndroidGoogleServices.webClientId : "") || void 0
+				})
+			});
+			const data = await resp.json();
+			if (!resp.ok) throw new Error(data.error || "Could not start cloud APK build.");
+			if (data.needsWorkflowScope) {
+				setApkBuildStatus({
+					status: "needs_workflow_scope",
+					conclusion: null,
+					runUrl: data.actionsUrl || data.repoUrl || "",
+					apkDownloadUrl: "",
+					apkName: "",
+					apkSize: 0,
+					needsWorkflowScope: true,
+					oneClickGithubUrl: data.oneClickGithubUrl,
+					workflowYaml: data.workflowYaml,
+					message: data.message || "Android source synced to android-app/. Click once to commit the workflow file on GitHub and start compilation."
+				});
+				onNotify("Android source synced! Click the 1-click GitHub button to start APK build.", "success");
+				return;
+			}
+			setApkBuildStatus({
+				status: "queued",
+				conclusion: null,
+				runUrl: data.actionsUrl || "",
+				apkDownloadUrl: "",
+				apkName: "",
+				apkSize: 0
+			});
+			setPollingApkBuild(true);
+			onNotify("Cloud APK compilation started! Ready in ~2–3 minutes.", "success");
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Cloud APK build failed.", "error");
+		} finally {
+			setBuildingApk(false);
+		}
+	};
+	const [notifForm, setNotifForm] = (0, import_react.useState)({
+		title: "",
+		body: "",
+		kind: "announcement",
+		targetAppId: "",
+		actionUrl: ""
+	});
+	const [sendingNotif, setSendingNotif] = (0, import_react.useState)(false);
+	const [ghConfig, setGhConfig] = (0, import_react.useState)(storeConfig);
+	const [savingConfig, setSavingConfig] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (!pollingApkBuild) return;
+		const timer = window.setInterval(() => {
+			fetchApkBuildStatus(true);
+		}, 1e4);
+		return () => window.clearInterval(timer);
+	}, [
+		pollingApkBuild,
+		apkBuildVersion,
+		ghConfig.githubOwner,
+		ghConfig.githubRepo
+	]);
+	(0, import_react.useEffect)(() => {
+		if (isAdmin && user && (activeTab === "overview" || activeTab === "updater")) fetchApkBuildStatus(true);
+	}, [
+		isAdmin,
+		user,
+		activeTab
+	]);
+	const [selectedReviewAppId, setSelectedReviewAppId] = (0, import_react.useState)("");
+	const [modReviews, setModReviews] = (0, import_react.useState)([]);
+	const [loadingModReviews, setLoadingModReviews] = (0, import_react.useState)(false);
+	const [registeredUsers, setRegisteredUsers] = (0, import_react.useState)([]);
+	const [togglingUserUid, setTogglingUserUid] = (0, import_react.useState)(null);
+	const [pickerState, setPickerState] = (0, import_react.useState)({
+		open: false,
+		mode: "repo-files",
+		target: "icon",
+		title: "Select GitHub Asset"
+	});
+	const iconFileRef = (0, import_react.useRef)(null);
+	const bannerFileRef = (0, import_react.useRef)(null);
+	const screenshotFileRef = (0, import_react.useRef)(null);
+	const apkFileRef = (0, import_react.useRef)(null);
+	const storeApkFileRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		setGhConfig(storeConfig);
+	}, [storeConfig]);
+	(0, import_react.useEffect)(() => {
+		fetchGitHubServerStatus().then(setServerGithubStatus).catch(() => {});
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (activeTab !== "users" || !isAdmin) return;
+		return subscribeToAllUsers(setRegisteredUsers);
+	}, [activeTab, isAdmin]);
+	(0, import_react.useEffect)(() => {
+		if (activeTab === "reviews" && apps.length > 0 && !selectedReviewAppId) setSelectedReviewAppId(apps[0].id);
+	}, [
+		activeTab,
+		apps,
+		selectedReviewAppId
+	]);
+	(0, import_react.useEffect)(() => {
+		if (activeTab !== "reviews" || !selectedReviewAppId || !isAdmin) return;
+		setLoadingModReviews(true);
+		fetchAppReviews(selectedReviewAppId, true).then(setModReviews).catch((err) => onNotify(err instanceof Error ? err.message : "Failed to load reviews.", "error")).finally(() => setLoadingModReviews(false));
+	}, [
+		activeTab,
+		selectedReviewAppId,
+		isAdmin
+	]);
+	const metrics = (0, import_react.useMemo)(() => {
+		return {
+			publishedCount: apps.filter((a) => a.published).length,
+			totalDownloads: apps.reduce((acc, a) => acc + (a.downloadsCount || 0), 0),
+			totalRatings: apps.reduce((acc, a) => acc + (a.ratingCount || 0), 0),
+			latestVersion: storeReleases[0]?.version || "1.0.0"
+		};
+	}, [apps, storeReleases]);
+	const filteredAdminApps = (0, import_react.useMemo)(() => {
+		const q = appSearch.trim().toLowerCase();
+		if (!q) return apps;
+		return apps.filter((a) => a.name.toLowerCase().includes(q) || a.packageName.toLowerCase().includes(q) || a.category.toLowerCase().includes(q) || a.developer.toLowerCase().includes(q));
+	}, [apps, appSearch]);
+	if (!user || !isAdmin) return null;
+	const resolvedGhOwner = ghConfig.githubOwner || serverGithubStatus.defaultRepo.split("/")[0] || "";
+	const resolvedGhRepo = ghConfig.githubRepo || serverGithubStatus.defaultRepo.split("/")[1] || "";
+	const resolvedGhBranch = ghConfig.githubBranch || "main";
+	const resolvedDefaultRepoFull = resolvedGhOwner && resolvedGhRepo ? `${resolvedGhOwner}/${resolvedGhRepo}` : "";
+	function openNewAppEditor() {
+		setEditingApp(null);
+		setForm(emptyAppForm(resolvedDefaultRepoFull));
+		setScreenshotsText("");
+		setEditorOpen(true);
+	}
+	function openEditAppEditor(app) {
+		setEditingApp(app);
+		setForm({
+			id: app.id,
+			name: app.name,
+			packageName: app.packageName,
+			developer: app.developer,
+			category: app.category,
+			tagline: app.tagline,
+			description: app.description,
+			iconUrl: app.iconUrl,
+			bannerUrl: app.bannerUrl || "",
+			screenshots: app.screenshots || [],
+			downloadUrl: app.downloadUrl,
+			githubRepo: app.githubRepo || resolvedDefaultRepoFull,
+			version: app.version,
+			versionCode: app.versionCode,
+			fileSize: app.fileSize,
+			minAndroid: app.minAndroid,
+			whatsNew: app.whatsNew || "",
+			versionHistory: app.versionHistory || [],
+			featured: app.featured,
+			published: app.published
+		});
+		setScreenshotsText((app.screenshots || []).join("\n"));
+		setEditorOpen(true);
+	}
+	function openVersionModal(app) {
+		setVersionModalApp(app);
+		const parts = app.version.split(".").map((n) => Number(n));
+		const suggestedVersion = parts.length === 3 && parts.every((n) => !Number.isNaN(n)) ? `${parts[0]}.${parts[1]}.${parts[2] + 1}` : `${app.version}.1`;
+		setVersionBump({
+			version: suggestedVersion,
+			versionCode: (app.versionCode || 1) + 1,
+			fileSize: app.fileSize,
+			downloadUrl: app.downloadUrl,
+			whatsNew: "",
+			sendPushAlert: true
+		});
+	}
+	async function handleSaveApp(e) {
+		e.preventDefault();
+		setSavingApp(true);
+		try {
+			const parsedScreenshots = screenshotsText.split("\n").map((l) => l.trim()).filter(Boolean);
+			const payload = {
+				...form,
+				screenshots: parsedScreenshots
+			};
+			if (editingApp) {
+				await updateAppListing(editingApp, payload);
+				onNotify(`Updated ${form.name}.`, "success");
+			} else {
+				await createAppListing(payload);
+				onNotify(`Published ${form.name} to the store.`, "success");
+			}
+			setEditorOpen(false);
+			await onRefreshAll();
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Failed to save app.", "error");
+		} finally {
+			setSavingApp(false);
+		}
+	}
+	async function handlePushVersion(e) {
+		e.preventDefault();
+		if (!versionModalApp) return;
+		setPushingVersion(true);
+		try {
+			await pushAppVersionUpdate(versionModalApp, versionBump);
+			if (versionBump.sendPushAlert) await createPushNotification({
+				title: `${versionModalApp.name} v${versionBump.version} is out`,
+				body: versionBump.whatsNew || `A new update for ${versionModalApp.name} is ready to download.`,
+				kind: "app_update",
+				targetAppId: versionModalApp.id,
+				active: true
+			});
+			onNotify(versionBump.sendPushAlert ? `Pushed ${versionModalApp.name} v${versionBump.version} + live push alert!` : `Pushed ${versionModalApp.name} v${versionBump.version} to Updates!`, "success");
+			setVersionModalApp(null);
+			await onRefreshAll();
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Could not push version update.", "error");
+		} finally {
+			setPushingVersion(false);
+		}
+	}
+	async function handleTogglePublish(app) {
+		try {
+			await updateAppListing(app, {
+				...app,
+				published: !app.published
+			});
+			onNotify(app.published ? `${app.name} moved to drafts.` : `${app.name} is now live.`, "success");
+			await onRefreshAll();
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Failed to update status.", "error");
+		}
+	}
+	async function handleDeleteApp(appId) {
+		try {
+			await deleteAppListing(appId);
+			setConfirmDeleteAppId(null);
+			onNotify("App deleted from catalog.", "success");
+			await onRefreshAll();
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Failed to delete app.", "error");
+		}
+	}
+	async function handleDirectFileUpload(file, target) {
+		if (!file) return;
+		if (!resolvedGhOwner || !resolvedGhRepo) {
+			onNotify("Configure your GitHub Owner & Repo in the GitHub Storage tab first.", "error");
+			return;
+		}
+		setUploadingTarget(target);
+		try {
+			if (target === "apk" || target === "store-apk") {
+				const tag = target === "store-apk" ? `store-v${releaseForm.version}` : `v${form.version || "1.0.0"}`;
+				const relName = target === "store-apk" ? `${ghConfig.storeName} v${releaseForm.version}` : `${form.name || "App"} v${form.version || "1.0.0"}`;
+				const notes = target === "store-apk" ? releaseForm.changelog : form.whatsNew;
+				const result = await uploadBinaryToGitHubRelease({
+					file,
+					owner: resolvedGhOwner,
+					repo: resolvedGhRepo,
+					tag,
+					releaseName: relName,
+					releaseNotes: notes
+				});
+				if (target === "store-apk") setReleaseForm((prev) => ({
+					...prev,
+					downloadUrl: result.url,
+					fileSize: formatBytes(result.size)
+				}));
+				else setForm((prev) => ({
+					...prev,
+					downloadUrl: result.url,
+					fileSize: formatBytes(result.size),
+					githubRepo: `${resolvedGhOwner}/${resolvedGhRepo}`
+				}));
+				onNotify(`Uploaded ${result.name} to GitHub Release ${result.tag}.`, "success");
+			} else {
+				const folderBase = ghConfig.assetsPath ? `${ghConfig.assetsPath}/${target}s` : `${target}s`;
+				const result = await uploadFileToGitHub({
+					file,
+					owner: resolvedGhOwner,
+					repo: resolvedGhRepo,
+					branch: resolvedGhBranch,
+					folder: folderBase
+				});
+				if (target === "icon") setForm((prev) => ({
+					...prev,
+					iconUrl: result.url
+				}));
+				else if (target === "banner") setForm((prev) => ({
+					...prev,
+					bannerUrl: result.url
+				}));
+				else if (target === "screenshot") setScreenshotsText((prev) => prev.trim() ? `${prev.trim()}\n${result.url}` : result.url);
+				onNotify(`Uploaded to GitHub: ${result.path}`, "success");
+			}
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "GitHub upload failed.", "error");
+		} finally {
+			setUploadingTarget(null);
+		}
+	}
+	function handleGitHubAssetPicked(asset) {
+		if (pickerState.target === "icon") setForm((prev) => ({
+			...prev,
+			iconUrl: asset.url,
+			githubRepo: prev.githubRepo || asset.repoFullName
+		}));
+		else if (pickerState.target === "banner") setForm((prev) => ({
+			...prev,
+			bannerUrl: asset.url
+		}));
+		else if (pickerState.target === "screenshot") setScreenshotsText((prev) => prev.trim() ? `${prev.trim()}\n${asset.url}` : asset.url);
+		else if (pickerState.target === "apk") setForm((prev) => ({
+			...prev,
+			downloadUrl: asset.url,
+			fileSize: asset.fileSize || prev.fileSize,
+			version: asset.versionTag || prev.version,
+			whatsNew: asset.releaseNotes ? asset.releaseNotes.slice(0, 1400) : prev.whatsNew,
+			githubRepo: asset.repoFullName
+		}));
+		else if (pickerState.target === "version-apk") setVersionBump((prev) => ({
+			...prev,
+			downloadUrl: asset.url,
+			fileSize: asset.fileSize || prev.fileSize,
+			version: asset.versionTag || prev.version,
+			whatsNew: asset.releaseNotes ? asset.releaseNotes.slice(0, 1400) : prev.whatsNew
+		}));
+		else if (pickerState.target === "store-apk") setReleaseForm((prev) => ({
+			...prev,
+			downloadUrl: asset.url,
+			fileSize: asset.fileSize || prev.fileSize,
+			version: asset.versionTag || prev.version,
+			changelog: asset.releaseNotes ? asset.releaseNotes.slice(0, 2800) : prev.changelog
+		}));
+	}
+	async function handlePublishStoreRelease(e) {
+		e.preventDefault();
+		setPublishingRelease(true);
+		try {
+			await createStoreRelease(releaseForm);
+			if (releaseForm.sendPushAlert && releaseForm.published) await createPushNotification({
+				title: `${ghConfig.storeName} v${releaseForm.version} Update Available`,
+				body: releaseForm.title || `New store update v${releaseForm.version} is ready to install.`,
+				kind: "store_update",
+				active: true
+			});
+			onNotify(releaseForm.sendPushAlert ? `Published Store Updater v${releaseForm.version} + live push alert!` : `Published Store Updater release v${releaseForm.version}!`, "success");
+			setReleaseForm((prev) => ({
+				...prev,
+				versionCode: prev.versionCode + 10,
+				title: "",
+				changelog: "",
+				downloadUrl: "",
+				sha256: ""
+			}));
+			await onRefreshAll();
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Failed to publish store release.", "error");
+		} finally {
+			setPublishingRelease(false);
+		}
+	}
+	async function handleSendPushNotification(e) {
+		e.preventDefault();
+		setSendingNotif(true);
+		try {
+			await createPushNotification({
+				title: notifForm.title,
+				body: notifForm.body,
+				kind: notifForm.kind,
+				targetAppId: notifForm.targetAppId,
+				actionUrl: notifForm.actionUrl,
+				active: true
+			});
+			onNotify("Live push notification sent to all users!", "success");
+			setNotifForm({
+				title: "",
+				body: "",
+				kind: "announcement",
+				targetAppId: "",
+				actionUrl: ""
+			});
+			await onRefreshAll();
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Failed to send push notification.", "error");
+		} finally {
+			setSendingNotif(false);
+		}
+	}
+	async function handleSaveGitHubConfig(e) {
+		e.preventDefault();
+		setSavingConfig(true);
+		try {
+			await saveStoreConfig(ghConfig);
+			onNotify("GitHub storage & store settings saved.", "success");
+			await onRefreshAll();
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Could not save settings.", "error");
+		} finally {
+			setSavingConfig(false);
+		}
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-8",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+					className: "lg:col-span-3 space-y-6",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "border border-slate-200 rounded-2xl bg-white p-3 space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "px-3 py-2 text-xs font-medium text-slate-400",
+							children: "Admin Console"
+						}), [
+							{
+								id: "overview",
+								label: "Overview",
+								icon: LayoutDashboard
+							},
+							{
+								id: "apps",
+								label: "Apps Catalog",
+								icon: Package
+							},
+							{
+								id: "updater",
+								label: "Push Updater",
+								icon: Rocket
+							},
+							{
+								id: "notifications",
+								label: "Broadcast & Alerts",
+								icon: Bell
+							},
+							{
+								id: "maintenance",
+								label: "Maintenance",
+								icon: Wrench
+							},
+							{
+								id: "users",
+								label: "Users",
+								icon: Users
+							},
+							{
+								id: "github",
+								label: "GitHub Storage",
+								icon: FolderGit2
+							},
+							{
+								id: "reviews",
+								label: "Reviews",
+								icon: MessageSquare
+							}
+						].map((item) => {
+							const Icon = item.icon;
+							const active = activeTab === item.id;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setActiveTab(item.id),
+								className: `w-full flex items-center gap-2.5 px-3 py-2.5 text-sm font-medium rounded-xl transition-colors whitespace-nowrap ${active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-4 h-4 shrink-0" }), item.label]
+							}, item.id);
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "border border-slate-200 rounded-2xl bg-slate-50/70 p-4 space-y-3 text-xs",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "font-semibold text-slate-900",
+								children: "GitHub Storage Target"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "font-mono text-slate-600 truncate",
+								children: resolvedDefaultRepoFull || "Not configured yet"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-slate-500 leading-relaxed",
+								children: serverGithubStatus.uploadEnabled ? "Direct file uploads enabled via server token." : "Public repo browsing & Release import active. Add GITHUB_TOKEN in Secrets for direct uploads."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onExitAdminMode,
+								className: "w-full mt-1 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors",
+								children: "Switch to Normal User Mode"
+							})
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+					className: "lg:col-span-9 space-y-8 min-w-0",
+					children: [
+						activeTab === "overview" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-8",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "text-2xl font-bold tracking-tight text-slate-900",
+										children: "Store Overview"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm text-slate-500 mt-0.5",
+										children: "Manage free apps, GitHub-hosted binaries, and store updates."
+									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: openNewAppEditor,
+										className: "inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-colors whitespace-nowrap shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), "Upload New App"]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 lg:grid-cols-4 gap-4",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "border border-slate-200 rounded-xl p-4 bg-white",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-500",
+													children: "Published Apps"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-2xl font-bold font-display text-slate-900 mt-1 tabular-nums",
+													children: metrics.publishedCount
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-xs text-slate-400 mt-0.5 tabular-nums",
+													children: [apps.length, " total"]
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "border border-slate-200 rounded-xl p-4 bg-white",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-500",
+													children: "Total Downloads"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-2xl font-bold font-display text-slate-900 mt-1 tabular-nums",
+													children: formatDownloads(metrics.totalDownloads)
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-400 mt-0.5",
+													children: "All-time installs"
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "border border-slate-200 rounded-xl p-4 bg-white",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-500",
+													children: "User Ratings"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-2xl font-bold font-display text-slate-900 mt-1 tabular-nums",
+													children: metrics.totalRatings
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-400 mt-0.5",
+													children: "Verified reviews"
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "border border-slate-200 rounded-xl p-4 bg-white",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-500",
+													children: "Store Version"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-2xl font-bold font-mono text-slate-900 mt-1 tabular-nums",
+													children: ["v", metrics.latestVersion]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-xs text-slate-400 mt-0.5 tabular-nums",
+													children: [storeReleases.length, " releases"]
+												})
+											]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "border border-emerald-200 rounded-2xl p-6 bg-emerald-50/50 space-y-4",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-col sm:flex-row sm:items-start justify-between gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+													className: "text-sm font-bold text-slate-900",
+													children: "1-Click Android APK Builder (Real .APK)"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-xs text-slate-600 max-w-xl leading-relaxed",
+													children: [
+														"Compile a real installable Android ",
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: ".apk" }),
+														" for ",
+														ghConfig.storeName,
+														" automatically via GitHub Actions and publish a direct download link in ~2–3 minutes."
+													]
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "flex flex-wrap items-center gap-2 shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													disabled: buildingApk,
+													onClick: handleStartCloudApkBuild,
+													className: "inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-xl transition-colors whitespace-nowrap",
+													children: [buildingApk ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-4 h-4" }), buildingApk ? "Starting Build..." : "Build Real .APK Now"]
+												})
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-[11px] font-medium text-slate-600 mb-1",
+													children: "APK Version"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "text",
+													value: apkBuildVersion,
+													onChange: (e) => setApkBuildVersion(e.target.value),
+													placeholder: "1.0.0",
+													className: "w-full h-9 px-2.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-[11px] font-medium text-slate-600 mb-1",
+													children: "Build Code"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "number",
+													min: 1,
+													value: apkBuildCode,
+													onChange: (e) => setApkBuildCode(Math.max(1, Number(e.target.value) || 1)),
+													className: "w-full h-9 px-2.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "col-span-2 flex items-end justify-end",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => void fetchApkBuildStatus(false),
+														className: "h-9 px-3 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors",
+														children: "Check Build Status"
+													})
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "bg-white/95 border border-emerald-200/80 rounded-xl p-4 space-y-3",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex flex-wrap items-center justify-between gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center gap-2",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 text-emerald-700" }),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-xs font-bold text-slate-900",
+															children: "Firebase Android App Setup (Native Google Login)"
+														}),
+														parsedAndroidGoogleServices?.valid ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-[11px] font-semibold text-emerald-700",
+															children: [
+																"· Linked (",
+																parsedAndroidGoogleServices.appId || "com.jkstore.app",
+																")"
+															]
+														}) : androidWebClientId.trim() ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-[11px] font-semibold text-emerald-700",
+															children: "· Web Client ID Set"
+														}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-[11px] font-semibold text-emerald-700",
+															children: "· Linked (com.jkstore.app · Native Google Sign-In Ready)"
+														})
+													]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setShowAndroidFirebaseSetup((v) => !v),
+													className: "text-xs font-semibold text-emerald-700 hover:text-emerald-900",
+													children: showAndroidFirebaseSetup ? "Hide Setup" : "Configure"
+												})]
+											}), showAndroidFirebaseSetup && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-3 pt-1 border-t border-slate-100",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2 text-xs",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-500",
+															children: "Android Package Name: "
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+															className: "font-mono font-semibold text-slate-900",
+															children: "com.jkstore.app"
+														})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+															type: "button",
+															onClick: () => void handleCopyText("com.jkstore.app", "Package name"),
+															className: "inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-md",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3" }), "Copy"]
+														})]
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "space-y-1.5",
+														children: [
+															/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: "flex items-center justify-between gap-2",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+																	className: "block text-[11px] font-semibold text-slate-700",
+																	children: "google-services.json (from Firebase Console → Add Android App)"
+																}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+																	className: "inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer",
+																	children: [
+																		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3 h-3" }),
+																		"Load .json file",
+																		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+																			type: "file",
+																			accept: ".json,application/json",
+																			className: "hidden",
+																			onChange: (e) => {
+																				const file = e.target.files?.[0];
+																				if (!file) return;
+																				const reader = new FileReader();
+																				reader.onload = () => {
+																					if (typeof reader.result === "string") handleAndroidGoogleServicesChange(reader.result);
+																				};
+																				reader.readAsText(file);
+																				e.target.value = "";
+																			}
+																		})
+																	]
+																})]
+															}),
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+																rows: 3,
+																value: androidGoogleServicesJson,
+																onChange: (e) => handleAndroidGoogleServicesChange(e.target.value),
+																placeholder: "Paste google-services.json content here (links com.jkstore.app directly as a Firebase Android App)...",
+																className: "w-full p-2.5 text-[11px] font-mono bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+															}),
+															parsedAndroidGoogleServices && !parsedAndroidGoogleServices.valid && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																className: "text-[11px] text-red-600 font-medium",
+																children: parsedAndroidGoogleServices.error
+															})
+														]
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "space-y-1",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+															className: "block text-[11px] font-semibold text-slate-700",
+															children: "Google Web Client ID (auto-detected from google-services.json, or paste manually)"
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+															type: "text",
+															value: androidWebClientId,
+															onChange: (e) => handleAndroidWebClientIdChange(e.target.value),
+															placeholder: parsedAndroidGoogleServices?.webClientId || "155987526925-xxxxxxxx.apps.googleusercontent.com",
+															className: "w-full h-9 px-2.5 text-xs font-mono bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+														})]
+													})
+												]
+											})]
+										}),
+										apkBuildStatus && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "bg-white border border-emerald-200/80 rounded-xl p-4 space-y-2.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-semibold text-slate-900",
+														children: apkBuildStatus.apkDownloadUrl ? `Compiled APK Ready: ${apkBuildStatus.apkName}` : apkBuildStatus.needsWorkflowScope ? "GitHub Token Needs Workflow Permission" : apkBuildStatus.status === "completed" && apkBuildStatus.conclusion !== "success" ? `Build ended (${apkBuildStatus.conclusion || "check logs"})` : apkBuildStatus.status === "in_progress" || apkBuildStatus.status === "queued" ? `Compiling Android APK in Cloud (${apkBuildStatus.status})...` : "Ready to compile"
+													}), apkBuildStatus.runUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+														href: apkBuildStatus.runUrl,
+														target: "_blank",
+														rel: "noopener noreferrer",
+														className: "text-emerald-700 hover:text-emerald-900 font-medium underline underline-offset-2",
+														children: "Open Build Logs"
+													})]
+												}),
+												apkBuildStatus.message && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-amber-800 leading-relaxed",
+													children: apkBuildStatus.message
+												}),
+												(apkBuildStatus.apkSha1 || apkBuildStatus.apkSha256) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2 text-[11px]",
+													children: [apkBuildStatus.apkSha1 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex flex-wrap items-center justify-between gap-2",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "min-w-0",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "font-semibold text-slate-700",
+																children: "SHA-1: "
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+																className: "font-mono text-slate-900 break-all",
+																children: apkBuildStatus.apkSha1
+															})]
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+															type: "button",
+															onClick: () => void handleCopyText(apkBuildStatus.apkSha1 || "", "SHA-1"),
+															className: "inline-flex items-center gap-1 px-2.5 py-1 font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-md shrink-0",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3" }), "Copy SHA-1"]
+														})]
+													}), apkBuildStatus.apkSha256 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "min-w-0",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "font-semibold text-slate-700",
+																children: "SHA-256: "
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+																className: "font-mono text-slate-900 break-all",
+																children: apkBuildStatus.apkSha256
+															})]
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+															type: "button",
+															onClick: () => void handleCopyText(apkBuildStatus.apkSha256 || "", "SHA-256"),
+															className: "inline-flex items-center gap-1 px-2.5 py-1 font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-md shrink-0",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3" }), "Copy SHA-256"]
+														})]
+													})]
+												}),
+												apkBuildStatus.needsWorkflowScope && apkBuildStatus.oneClickGithubUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex flex-wrap items-center gap-2 pt-1",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+														href: apkBuildStatus.oneClickGithubUrl,
+														target: "_blank",
+														rel: "noopener noreferrer",
+														className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-3.5 h-3.5" }), "1-Click: Enable Auto-Build on GitHub"]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => {
+															setPollingApkBuild(true);
+															fetchApkBuildStatus(false);
+														},
+														className: "inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg",
+														children: "I Committed — Watch Build Live"
+													})]
+												}),
+												apkBuildStatus.apkDownloadUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex flex-wrap items-center gap-2 pt-1",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+														href: apkBuildStatus.apkDownloadUrl,
+														target: "_blank",
+														rel: "noopener noreferrer",
+														className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg",
+														children: [
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }),
+															"Download ",
+															apkBuildStatus.apkName,
+															apkBuildStatus.apkSize > 0 ? ` (${formatBytes(apkBuildStatus.apkSize)})` : ""
+														]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+														type: "button",
+														onClick: () => {
+															setReleaseForm((prev) => ({
+																...prev,
+																version: apkBuildVersion,
+																versionCode: apkBuildCode,
+																title: `${ghConfig.storeName} v${apkBuildVersion} Official Android APK`,
+																downloadUrl: apkBuildStatus.apkDownloadUrl,
+																fileSize: apkBuildStatus.apkSize > 0 ? formatBytes(apkBuildStatus.apkSize) : prev.fileSize,
+																changelog: prev.changelog || `- Official ${ghConfig.storeName} Android APK v${apkBuildVersion}\n- Native Android Google Sign-In, real-time live sync & Maintenance Mode`
+															}));
+															setActiveTab("updater");
+															onNotify("Compiled APK loaded into Push Updater form!", "success");
+														},
+														className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleArrowUp, { className: "w-3.5 h-3.5" }), "Use in Push Updater"]
+													})]
+												})
+											]
+										})
+									]
+								})
+							]
+						}),
+						activeTab === "apps" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "text-2xl font-bold tracking-tight text-slate-900",
+										children: "Apps Catalog"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: openNewAppEditor,
+										className: "inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-colors whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), "Add App"]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "text",
+										value: appSearch,
+										onChange: (e) => setAppSearch(e.target.value),
+										placeholder: "Filter apps by name, package ID, developer, or category...",
+										className: "w-full h-10 pl-10 pr-4 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-600"
+									})]
+								}),
+								filteredAdminApps.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "border border-slate-200 rounded-2xl p-10 text-center space-y-3 bg-white",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm font-medium text-slate-700",
+										children: "No apps in your catalog yet."
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: openNewAppEditor,
+										className: "px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg",
+										children: "Upload First App"
+									})]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "border border-slate-200 rounded-2xl bg-white overflow-x-auto",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+										className: "w-full text-left border-collapse",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+											className: "border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50/70",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+													className: "py-3 px-4",
+													children: "App"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+													className: "py-3 px-4",
+													children: "Version"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+													className: "py-3 px-4",
+													children: "Status"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+													className: "py-3 px-4 text-right",
+													children: "Downloads"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+													className: "py-3 px-4 text-right",
+													children: "Rating"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+													className: "py-3 px-4 text-right",
+													children: "Actions"
+												})
+											]
+										}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+											className: "divide-y divide-slate-100 text-sm",
+											children: filteredAdminApps.map((app) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+												className: "hover:bg-slate-50/60 transition-colors",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+														className: "py-3 px-4",
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "flex items-center gap-3 min-w-[200px]",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppIcon, {
+																src: app.iconUrl,
+																name: app.name,
+																size: "sm"
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: "min-w-0",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																	className: "font-semibold text-slate-900 truncate",
+																	children: app.name
+																}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+																	className: "text-xs text-slate-500 truncate",
+																	children: [
+																		app.category,
+																		" · ",
+																		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																			className: "font-mono",
+																			children: app.packageName
+																		})
+																	]
+																})]
+															})]
+														})
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+														className: "py-3 px-4 font-mono text-xs text-slate-700 whitespace-nowrap tabular-nums",
+														children: [
+															"v",
+															app.version,
+															" (",
+															app.versionCode,
+															")"
+														]
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+														className: "py-3 px-4 whitespace-nowrap text-xs",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: app.published ? "text-emerald-700 font-medium" : "text-amber-700 font-medium",
+															children: app.published ? "Published" : "Draft"
+														}), app.featured && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-400",
+															children: " · Featured"
+														})]
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+														className: "py-3 px-4 text-right font-mono text-xs text-slate-700 tabular-nums",
+														children: formatDownloads(app.downloadsCount)
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+														className: "py-3 px-4 text-right font-mono text-xs text-slate-700 tabular-nums",
+														children: app.ratingCount > 0 ? `${getAverageRating(app).toFixed(1)} ★` : "—"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+														className: "py-3 px-4 text-right whitespace-nowrap",
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "inline-flex items-center gap-1.5",
+															children: [
+																/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+																	type: "button",
+																	title: "Push new version update",
+																	onClick: () => openVersionModal(app),
+																	className: "inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-lg",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleArrowUp, { className: "w-3.5 h-3.5" }), "Update"]
+																}),
+																/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+																	type: "button",
+																	title: "Edit app details",
+																	onClick: () => openEditAppEditor(app),
+																	className: "p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg",
+																	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-3.5 h-3.5" })
+																}),
+																/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+																	type: "button",
+																	title: app.published ? "Unpublish" : "Publish",
+																	onClick: () => handleTogglePublish(app),
+																	className: "p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg",
+																	children: app.published ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-3.5 h-3.5" })
+																}),
+																confirmDeleteAppId === app.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+																	type: "button",
+																	onClick: () => handleDeleteApp(app.id),
+																	className: "px-2 py-1 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-md",
+																	children: "Confirm"
+																}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+																	type: "button",
+																	title: "Delete app",
+																	onClick: () => setConfirmDeleteAppId(app.id),
+																	className: "p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg",
+																	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
+																})
+															]
+														})
+													})
+												]
+											}, app.id))
+										})]
+									})
+								})
+							]
+						}),
+						activeTab === "updater" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-8",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "border-b border-slate-200 pb-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "text-2xl font-bold tracking-tight text-slate-900",
+										children: "Store Self-Updater Releases"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-sm text-slate-500 mt-0.5",
+										children: [
+											"Publish new versions of ",
+											ghConfig.storeName,
+											" itself. Users automatically see update alerts and release logs in the Updates tab."
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "border border-emerald-200 bg-emerald-50/50 rounded-2xl p-5 space-y-3",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+													className: "text-sm font-bold text-slate-900",
+													children: "Build Real Android .APK Automatically"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-xs text-slate-600 leading-relaxed max-w-xl",
+													children: [
+														"Click ",
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Build Real .APK Now" }),
+														" to auto-compile an installable Android APK on GitHub Actions (~2–3 min) and get a direct download URL ready for Push Updater."
+													]
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "flex flex-wrap items-center gap-2 shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													disabled: buildingApk,
+													onClick: handleStartCloudApkBuild,
+													className: "inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-xl transition-colors",
+													children: [buildingApk ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-4 h-4" }), buildingApk ? "Starting Build..." : "Build Real .APK Now"]
+												})
+											})]
+										}),
+										apkBuildStatus?.needsWorkflowScope && apkBuildStatus.oneClickGithubUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "bg-white border border-amber-200 rounded-xl p-3.5 space-y-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-xs text-amber-900 leading-relaxed",
+												children: apkBuildStatus.message
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex flex-wrap items-center gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+													href: apkBuildStatus.oneClickGithubUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-3.5 h-3.5" }), "1-Click: Enable Auto-Build on GitHub"]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setPollingApkBuild(true);
+														fetchApkBuildStatus(false);
+													},
+													className: "px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg",
+													children: "Check Build Status"
+												})]
+											})]
+										}),
+										apkBuildStatus?.apkDownloadUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "bg-white border border-emerald-200/80 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "text-xs font-semibold text-emerald-900",
+												children: [
+													"Ready: ",
+													apkBuildStatus.apkName,
+													apkBuildStatus.apkSize > 0 ? ` (${formatBytes(apkBuildStatus.apkSize)})` : ""
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+													href: apkBuildStatus.apkDownloadUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "px-3 py-1.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg",
+													children: "Download .APK"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setReleaseForm((prev) => ({
+															...prev,
+															version: apkBuildVersion,
+															versionCode: apkBuildCode,
+															title: `${ghConfig.storeName} v${apkBuildVersion} Official Android APK`,
+															downloadUrl: apkBuildStatus.apkDownloadUrl,
+															fileSize: apkBuildStatus.apkSize > 0 ? formatBytes(apkBuildStatus.apkSize) : prev.fileSize
+														}));
+														onNotify("APK URL auto-filled below!", "success");
+													},
+													className: "px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg",
+													children: "Auto-Fill Form Below"
+												})]
+											})]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+									onSubmit: handlePublishStoreRelease,
+									className: "border border-slate-200 rounded-2xl p-6 bg-white space-y-4",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "text-base font-bold text-slate-900",
+											children: "Publish New Store Release"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-xs font-medium text-slate-700 mb-1",
+													children: "Version *"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													required: true,
+													type: "text",
+													value: releaseForm.version,
+													onChange: (e) => setReleaseForm({
+														...releaseForm,
+														version: e.target.value
+													}),
+													placeholder: "1.2.0",
+													className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-xs font-medium text-slate-700 mb-1",
+													children: "Build Code *"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													required: true,
+													type: "number",
+													min: 1,
+													value: releaseForm.versionCode,
+													onChange: (e) => setReleaseForm({
+														...releaseForm,
+														versionCode: Number(e.target.value)
+													}),
+													className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-xs font-medium text-slate-700 mb-1",
+													children: "APK Size *"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													required: true,
+													type: "text",
+													value: releaseForm.fileSize,
+													onChange: (e) => setReleaseForm({
+														...releaseForm,
+														fileSize: e.target.value
+													}),
+													placeholder: "8.5 MB",
+													className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] })
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-medium text-slate-700 mb-1",
+											children: "Release Title *"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											required: true,
+											type: "text",
+											maxLength: 120,
+											value: releaseForm.title,
+											onChange: (e) => setReleaseForm({
+												...releaseForm,
+												title: e.target.value
+											}),
+											placeholder: "Faster GitHub downloads & UI refinements",
+											className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between mb-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "text-xs font-medium text-slate-700",
+												children: "GitHub Release Download URL (APK) *"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setPickerState({
+														open: true,
+														mode: "releases",
+														target: "store-apk",
+														title: "Import Store APK from GitHub Releases"
+													}),
+													className: "text-xs font-medium text-emerald-700 hover:text-emerald-900",
+													children: "Import from GitHub Release"
+												}), serverGithubStatus.uploadEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "text-slate-300",
+														children: "·"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => storeApkFileRef.current?.click(),
+														className: "text-xs font-medium text-slate-700 hover:text-slate-900",
+														children: uploadingTarget === "store-apk" ? "Uploading..." : "Upload APK to GitHub"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														ref: storeApkFileRef,
+														type: "file",
+														accept: ".apk,.aab,.zip",
+														className: "hidden",
+														onChange: (e) => handleDirectFileUpload(e.target.files?.[0], "store-apk")
+													})
+												] })]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											required: true,
+											type: "url",
+											value: releaseForm.downloadUrl,
+											onChange: (e) => setReleaseForm({
+												...releaseForm,
+												downloadUrl: normalizeGitHubUrl(e.target.value)
+											}),
+											placeholder: "https://github.com/jaytailor9395/JK-Store-Github/releases/download/v1.2.0/jk-store.apk",
+											className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-medium text-slate-700 mb-1",
+											children: "SHA-256 Checksum (optional)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											maxLength: 128,
+											value: releaseForm.sha256,
+											onChange: (e) => setReleaseForm({
+												...releaseForm,
+												sha256: e.target.value
+											}),
+											placeholder: "Optional integrity hash for user verification",
+											className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-medium text-slate-700 mb-1",
+											children: "Changelog / Version Log *"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+											required: true,
+											rows: 4,
+											maxLength: 3e3,
+											value: releaseForm.changelog,
+											onChange: (e) => setReleaseForm({
+												...releaseForm,
+												changelog: e.target.value
+											}),
+											placeholder: "- New GitHub release uploader\n- Faster search filtering\n- Bug fixes",
+											className: "w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center justify-between gap-4 pt-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+													className: "inline-flex items-center gap-2 text-xs text-slate-700",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														type: "checkbox",
+														checked: releaseForm.mandatory,
+														onChange: (e) => setReleaseForm({
+															...releaseForm,
+															mandatory: e.target.checked
+														}),
+														className: "rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+													}), "Popup push update prompt (recommended)"]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+													className: "inline-flex items-center gap-2 text-xs text-slate-700",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														type: "checkbox",
+														checked: releaseForm.sendPushAlert,
+														onChange: (e) => setReleaseForm({
+															...releaseForm,
+															sendPushAlert: e.target.checked
+														}),
+														className: "rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+													}), "Broadcast live push notification"]
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "submit",
+												disabled: publishingRelease,
+												className: "px-5 py-2.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-xl transition-colors",
+												children: publishingRelease ? "Publishing..." : "Push Store Update Live"
+											})]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "text-base font-bold text-slate-900",
+										children: "Published Store Versions"
+									}), storeReleases.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm text-slate-500",
+										children: "No store updates published yet."
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-white",
+										children: storeReleases.map((rel) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "p-4 flex items-start justify-between gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1 min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center gap-2 text-xs",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "font-mono font-semibold text-slate-900",
+															children: [
+																"v",
+																rel.version,
+																" (build ",
+																rel.versionCode,
+																")"
+															]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-300",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "font-medium text-slate-800",
+															children: rel.title
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-300",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-500",
+															children: formatTimestamp(rel.createdAt)
+														})
+													]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-600 whitespace-pre-line",
+													children: rel.changelog
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: async () => {
+													await deleteStoreRelease(rel.id);
+													onNotify(`Deleted release v${rel.version}.`, "success");
+													await onRefreshAll();
+												},
+												className: "p-1.5 text-slate-400 hover:text-red-600 rounded-lg shrink-0",
+												title: "Delete release",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+											})]
+										}, rel.id))
+									})]
+								})
+							]
+						}),
+						activeTab === "notifications" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-8",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "border-b border-slate-200 pb-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "text-2xl font-bold tracking-tight text-slate-900",
+										children: "Live Push Notifications"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-sm text-slate-500 mt-0.5",
+										children: [
+											"Send instant in-app and browser push notifications to all active ",
+											ghConfig.storeName,
+											" users in real time."
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+									onSubmit: handleSendPushNotification,
+									className: "border border-slate-200 rounded-2xl p-6 bg-white space-y-4",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "text-base font-bold text-slate-900",
+											children: "Broadcast New Notification"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Notification Title *"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												required: true,
+												type: "text",
+												maxLength: 100,
+												value: notifForm.title,
+												onChange: (e) => setNotifForm({
+													...notifForm,
+													title: e.target.value
+												}),
+												placeholder: "e.g. New App Dropped: NoteVault v2.5",
+												className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+											})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Alert Type *"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+												value: notifForm.kind,
+												onChange: (e) => setNotifForm({
+													...notifForm,
+													kind: e.target.value
+												}),
+												className: "w-full h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: "announcement",
+														children: "Announcement"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: "app_update",
+														children: "App Update"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: "store_update",
+														children: "Store Update"
+													})
+												]
+											})] })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-medium text-slate-700 mb-1",
+											children: "Message Body *"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+											required: true,
+											rows: 3,
+											maxLength: 500,
+											value: notifForm.body,
+											onChange: (e) => setNotifForm({
+												...notifForm,
+												body: e.target.value
+											}),
+											placeholder: "Write a concise update or announcement message for users...",
+											className: "w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Link to App (optional)"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+												value: notifForm.targetAppId,
+												onChange: (e) => setNotifForm({
+													...notifForm,
+													targetAppId: e.target.value
+												}),
+												className: "w-full h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+													value: "",
+													children: "None (general alert)"
+												}), apps.map((a) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+													value: a.id,
+													children: [
+														a.name,
+														" (v",
+														a.version,
+														")"
+													]
+												}, a.id))]
+											})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "External Link URL (optional)"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "url",
+												maxLength: 600,
+												value: notifForm.actionUrl,
+												onChange: (e) => setNotifForm({
+													...notifForm,
+													actionUrl: e.target.value
+												}),
+												placeholder: "https://...",
+												className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+											})] })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "flex justify-end pt-2",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "submit",
+												disabled: sendingNotif,
+												className: "inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-xl transition-colors",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-4 h-4" }), sendingNotif ? "Sending..." : "Send Live Push Notification"]
+											})
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "text-base font-bold text-slate-900",
+										children: "Sent Notifications"
+									}), notifications.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm text-slate-500",
+										children: "No push notifications sent yet."
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-white",
+										children: notifications.map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "p-4 flex items-start justify-between gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1 min-w-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center gap-2 text-xs",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "font-semibold text-slate-900",
+															children: n.title
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-300",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: n.active ? "text-emerald-700 font-medium" : "text-amber-700",
+															children: n.active ? "Live" : "Paused"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-300",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-500",
+															children: formatTimestamp(n.createdAt)
+														})
+													]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-slate-600",
+													children: n.body
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-2 shrink-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: async () => {
+														await toggleNotificationActive(n);
+														onNotify(n.active ? "Notification paused." : "Notification live again.", "success");
+														await onRefreshAll();
+													},
+													className: "px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg",
+													children: n.active ? "Pause" : "Resume"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: async () => {
+														await deletePushNotification(n.id);
+														onNotify("Notification deleted.", "success");
+														await onRefreshAll();
+													},
+													className: "p-1.5 text-slate-400 hover:text-red-600 rounded-lg",
+													title: "Delete notification",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+												})]
+											})]
+										}, n.id))
+									})]
+								})
+							]
+						}),
+						activeTab === "maintenance" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-8",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "text-2xl font-bold tracking-tight text-slate-900",
+										children: "Maintenance Mode & Design Studio"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm text-slate-500 mt-0.5",
+										children: "Turn Maintenance Mode ON/OFF and customize its live appearance in real time — every user updates on the spot with zero refresh."
+									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										disabled: savingConfig,
+										onClick: async () => {
+											const nextConfig = {
+												...ghConfig,
+												maintenanceEnabled: !ghConfig.maintenanceEnabled
+											};
+											setGhConfig(nextConfig);
+											setSavingConfig(true);
+											try {
+												await saveStoreConfig(nextConfig);
+												onNotify(nextConfig.maintenanceEnabled ? "Maintenance Mode is now LIVE for all public users." : "Maintenance Mode turned OFF — Store is live again!", "success");
+											} catch (err) {
+												onNotify(err instanceof Error ? err.message : "Failed to toggle Maintenance Mode.", "error");
+											} finally {
+												setSavingConfig(false);
+											}
+										},
+										className: `px-5 py-2.5 text-sm font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${ghConfig.maintenanceEnabled ? "bg-emerald-700 hover:bg-emerald-800 text-white" : "bg-amber-600 hover:bg-amber-700 text-white"}`,
+										children: savingConfig ? "Syncing..." : ghConfig.maintenanceEnabled ? "Turn Maintenance OFF (Go Live)" : "Turn Maintenance ON Now"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `border rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 ${ghConfig.maintenanceEnabled ? "bg-amber-50/70 border-amber-200 text-amber-950" : "bg-emerald-50/60 border-emerald-200 text-emerald-950"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-sm font-bold",
+											children: ghConfig.maintenanceEnabled ? "Maintenance Mode is ACTIVE right now" : "Store is LIVE & open to all users"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs opacity-80",
+											children: ghConfig.maintenanceEnabled ? "Public visitors immediately see the custom Maintenance Screen below. Your Admin Mode stays fully accessible." : "Customize your maintenance theme, message, and progress bar below before enabling."
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-xs font-mono font-semibold uppercase tracking-wider",
+										children: ghConfig.maintenanceEnabled ? "MAINTENANCE ON" : "STORE ONLINE"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+									onSubmit: async (e) => {
+										e.preventDefault();
+										setSavingConfig(true);
+										try {
+											await saveStoreConfig(ghConfig);
+											onNotify("Maintenance design & settings synced live!", "success");
+										} catch (err) {
+											onNotify(err instanceof Error ? err.message : "Could not save maintenance settings.", "error");
+										} finally {
+											setSavingConfig(false);
+										}
+									},
+									className: "border border-slate-200 rounded-2xl p-6 bg-white space-y-6",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "space-y-2.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-semibold text-slate-700",
+												children: "Maintenance Page Theme"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "grid grid-cols-2 sm:grid-cols-4 gap-3",
+												children: [
+													{
+														id: "emerald",
+														label: "Emerald Studio",
+														swatch: "bg-gradient-to-br from-emerald-50 to-emerald-200 border-emerald-400"
+													},
+													{
+														id: "midnight",
+														label: "Midnight Dark",
+														swatch: "bg-gradient-to-br from-slate-900 to-emerald-950 border-slate-700"
+													},
+													{
+														id: "amber",
+														label: "Amber Upgrade",
+														swatch: "bg-gradient-to-br from-amber-50 to-amber-200 border-amber-400"
+													},
+													{
+														id: "minimal",
+														label: "Minimal Mono",
+														swatch: "bg-gradient-to-br from-white to-slate-200 border-slate-300"
+													}
+												].map((t) => {
+													const selected = ghConfig.maintenanceTheme === t.id;
+													return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+														type: "button",
+														onClick: () => setGhConfig({
+															...ghConfig,
+															maintenanceTheme: t.id
+														}),
+														className: `p-3 rounded-xl border text-left space-y-2 transition-all ${selected ? "border-emerald-600 ring-2 ring-emerald-600/15 bg-emerald-50/30" : "border-slate-200 hover:border-slate-300 bg-white"}`,
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `h-8 rounded-lg border ${t.swatch}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: "text-xs font-semibold text-slate-900",
+															children: t.label
+														})]
+													}, t.id);
+												})
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Maintenance Headline *"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												required: true,
+												type: "text",
+												maxLength: 100,
+												value: ghConfig.maintenanceTitle,
+												onChange: (e) => setGhConfig({
+													...ghConfig,
+													maintenanceTitle: e.target.value
+												}),
+												placeholder: "We are upgrading JK Store",
+												className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+											})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Estimated Return Time (ETA)"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "text",
+												maxLength: 80,
+												value: ghConfig.maintenanceEta,
+												onChange: (e) => setGhConfig({
+													...ghConfig,
+													maintenanceEta: e.target.value
+												}),
+												placeholder: "e.g. Back online in ~20 minutes",
+												className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+											})] })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-medium text-slate-700 mb-1",
+											children: "Maintenance Message *"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+											required: true,
+											rows: 3,
+											maxLength: 500,
+											value: ghConfig.maintenanceMessage,
+											onChange: (e) => setGhConfig({
+												...ghConfig,
+												maintenanceMessage: e.target.value
+											}),
+											placeholder: "Explain what is being upgraded so users feel confident...",
+											className: "w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "grid grid-cols-1 sm:grid-cols-2 gap-4 items-center",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+														className: "inline-flex items-center gap-2 text-xs font-medium text-slate-700",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+															type: "checkbox",
+															checked: ghConfig.maintenanceShowProgress,
+															onChange: (e) => setGhConfig({
+																...ghConfig,
+																maintenanceShowProgress: e.target.checked
+															}),
+															className: "rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+														}), "Show Live Progress Bar"]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "text-xs font-mono font-bold text-emerald-700 tabular-nums",
+														children: [ghConfig.maintenanceProgress, "%"]
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "range",
+													min: 0,
+													max: 100,
+													step: 5,
+													disabled: !ghConfig.maintenanceShowProgress,
+													value: ghConfig.maintenanceProgress,
+													onChange: (e) => setGhConfig({
+														...ghConfig,
+														maintenanceProgress: Number(e.target.value)
+													}),
+													className: "w-full accent-emerald-700 disabled:opacity-40"
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Support Email (optional)"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "email",
+												maxLength: 120,
+												value: ghConfig.maintenanceSupportEmail,
+												onChange: (e) => setGhConfig({
+													...ghConfig,
+													maintenanceSupportEmail: e.target.value
+												}),
+												placeholder: "support@yourdomain.com",
+												className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+											})] })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "inline-flex items-center gap-2 text-xs font-semibold text-slate-800",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "checkbox",
+													checked: ghConfig.maintenanceEnabled,
+													onChange: (e) => setGhConfig({
+														...ghConfig,
+														maintenanceEnabled: e.target.checked
+													}),
+													className: "rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+												}), "Enable Maintenance Mode when saving"]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "submit",
+												disabled: savingConfig,
+												className: "px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-50 rounded-xl transition-colors",
+												children: savingConfig ? "Syncing Live..." : "Save & Sync Live"
+											})]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-baseline justify-between",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "text-base font-bold text-slate-900",
+											children: "Live Maintenance Preview"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-xs text-slate-500",
+											children: "Exactly what public users will see"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MaintenanceView, {
+										config: ghConfig,
+										preview: true
+									})]
+								})
+							]
+						}),
+						activeTab === "users" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-6",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "border-b border-slate-200 pb-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+									className: "text-2xl font-bold tracking-tight text-slate-900",
+									children: "Live User Access Control"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm text-slate-500 mt-0.5",
+									children: "Disable or enable any user account in real time — disabled accounts are signed out immediately on the spot without refreshing."
+								})]
+							}), registeredUsers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500 bg-white",
+								children: "Signed-in users appear here automatically in real time."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-white overflow-hidden",
+								children: registeredUsers.map((u) => {
+									const isProtectedAdmin = isAdminEmail(u.email);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-3.5 min-w-0",
+											children: [u.photoURL ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+												src: u.photoURL,
+												alt: u.displayName,
+												referrerPolicy: "no-referrer",
+												className: "w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
+											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "w-10 h-10 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0",
+												children: (u.displayName || u.email || "U").slice(0, 1).toUpperCase()
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-sm font-semibold text-slate-900 truncate",
+														children: u.displayName || "User"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-xs font-mono text-slate-500 truncate",
+														children: u.email
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-xs mt-0.5",
+														children: isProtectedAdmin ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "font-semibold text-emerald-700",
+															children: "Authorized Admin"
+														}) : u.disabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "font-semibold text-red-600",
+															children: "Account Disabled"
+														}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "font-medium text-emerald-700",
+															children: "Active"
+														})
+													})
+												]
+											})]
+										}), !isProtectedAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: togglingUserUid === u.uid,
+											onClick: async () => {
+												setTogglingUserUid(u.uid);
+												try {
+													await setUserDisabledStatus(u.uid, !u.disabled);
+													onNotify(!u.disabled ? `Disabled ${u.email} — signed out live.` : `Re-enabled ${u.email}.`, "success");
+												} catch (err) {
+													onNotify(err instanceof Error ? err.message : "Could not update user status.", "error");
+												} finally {
+													setTogglingUserUid(null);
+												}
+											},
+											className: `inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${u.disabled ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-800" : "bg-red-50 hover:bg-red-100 text-red-700"}`,
+											children: u.disabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserCheck, { className: "w-3.5 h-3.5" }), "Enable Account"] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserX, { className: "w-3.5 h-3.5" }), "Disable Account"] })
+										})]
+									}, u.uid);
+								})
+							})]
+						}),
+						activeTab === "github" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-6",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "border-b border-slate-200 pb-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "text-2xl font-bold tracking-tight text-slate-900",
+										children: "GitHub Free Storage Settings"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm text-slate-500 mt-0.5",
+										children: "Host all app icons, screenshots, and APK builds for free on GitHub Repositories & GitHub Releases."
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+									onSubmit: handleSaveGitHubConfig,
+									className: "border border-slate-200 rounded-2xl p-6 bg-white space-y-5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Store Name"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "text",
+												maxLength: 60,
+												value: ghConfig.storeName,
+												onChange: (e) => setGhConfig({
+													...ghConfig,
+													storeName: e.target.value
+												}),
+												className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+											})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "block text-xs font-medium text-slate-700 mb-1",
+												children: "Store Tagline"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "text",
+												maxLength: 140,
+												value: ghConfig.tagline,
+												onChange: (e) => setGhConfig({
+													...ghConfig,
+													tagline: e.target.value
+												}),
+												className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+											})] })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-xs font-medium text-slate-700 mb-1",
+													children: "GitHub Username / Org"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "text",
+													maxLength: 100,
+													value: ghConfig.githubOwner,
+													onChange: (e) => setGhConfig({
+														...ghConfig,
+														githubOwner: e.target.value
+													}),
+													placeholder: "e.g. jaytailor9395",
+													className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-xs font-medium text-slate-700 mb-1",
+													children: "GitHub Storage Repository"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "text",
+													maxLength: 100,
+													value: ghConfig.githubRepo,
+													onChange: (e) => setGhConfig({
+														...ghConfig,
+														githubRepo: e.target.value
+													}),
+													placeholder: "e.g. JK-Store-Github",
+													className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-xs font-medium text-slate-700 mb-1",
+													children: "Branch"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "text",
+													maxLength: 60,
+													value: ghConfig.githubBranch,
+													onChange: (e) => setGhConfig({
+														...ghConfig,
+														githubBranch: e.target.value
+													}),
+													placeholder: "main",
+													className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													className: "block text-xs font-medium text-slate-700 mb-1",
+													children: "Assets Folder Path"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "text",
+													maxLength: 120,
+													value: ghConfig.assetsPath,
+													onChange: (e) => setGhConfig({
+														...ghConfig,
+														assetsPath: e.target.value
+													}),
+													placeholder: "assets",
+													className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+												})] })
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center justify-between gap-3 pt-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => setPickerState({
+													open: true,
+													mode: "repo-files",
+													target: "icon",
+													title: "Inspect Connected GitHub Storage Repo"
+												}),
+												className: "inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitBranch, { className: "w-3.5 h-3.5" }), "Browse Repo Files"]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "submit",
+												disabled: savingConfig,
+												className: "px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-50 rounded-xl",
+												children: savingConfig ? "Saving..." : "Save Storage Settings"
+											})]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "border border-slate-200 rounded-2xl p-6 bg-slate-50/70 space-y-3 text-sm",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "font-bold text-slate-900",
+										children: "How GitHub Free Storage Works"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+										className: "space-y-2 text-xs text-slate-600 leading-relaxed list-disc pl-5",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Icons & Screenshots" }),
+												": Served directly from",
+												" ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+													className: "font-mono text-slate-800",
+													children: "raw.githubusercontent.com"
+												}),
+												". Pasting a standard GitHub file link automatically converts it to a fast CDN raw URL."
+											] }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "APK & Binary Downloads" }),
+												": Hosted via",
+												" ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+													className: "font-mono text-slate-800",
+													children: "GitHub Releases"
+												}),
+												" (up to 2 GB per file free). Use \"Import from GitHub Release\" when adding an app to pull APK URLs, file sizes, and release notes automatically."
+											] }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Direct Browser Upload" }),
+												":",
+												" ",
+												serverGithubStatus.uploadEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-emerald-700 font-semibold",
+													children: "Active — server GITHUB_TOKEN detected. You can upload icons, screenshots, and APKs straight from the Add App form."
+												}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+													"To enable 1-click file uploads directly from this panel to your GitHub repo, add a GitHub Personal Access Token (with ",
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+														className: "font-mono",
+														children: "repo"
+													}),
+													" scope) as ",
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+														className: "font-mono text-slate-900",
+														children: "GITHUB_TOKEN"
+													}),
+													" in AI Studio Secrets. Browsing and importing from public repos works immediately with no token."
+												] })
+											] })
+										]
+									})]
+								})
+							]
+						}),
+						activeTab === "reviews" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+									className: "text-2xl font-bold tracking-tight text-slate-900",
+									children: "Review Moderation"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+									value: selectedReviewAppId,
+									onChange: (e) => setSelectedReviewAppId(e.target.value),
+									className: "h-10 px-3 text-sm bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-emerald-600",
+									children: apps.map((a) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+										value: a.id,
+										children: [
+											a.name,
+											" (",
+											a.ratingCount,
+											" ratings)"
+										]
+									}, a.id))
+								})]
+							}), loadingModReviews ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-32 bg-slate-100 rounded-2xl animate-pulse" }) : modReviews.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500 bg-white",
+								children: "No user reviews found for this app."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-white",
+								children: modReviews.map((rev) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 text-xs",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-semibold text-slate-900",
+													children: rev.userName
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-300",
+													children: "·"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "inline-flex items-center gap-0.5 font-mono text-slate-700",
+													children: [
+														rev.rating,
+														" ",
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, { className: "w-3 h-3 fill-amber-400 text-amber-400" })
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-300",
+													children: "·"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-mono text-slate-500",
+													children: ["v", rev.appVersion]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-300",
+													children: "·"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: rev.visible ? "text-emerald-700" : "text-amber-700",
+													children: rev.visible ? "Visible" : "Hidden"
+												})
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-sm text-slate-700",
+											children: rev.comment
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: async () => {
+												await toggleReviewVisibility(selectedReviewAppId, rev);
+												setModReviews(await fetchAppReviews(selectedReviewAppId, true));
+												onNotify(rev.visible ? "Review hidden." : "Review restored.", "success");
+											},
+											className: "px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg",
+											children: rev.visible ? "Hide" : "Show"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: async () => {
+												await deleteUserReview(selectedReviewAppId, rev);
+												setModReviews(await fetchAppReviews(selectedReviewAppId, true));
+												await onRefreshAll();
+												onNotify("Review deleted.", "success");
+											},
+											className: "px-3 py-1.5 text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg",
+											children: "Delete"
+										})]
+									})]
+								}, rev.id))
+							})]
+						})
+					]
+				})]
+			}),
+			editorOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed inset-0 z-40 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4",
+				role: "dialog",
+				"aria-modal": "true",
+				"aria-label": editingApp ? "Edit app" : "Upload new app",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between px-6 py-4 border-b border-slate-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-lg font-bold text-slate-900",
+							children: editingApp ? `Edit ${editingApp.name}` : "Upload New Free App"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setEditorOpen(false),
+							className: "p-1.5 text-slate-400 hover:text-slate-700 rounded-lg",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						onSubmit: handleSaveApp,
+						className: "flex-1 overflow-y-auto p-6 space-y-5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "App Name *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										maxLength: 80,
+										value: form.name,
+										onChange: (e) => setForm({
+											...form,
+											name: e.target.value
+										}),
+										placeholder: "e.g. NoteVault",
+										className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "Package ID *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										maxLength: 120,
+										value: form.packageName,
+										onChange: (e) => setForm({
+											...form,
+											packageName: e.target.value
+										}),
+										placeholder: "com.studio.myapp",
+										className: "w-full h-10 px-3 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "Developer *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										maxLength: 80,
+										value: form.developer,
+										onChange: (e) => setForm({
+											...form,
+											developer: e.target.value
+										}),
+										placeholder: "Developer or Studio Name",
+										className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "Category *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+										value: form.category,
+										onChange: (e) => setForm({
+											...form,
+											category: e.target.value
+										}),
+										className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-emerald-600",
+										children: APP_CATEGORIES.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+											value: c,
+											children: c
+										}, c))
+									})] })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-medium text-slate-700 mb-1",
+								children: "Short Tagline *"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								required: true,
+								maxLength: 140,
+								value: form.tagline,
+								onChange: (e) => setForm({
+									...form,
+									tagline: e.target.value
+								}),
+								placeholder: "One crisp line explaining what the app does",
+								className: "w-full h-10 px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-medium text-slate-700 mb-1",
+								children: "Full Description *"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+								required: true,
+								rows: 4,
+								maxLength: 4e3,
+								value: form.description,
+								onChange: (e) => setForm({
+									...form,
+									description: e.target.value
+								}),
+								placeholder: "Detailed description of features, permissions, and offline support...",
+								className: "w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "pt-4 border-t border-slate-200 space-y-4",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+										className: "text-sm font-bold text-slate-900",
+										children: "GitHub-Hosted Icon, Screenshots & APK"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center justify-between gap-2 mb-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "text-xs font-medium text-slate-700",
+											children: "App Icon URL (GitHub Raw) *"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 text-xs",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => setPickerState({
+													open: true,
+													mode: "repo-files",
+													target: "icon",
+													title: "Pick App Icon from GitHub Repo"
+												}),
+												className: "font-medium text-emerald-700 hover:text-emerald-900",
+												children: "Browse GitHub"
+											}), serverGithubStatus.uploadEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-300",
+													children: "·"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													onClick: () => iconFileRef.current?.click(),
+													className: "inline-flex items-center gap-1 font-medium text-slate-700 hover:text-slate-900",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3 h-3" }), uploadingTarget === "icon" ? "Uploading..." : "Upload Icon"]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													ref: iconFileRef,
+													type: "file",
+													accept: "image/png,image/jpeg,image/webp,image/svg+xml",
+													className: "hidden",
+													onChange: (e) => handleDirectFileUpload(e.target.files?.[0], "icon")
+												})
+											] })]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppIcon, {
+											src: form.iconUrl,
+											name: form.name || "App",
+											size: "sm"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											required: true,
+											type: "text",
+											value: form.iconUrl,
+											onChange: (e) => setForm({
+												...form,
+												iconUrl: normalizeGitHubUrl(e.target.value)
+											}),
+											placeholder: "https://raw.githubusercontent.com/user/repo/main/icons/app.png",
+											className: "flex-1 h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})]
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center justify-between gap-2 mb-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "text-xs font-medium text-slate-700",
+											children: "APK Download URL (GitHub Releases) *"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 text-xs",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => setPickerState({
+													open: true,
+													mode: "releases",
+													target: "apk",
+													title: "Import APK & Notes from GitHub Releases"
+												}),
+												className: "font-medium text-emerald-700 hover:text-emerald-900",
+												children: "Import GitHub Release"
+											}), serverGithubStatus.uploadEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-slate-300",
+													children: "·"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													onClick: () => apkFileRef.current?.click(),
+													className: "inline-flex items-center gap-1 font-medium text-slate-700 hover:text-slate-900",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3 h-3" }), uploadingTarget === "apk" ? "Uploading APK..." : "Upload APK"]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													ref: apkFileRef,
+													type: "file",
+													accept: ".apk,.aab,.zip",
+													className: "hidden",
+													onChange: (e) => handleDirectFileUpload(e.target.files?.[0], "apk")
+												})
+											] })]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										type: "text",
+										value: form.downloadUrl,
+										onChange: (e) => setForm({
+											...form,
+											downloadUrl: normalizeGitHubUrl(e.target.value)
+										}),
+										placeholder: "https://github.com/user/repo/releases/download/v1.0.0/app.apk",
+										className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between mb-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												className: "text-xs font-medium text-slate-700",
+												children: "Feature Banner URL"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-2 text-xs",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => setPickerState({
+															open: true,
+															mode: "repo-files",
+															target: "banner",
+															title: "Pick Feature Banner from GitHub"
+														}),
+														className: "text-emerald-700 hover:text-emerald-900 font-medium",
+														children: "Browse"
+													}),
+													serverGithubStatus.uploadEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => bannerFileRef.current?.click(),
+														className: "text-slate-700 hover:text-slate-900 font-medium",
+														children: uploadingTarget === "banner" ? "Uploading..." : "Upload"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														ref: bannerFileRef,
+														type: "file",
+														accept: "image/png,image/jpeg,image/webp",
+														className: "hidden",
+														onChange: (e) => handleDirectFileUpload(e.target.files?.[0], "banner")
+													})
+												]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											value: form.bannerUrl,
+											onChange: (e) => setForm({
+												...form,
+												bannerUrl: normalizeGitHubUrl(e.target.value)
+											}),
+											placeholder: "Optional 16:9 GitHub image URL",
+											className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "block text-xs font-medium text-slate-700 mb-1",
+											children: "GitHub Repo (owner/repo)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											value: form.githubRepo,
+											onChange: (e) => setForm({
+												...form,
+												githubRepo: e.target.value
+											}),
+											placeholder: "username/my-app",
+											className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+										})] })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between mb-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											className: "text-xs font-medium text-slate-700",
+											children: "Screenshot URLs (one per line, max 6)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 text-xs",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setPickerState({
+														open: true,
+														mode: "repo-files",
+														target: "screenshot",
+														title: "Add Screenshot from GitHub Repo"
+													}),
+													className: "text-emerald-700 hover:text-emerald-900 font-medium",
+													children: "Add from GitHub"
+												}),
+												serverGithubStatus.uploadEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => screenshotFileRef.current?.click(),
+													className: "text-slate-700 hover:text-slate-900 font-medium",
+													children: uploadingTarget === "screenshot" ? "Uploading..." : "Upload Image"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													ref: screenshotFileRef,
+													type: "file",
+													accept: "image/png,image/jpeg,image/webp",
+													className: "hidden",
+													onChange: (e) => handleDirectFileUpload(e.target.files?.[0], "screenshot")
+												})
+											]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+										rows: 2,
+										value: screenshotsText,
+										onChange: (e) => setScreenshotsText(e.target.value),
+										placeholder: "https://raw.githubusercontent.com/user/repo/main/screenshots/1.png",
+										className: "w-full p-2.5 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+									})] })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-200",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "Version *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										value: form.version,
+										onChange: (e) => setForm({
+											...form,
+											version: e.target.value
+										}),
+										placeholder: "1.0.0",
+										className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "Version Code *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										type: "number",
+										min: 1,
+										value: form.versionCode,
+										onChange: (e) => setForm({
+											...form,
+											versionCode: Number(e.target.value)
+										}),
+										className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "File Size *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										value: form.fileSize,
+										onChange: (e) => setForm({
+											...form,
+											fileSize: e.target.value
+										}),
+										placeholder: "14.2 MB",
+										className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "Min Android *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										value: form.minAndroid,
+										onChange: (e) => setForm({
+											...form,
+											minAndroid: e.target.value
+										}),
+										placeholder: "Android 8.0+",
+										className: "w-full h-10 px-3 text-xs border border-slate-200 rounded-lg"
+									})] })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-medium text-slate-700 mb-1",
+								children: "What's New / Release Log"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+								rows: 2,
+								maxLength: 1500,
+								value: form.whatsNew,
+								onChange: (e) => setForm({
+									...form,
+									whatsNew: e.target.value
+								}),
+								className: "w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center gap-6 pt-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "inline-flex items-center gap-2 text-xs font-medium text-slate-700",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "checkbox",
+										checked: form.published,
+										onChange: (e) => setForm({
+											...form,
+											published: e.target.checked
+										}),
+										className: "rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+									}), "Published (visible in Storefront)"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "inline-flex items-center gap-2 text-xs font-medium text-slate-700",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "checkbox",
+										checked: form.featured,
+										onChange: (e) => setForm({
+											...form,
+											featured: e.target.checked
+										}),
+										className: "rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+									}), "Featured Hero Spotlight"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-end gap-3 pt-4 border-t border-slate-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setEditorOpen(false),
+									className: "px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl",
+									children: "Cancel"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "submit",
+									disabled: savingApp,
+									className: "inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-xl",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4" }), savingApp ? "Saving..." : editingApp ? "Save Changes" : "Publish App"]
+								})]
+							})
+						]
+					})]
+				})
+			}),
+			versionModalApp && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed inset-0 z-40 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4",
+				role: "dialog",
+				"aria-modal": "true",
+				"aria-label": "Push app version update",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "bg-white border border-slate-200 rounded-2xl w-full max-w-lg overflow-hidden shadow-xl",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between px-6 py-4 border-b border-slate-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+							className: "text-base font-bold text-slate-900",
+							children: ["Push Update for ", versionModalApp.name]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "text-xs font-mono text-slate-500",
+							children: [
+								"Current: v",
+								versionModalApp.version,
+								" (code ",
+								versionModalApp.versionCode,
+								")"
+							]
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setVersionModalApp(null),
+							className: "p-1.5 text-slate-400 hover:text-slate-700 rounded-lg",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						onSubmit: handlePushVersion,
+						className: "p-6 space-y-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-3 gap-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "New Version *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										value: versionBump.version,
+										onChange: (e) => setVersionBump({
+											...versionBump,
+											version: e.target.value
+										}),
+										className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "Version Code *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										type: "number",
+										min: versionModalApp.versionCode + 1,
+										value: versionBump.versionCode,
+										onChange: (e) => setVersionBump({
+											...versionBump,
+											versionCode: Number(e.target.value)
+										}),
+										className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg"
+									})] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "block text-xs font-medium text-slate-700 mb-1",
+										children: "APK Size *"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										required: true,
+										value: versionBump.fileSize,
+										onChange: (e) => setVersionBump({
+											...versionBump,
+											fileSize: e.target.value
+										}),
+										className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg"
+									})] })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between mb-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "text-xs font-medium text-slate-700",
+									children: "New GitHub APK URL *"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setPickerState({
+										open: true,
+										mode: "releases",
+										target: "version-apk",
+										title: `Import New Release for ${versionModalApp.name}`
+									}),
+									className: "text-xs font-medium text-emerald-700 hover:text-emerald-900",
+									children: "Import from GitHub Release"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								required: true,
+								type: "text",
+								value: versionBump.downloadUrl,
+								onChange: (e) => setVersionBump({
+									...versionBump,
+									downloadUrl: normalizeGitHubUrl(e.target.value)
+								}),
+								className: "w-full h-10 px-3 text-xs font-mono border border-slate-200 rounded-lg"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-medium text-slate-700 mb-1",
+								children: "Release Changelog (What's New) *"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+								required: true,
+								rows: 3,
+								maxLength: 1500,
+								value: versionBump.whatsNew,
+								onChange: (e) => setVersionBump({
+									...versionBump,
+									whatsNew: e.target.value
+								}),
+								placeholder: "Describe bug fixes, new features, and performance improvements...",
+								className: "w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "inline-flex items-center gap-2 text-xs text-slate-700",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "checkbox",
+									checked: versionBump.sendPushAlert,
+									onChange: (e) => setVersionBump({
+										...versionBump,
+										sendPushAlert: e.target.checked
+									}),
+									className: "rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+								}), "Send live push notification to users about this update"]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex justify-end gap-2 pt-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setVersionModalApp(null),
+									className: "px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 rounded-lg",
+									children: "Cancel"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "submit",
+									disabled: pushingVersion,
+									className: "px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-lg",
+									children: pushingVersion ? "Publishing..." : "Push Update Live"
+								})]
+							})
+						]
+					})]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitHubAssetPickerModal, {
+				open: pickerState.open,
+				mode: pickerState.mode,
+				defaultOwner: resolvedGhOwner,
+				defaultRepo: resolvedGhRepo,
+				defaultBranch: resolvedGhBranch,
+				defaultPath: ghConfig.assetsPath,
+				title: pickerState.title,
+				onClose: () => setPickerState((prev) => ({
+					...prev,
+					open: false
+				})),
+				onPick: handleGitHubAssetPicked
+			})
+		]
+	});
+}
+export { AdminPanelView, AdminPanelView as default };

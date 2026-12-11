@@ -84,6 +84,11 @@ class MainActivity : AppCompatActivity() {
     private var authPopupWebView: WebView? = null
     private var pendingApkDownloadId: Long = -1L
     private var pendingApkFileName: String? = null
+    private var lastBackPressMs: Long = 0L
+    private var safeTopDp: Int = 0
+    private var safeBottomDp: Int = 0
+    private var safeLeftDp: Int = 0
+    private var safeRightDp: Int = 0
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -286,6 +291,32 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun getInstalledVersionCode(pkg: String?): Long {
+            if (pkg.isNullOrBlank() || !pkg.matches(Regex("^[a-zA-Z0-9._-]{3,120}$"))) return -1L
+            return try {
+                val info = packageManager.getPackageInfo(pkg, 0)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    info.longVersionCode
+                } else {
+                    @Suppress("DEPRECATION")
+                    info.versionCode.toLong()
+                }
+            } catch (_: Exception) {
+                -1L
+            }
+        }
+
+        @JavascriptInterface
+        fun getInstalledVersionName(pkg: String?): String {
+            if (pkg.isNullOrBlank() || !pkg.matches(Regex("^[a-zA-Z0-9._-]{3,120}$"))) return ""
+            return try {
+                packageManager.getPackageInfo(pkg, 0).versionName ?: ""
+            } catch (_: Exception) {
+                ""
+            }
+        }
+
+        @JavascriptInterface
         fun openApp(pkg: String?): Boolean {
             if (pkg.isNullOrBlank() || !pkg.matches(Regex("^[a-zA-Z0-9._-]{3,120}$"))) return false
             return try {
@@ -359,15 +390,42 @@ class MainActivity : AppCompatActivity() {
             override fun handleOnBackPressed() {
                 if (authDialog?.isShowing == true) {
                     closeAuthPopup()
-                } else if (webView.canGoBack()) {
-                    webView.goBack()
-                } else {
-                    finish()
+                    return
+                }
+                webView.evaluateJavascript(
+                    "(function(){ return window.__jkHandleHardwareBack ? window.__jkHandleHardwareBack() : false; })()"
+                ) { result ->
+                    if (result == "true") {
+                        return@evaluateJavascript
+                    }
+                    if (webView.canGoBack()) {
+                        webView.goBack()
+                        return@evaluateJavascript
+                    }
+                    val now = System.currentTimeMillis()
+                    if (now - lastBackPressMs < 2000L) {
+                        finish()
+                    } else {
+                        lastBackPressMs = now
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Press back again to exit",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 }
             }
         })
 
         webView.loadUrl(LOCAL_APP_URL)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::webView.isInitialized) {
+            injectSafeAreaCss()
+            webView.evaluateJavascript("window.__jkOnAppResume && window.__jkOnAppResume();", null)
+        }
     }
 
     private fun configureEdgeToEdgeDisplay() {
@@ -393,15 +451,34 @@ class MainActivity : AppCompatActivity() {
         controller.isAppearanceLightNavigationBars = true
     }
 
+    private fun injectSafeAreaCss() {
+        if (!::webView.isInitialized) return
+        val js = "document.documentElement.style.setProperty('--jk-safe-top','${safeTopDp}px');" +
+            "document.documentElement.style.setProperty('--jk-safe-bottom','${safeBottomDp}px');" +
+            "document.documentElement.style.setProperty('--jk-safe-left','${safeLeftDp}px');" +
+            "document.documentElement.style.setProperty('--jk-safe-right','${safeRightDp}px');"
+        runOnUiThread {
+            webView.evaluateJavascript(js, null)
+        }
+    }
+
     private fun applyResponsiveSystemInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { view, windowInsets ->
-            val insets = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-                    or WindowInsetsCompat.Type.displayCutout()
-                    or WindowInsetsCompat.Type.ime()
+            val systemBars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
-            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
-            windowInsets
+            val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+            val density = resources.displayMetrics.density.coerceAtLeast(1f)
+
+            safeTopDp = kotlin.math.ceil((systemBars.top / density).toDouble()).toInt()
+            safeBottomDp = if (ime.bottom > 0) 0 else kotlin.math.ceil((systemBars.bottom / density).toDouble()).toInt()
+            safeLeftDp = kotlin.math.ceil((systemBars.left / density).toDouble()).toInt()
+            safeRightDp = kotlin.math.ceil((systemBars.right / density).toDouble()).toInt()
+
+            // True full-screen edge-to-edge WebView; only pad bottom for IME keyboard
+            view.setPadding(0, 0, 0, ime.bottom)
+            injectSafeAreaCss()
+            WindowInsetsCompat.CONSUMED
         }
         ViewCompat.requestApplyInsets(rootContainer)
     }
@@ -597,6 +674,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 swipeRefresh.isRefreshing = false
+                injectSafeAreaCss()
                 hideSplashOverlay()
             }
 

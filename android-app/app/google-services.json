@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "155987526925-t2hdqpid6hmmab1rb0gkhqtvjh2td25t.apps.googleusercontent.com",
+          "client_id": "155987526925-q6ru0hq4mq2jfhj51unl5smurj3aqno2.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.jkstore.app",
-            "certificate_hash": "1e22fc693b88cd65c2701c5350905b04a4066873"
+            "certificate_hash": "7578393fef03a61e20e3f11011b7367cdbb27c85"
           }
         },
         {
