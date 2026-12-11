@@ -9,21 +9,25 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.view.View
+import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.DownloadListener
 import android.webkit.URLUtil
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.Toast
@@ -33,20 +37,28 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.webkit.WebViewAssetLoader
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
 
     companion object {
-        private const val STORE_URL = "https://ais-pre-vk4emp65gfspu3otsydrps-208241509086.asia-east1.run.app"
+        private const val LOCAL_APP_HOST = "appassets.androidplatform.net"
+        private const val LOCAL_APP_URL = "https://appassets.androidplatform.net/index.html"
     }
 
+    private lateinit var rootContainer: FrameLayout
     private lateinit var webView: WebView
     private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var progressBar: ProgressBar
     private lateinit var offlineContainer: LinearLayout
     private lateinit var retryButton: Button
+    private lateinit var assetLoader: WebViewAssetLoader
 
     private var pendingApkDownloadId: Long = -1L
     private var pendingApkFileName: String? = null
@@ -70,13 +82,24 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        configureEdgeToEdgeDisplay()
         setContentView(R.layout.activity_main)
 
+        rootContainer = findViewById(R.id.rootContainer)
         webView = findViewById(R.id.webView)
         swipeRefresh = findViewById(R.id.swipeRefresh)
         progressBar = findViewById(R.id.progressBar)
         offlineContainer = findViewById(R.id.offlineContainer)
         retryButton = findViewById(R.id.retryButton)
+
+        applyResponsiveSystemInsets()
+
+        // Serve bundled JK Store web app directly from APK assets (Zero 404 Page Not Found)
+        assetLoader = WebViewAssetLoader.Builder()
+            .setDomain(LOCAL_APP_HOST)
+            .addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
 
         requestNotificationPermissionIfNeeded()
         registerApkDownloadReceiver()
@@ -89,10 +112,15 @@ class MainActivity : AppCompatActivity() {
             webView.reload()
         }
 
+        // Only allow pull-to-refresh when WebView is scrolled all the way to the top
+        swipeRefresh.setOnChildScrollUpCallback { _, _ ->
+            webView.scrollY > 0
+        }
+
         retryButton.setOnClickListener {
             offlineContainer.visibility = View.GONE
             webView.visibility = View.VISIBLE
-            webView.loadUrl(STORE_URL)
+            webView.loadUrl(LOCAL_APP_URL)
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -105,7 +133,43 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        webView.loadUrl(STORE_URL)
+        webView.loadUrl(LOCAL_APP_URL)
+    }
+
+    private fun configureEdgeToEdgeDisplay() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        @Suppress("DEPRECATION")
+        window.statusBarColor = Color.TRANSPARENT
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = Color.TRANSPARENT
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
+
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.isAppearanceLightStatusBars = true
+        controller.isAppearanceLightNavigationBars = true
+    }
+
+    private fun applyResponsiveSystemInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+                    or WindowInsetsCompat.Type.displayCutout()
+                    or WindowInsetsCompat.Type.ime()
+            )
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(rootContainer)
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -136,10 +200,19 @@ class MainActivity : AppCompatActivity() {
         settings.databaseEnabled = true
         settings.loadWithOverviewMode = true
         settings.useWideViewPort = true
+        settings.setSupportZoom(false)
+        settings.builtInZoomControls = false
+        settings.displayZoomControls = false
+        settings.textZoom = 100
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         settings.setSupportMultipleWindows(false)
+        settings.cacheMode = WebSettings.LOAD_DEFAULT
+
+        webView.overScrollMode = View.OVER_SCROLL_NEVER
+        webView.isVerticalScrollBarEnabled = false
+        webView.isHorizontalScrollBarEnabled = false
 
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
@@ -152,6 +225,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? {
+                val uri = request?.url ?: return null
+                if (uri.host.equals(LOCAL_APP_HOST, ignoreCase = true)) {
+                    val assetResponse = assetLoader.shouldInterceptRequest(uri)
+                    if (assetResponse != null) {
+                        return assetResponse
+                    }
+                    // SPA route fallback to index.html so no route ever shows 404
+                    if (request.isForMainFrame) {
+                        return assetLoader.shouldInterceptRequest(Uri.parse(LOCAL_APP_URL))
+                    }
+                }
+                return super.shouldInterceptRequest(view, request)
+            }
+
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 offlineContainer.visibility = View.GONE
                 webView.visibility = View.VISIBLE
@@ -172,14 +263,24 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 val host = uri.host?.lowercase() ?: return true
-                val storeHost = Uri.parse(STORE_URL).host?.lowercase()
-
-                if (host == storeHost) {
+                if (host == LOCAL_APP_HOST) {
                     return false
                 }
 
-                val customTabs = CustomTabsIntent.Builder().setShowTitle(true).build()
-                customTabs.launchUrl(this@MainActivity, uri)
+                // Direct APK/binary links should download seamlessly
+                val pathLower = uri.path?.lowercase() ?: ""
+                if (pathLower.endsWith(".apk") || pathLower.endsWith(".zip")) {
+                    startSecureDownload(uri.toString(), webView.settings.userAgentString, "", "application/vnd.android.package-archive")
+                    return true
+                }
+
+                // Open external pages & OAuth sign-in cleanly in Chrome Custom Tabs
+                try {
+                    val customTabs = CustomTabsIntent.Builder().setShowTitle(true).build()
+                    customTabs.launchUrl(this@MainActivity, uri)
+                } catch (_: Exception) {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                }
                 return true
             }
 
@@ -190,8 +291,13 @@ class MainActivity : AppCompatActivity() {
             ) {
                 if (request?.isForMainFrame == true) {
                     swipeRefresh.isRefreshing = false
-                    webView.visibility = View.GONE
-                    offlineContainer.visibility = View.VISIBLE
+                    val urlStr = request.url?.toString() ?: ""
+                    if (!urlStr.startsWith("https://$LOCAL_APP_HOST")) {
+                        webView.loadUrl(LOCAL_APP_URL)
+                    } else {
+                        webView.visibility = View.GONE
+                        offlineContainer.visibility = View.VISIBLE
+                    }
                 }
             }
         }
@@ -216,7 +322,9 @@ class MainActivity : AppCompatActivity() {
                 .replace(Regex("[^a-zA-Z0-9._-]"), "_")
 
             val request = DownloadManager.Request(Uri.parse(url)).apply {
-                setMimeType(mimeType)
+                if (mimeType.isNotBlank()) {
+                    setMimeType(mimeType)
+                }
                 addRequestHeader("User-Agent", userAgent)
                 setTitle(fileName)
                 setDescription("Downloading from JK Store...")

@@ -3,8 +3,9 @@
     <style name="Theme.JKStore" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/jk_emerald</item>
         <item name="colorPrimaryDark">@color/jk_emerald_dark</item>
-        <item name="android:statusBarColor">@color/jk_surface</item>
+        <item name="android:windowBackground">@color/jk_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">@color/jk_surface</item>
     </style>
 </resources>
