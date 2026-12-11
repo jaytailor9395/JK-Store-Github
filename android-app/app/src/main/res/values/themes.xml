@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.JKStore" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/jk_emerald</item>
+        <item name="colorPrimaryDark">@color/jk_emerald_dark</item>
+        <item name="android:statusBarColor">@color/jk_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/jk_surface</item>
+    </style>
+</resources>
