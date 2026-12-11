@@ -273,6 +273,43 @@ class MainActivity : AppCompatActivity() {
                 webView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
             }
         }
+
+        @JavascriptInterface
+        fun isPackageInstalled(pkg: String?): Boolean {
+            if (pkg.isNullOrBlank() || !pkg.matches(Regex("^[a-zA-Z0-9._-]{3,120}$"))) return false
+            return try {
+                packageManager.getPackageInfo(pkg, 0)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun openApp(pkg: String?): Boolean {
+            if (pkg.isNullOrBlank() || !pkg.matches(Regex("^[a-zA-Z0-9._-]{3,120}$"))) return false
+            return try {
+                val intent = packageManager.getLaunchIntentForPackage(pkg) ?: return false
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun uninstallApp(pkg: String?): Boolean {
+            if (pkg.isNullOrBlank() || !pkg.matches(Regex("^[a-zA-Z0-9._-]{3,120}$"))) return false
+            return try {
+                val intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:$pkg"))
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
