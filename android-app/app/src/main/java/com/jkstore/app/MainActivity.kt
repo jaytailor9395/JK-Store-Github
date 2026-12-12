@@ -29,6 +29,7 @@ import android.webkit.CookieManager
 import android.webkit.DownloadListener
 import android.webkit.JavascriptInterface
 import android.webkit.URLUtil
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -90,6 +91,7 @@ class MainActivity : AppCompatActivity() {
 
     private var authDialog: Dialog? = null
     private var authPopupWebView: WebView? = null
+    private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var pendingApkDownloadId: Long = -1L
     private var pendingApkFileName: String? = null
     private var lastBackPressMs: Long = 0L
@@ -115,8 +117,37 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private val notificationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    private val runtimePermissionsLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
+
+    private val fileChooserLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val callback = filePathCallback
+            filePathCallback = null
+            if (callback == null) return@registerForActivityResult
+
+            if (result.resultCode != RESULT_OK || result.data == null) {
+                callback.onReceiveValue(null)
+                return@registerForActivityResult
+            }
+
+            val data = result.data
+            val uris = mutableListOf<Uri>()
+            val clipData = data?.clipData
+            if (clipData != null) {
+                for (i in 0 until clipData.itemCount) {
+                    clipData.getItemAt(i)?.uri?.let { uris.add(it) }
+                }
+            } else {
+                data?.data?.let { uris.add(it) }
+            }
+
+            if (uris.isNotEmpty()) {
+                callback.onReceiveValue(uris.toTypedArray())
+            } else {
+                callback.onReceiveValue(null)
+            }
+        }
 
     @Suppress("DEPRECATION")
     private val legacyGoogleSignInLauncher =
@@ -321,6 +352,37 @@ class MainActivity : AppCompatActivity() {
         fun isAndroidApp(): Boolean = true
 
         @JavascriptInterface
+        fun getApiBaseUrl(): String {
+            return try {
+                getString(R.string.jk_api_base_url).trim().trimEnd('/')
+            } catch (_: Exception) {
+                ""
+            }
+        }
+
+        @JavascriptInterface
+        fun shareText(title: String?, text: String?): Boolean {
+            val safeText = text?.trim().orEmpty()
+            if (safeText.isEmpty()) return false
+            val safeTitle = title?.trim().orEmpty().ifEmpty { getString(R.string.app_name) }
+            runOnUiThread {
+                try {
+                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, safeTitle)
+                        putExtra(Intent.EXTRA_TEXT, safeText)
+                    }
+                    val chooser = Intent.createChooser(sendIntent, safeTitle).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    startActivity(chooser)
+                } catch (_: Exception) {
+                }
+            }
+            return true
+        }
+
+        @JavascriptInterface
         fun isNetworkAvailable(): Boolean = isNetworkConnected()
 
         @JavascriptInterface
@@ -488,16 +550,18 @@ class MainActivity : AppCompatActivity() {
             } else {
                 true
             }
+            val storageGranted = hasFileMediaPermission()
             return JSONObject().apply {
                 put("notifications", notifGranted)
                 put("installPackages", installGranted)
+                put("storage", storageGranted)
             }.toString()
         }
 
         @JavascriptInterface
         fun requestAllPermissions() {
             runOnUiThread {
-                requestNotificationPermissionIfNeeded()
+                requestRuntimePermissionsIfNeeded()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
                     try {
                         val intent = Intent(
@@ -579,7 +643,7 @@ class MainActivity : AppCompatActivity() {
             .addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
-        requestNotificationPermissionIfNeeded()
+        requestRuntimePermissionsIfNeeded()
         registerApkDownloadReceiver()
         registerLiveNetworkMonitor()
         configureWebView()
@@ -725,13 +789,51 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun requestNotificationPermissionIfNeeded() {
+    private fun hasFileMediaPermission(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_MEDIA_IMAGES
+            ) == PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
+                ) == PackageManager.PERMISSION_GRANTED
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_MEDIA_IMAGES
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+    private fun requestRuntimePermissionsIfNeeded() {
+        val missing = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED
             ) {
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                missing.add(Manifest.permission.POST_NOTIFICATIONS)
             }
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                missing.add(Manifest.permission.READ_MEDIA_IMAGES)
+            }
+        } else {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                missing.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+            }
+        }
+        if (missing.isNotEmpty()) {
+            runtimePermissionsLauncher.launch(missing.toTypedArray())
         }
     }
 
@@ -758,7 +860,7 @@ class MainActivity : AppCompatActivity() {
         settings.displayZoomControls = false
         settings.textZoom = 100
         settings.allowFileAccess = false
-        settings.allowContentAccess = false
+        settings.allowContentAccess = true
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         settings.setSupportMultipleWindows(true)
         settings.javaScriptCanOpenWindowsAutomatically = true
@@ -774,6 +876,61 @@ class MainActivity : AppCompatActivity() {
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
 
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(
+                webView: WebView?,
+                callback: ValueCallback<Array<Uri>>?,
+                fileChooserParams: FileChooserParams?
+            ): Boolean {
+                filePathCallback?.onReceiveValue(null)
+                filePathCallback = callback
+
+                val acceptTypes = fileChooserParams?.acceptTypes
+                    ?.map { it.trim().lowercase() }
+                    ?.filter { it.isNotEmpty() }
+                    ?: emptyList()
+
+                val onlyImages = acceptTypes.isNotEmpty() && acceptTypes.all {
+                    it.startsWith("image/") || it == ".png" || it == ".jpg" || it == ".jpeg" || it == ".webp" || it == ".svg"
+                }
+
+                val allowMultiple = fileChooserParams?.mode == FileChooserParams.MODE_OPEN_MULTIPLE
+
+                val primaryIntent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    type = if (onlyImages) "image/*" else "*/*"
+                    if (allowMultiple) {
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                    }
+                }
+
+                return try {
+                    fileChooserLauncher.launch(primaryIntent)
+                    true
+                } catch (_: Exception) {
+                    try {
+                        val fallbackIntent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = if (onlyImages) "image/*" else "*/*"
+                            if (allowMultiple) {
+                                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                            }
+                        }
+                        fileChooserLauncher.launch(Intent.createChooser(fallbackIntent, "Select file"))
+                        true
+                    } catch (_: Exception) {
+                        filePathCallback?.onReceiveValue(null)
+                        filePathCallback = null
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Unable to open file picker on this device.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        false
+                    }
+                }
+            }
+
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
                 progressBar.visibility = if (newProgress in 1..99 && splashOverlay.visibility != View.VISIBLE) {
@@ -1025,6 +1182,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        filePathCallback?.onReceiveValue(null)
+        filePathCallback = null
         closeAuthPopup()
         if (networkCallbackRegistered) {
             try {

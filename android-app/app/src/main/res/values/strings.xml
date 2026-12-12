@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">JK Store</string>
     <string name="jk_web_client_id" translatable="false">155987526925-oepkvnmc3qh8nbkfpr04uprq8p6f9350.apps.googleusercontent.com</string>
+    <string name="jk_api_base_url" translatable="false">https://ais-dev-vk4emp65gfspu3otsydrps-208241509086.asia-east1.run.app</string>
     <string name="offline_title">No Internet Connection</string>
     <string name="offline_message">Mobile Data or Wi-Fi is turned off. Please enable internet and try again.</string>
     <string name="retry_button">Try Again</string>
