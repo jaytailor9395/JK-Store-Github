@@ -979,8 +979,25 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun notifyAppReady() {
+            runOnUiThread {
+                hideSplashOverlay()
+            }
+        }
+
+        @JavascriptInterface
         fun setDarkStatusBar(isDark: Boolean) {
             runOnUiThread {
+                try {
+                    getSharedPreferences("jk_store_prefs", Context.MODE_PRIVATE)
+                        .edit()
+                        .putBoolean("dark_mode", isDark)
+                        .apply()
+                } catch (_: Exception) {
+                }
+                val bg = if (isDark) Color.parseColor("#090D16") else Color.WHITE
+                if (::rootContainer.isInitialized) rootContainer.setBackgroundColor(bg)
+                if (::webView.isInitialized) webView.setBackgroundColor(bg)
                 val controller = WindowInsetsControllerCompat(window, window.decorView)
                 controller.isAppearanceLightStatusBars = !isDark
                 controller.isAppearanceLightNavigationBars = !isDark
@@ -1038,6 +1055,22 @@ class MainActivity : AppCompatActivity() {
         splashOverlay = findViewById(R.id.splashOverlay)
         offlineContainer = findViewById(R.id.offlineContainer)
         retryButton = findViewById(R.id.retryButton)
+
+        // Zero-flicker cold-launch dark/light surface alignment
+        val savedDark = try {
+            getSharedPreferences("jk_store_prefs", Context.MODE_PRIVATE).getBoolean("dark_mode", false)
+        } catch (_: Exception) {
+            false
+        }
+        if (savedDark) {
+            val darkBg = Color.parseColor("#090D16")
+            rootContainer.setBackgroundColor(darkBg)
+            splashOverlay.setBackgroundColor(darkBg)
+            webView.setBackgroundColor(darkBg)
+            val controller = WindowInsetsControllerCompat(window, window.decorView)
+            controller.isAppearanceLightStatusBars = false
+            controller.isAppearanceLightNavigationBars = false
+        }
 
         applyResponsiveSystemInsets()
 
@@ -1109,7 +1142,24 @@ class MainActivity : AppCompatActivity() {
                     val key = installerLaunchedForKey ?: "apk"
                     dispatchApkDownloadState(key, "installing", 100, 0L, 0L, null)
                     installDownloadedApkFile(apkFile)
+                } else {
+                    val key = installerLaunchedForKey ?: "apk"
+                    installerLaunchedForKey = null
+                    dispatchApkDownloadState(key, "failed", 0, 0L, 0L, "Downloaded APK file not found. Please tap Update again.")
                 }
+            } else {
+                // User returned from Settings without granting Install Unknown Apps permission
+                val key = installerLaunchedForKey ?: "apk"
+                pendingInstallApkPath = null
+                installerLaunchedForKey = null
+                dispatchApkDownloadState(
+                    key,
+                    "failed",
+                    0,
+                    0L,
+                    0L,
+                    "Please allow 'Install unknown apps' for JK Store in Settings, then tap Update again."
+                )
             }
         } else {
             val finishedKey = installerLaunchedForKey
@@ -1493,7 +1543,8 @@ class MainActivity : AppCompatActivity() {
                 injectSafeAreaCss()
                 dispatchNetworkState(isNetworkConnected())
                 dispatchDeviceSecurityState()
-                hideSplashOverlay()
+                // Wait cleanly for React notifyAppReady() to prevent auth/splash flicker, with safety fallback
+                splashOverlay.postDelayed({ hideSplashOverlay() }, 1800L)
             }
 
             override fun shouldOverrideUrlLoading(
