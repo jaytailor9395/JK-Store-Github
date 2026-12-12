@@ -4,6 +4,9 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.app.DownloadManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -46,6 +49,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.browser.customtabs.CustomTabsIntent
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
@@ -82,6 +87,9 @@ class MainActivity : AppCompatActivity() {
         private const val LOCAL_APP_HOST = "appassets.androidplatform.net"
         private const val LOCAL_APP_URL = "https://appassets.androidplatform.net/index.html"
         private const val EXPECTED_SIGNING_SHA1 = "7578393fef03a61e20e3f11011b7367cdbb27c85"
+        const val CHANNEL_ALERTS = "jk_store_alerts"
+        const val CHANNEL_UPDATES = "jk_store_updates"
+        const val EXTRA_DEEP_ROUTE = "jk_deep_route"
     }
 
     private lateinit var rootContainer: FrameLayout
@@ -106,6 +114,8 @@ class MainActivity : AppCompatActivity() {
     private var installerLaunchedForKey: String? = null
     private var downloadProgressJob: Job? = null
     private var openInstallSettingsAfterRuntimePerm: Boolean = false
+    private var pendingDeepRoute: String? = null
+    private var notificationSeq: Int = 2000
     private var lastBackPressMs: Long = 0L
     private var safeTopDp: Int = 0
     private var safeBottomDp: Int = 0
@@ -1003,6 +1013,70 @@ class MainActivity : AppCompatActivity() {
                 controller.isAppearanceLightNavigationBars = !isDark
             }
         }
+
+        @JavascriptInterface
+        fun areNotificationsEnabled(): Boolean {
+            return try {
+                val permOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    ContextCompat.checkSelfPermission(
+                        this@MainActivity,
+                        Manifest.permission.POST_NOTIFICATIONS
+                    ) == PackageManager.PERMISSION_GRANTED
+                } else {
+                    true
+                }
+                permOk && NotificationManagerCompat.from(this@MainActivity).areNotificationsEnabled()
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun requestNotificationPermission(): Boolean {
+            return try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    val granted = ContextCompat.checkSelfPermission(
+                        this@MainActivity,
+                        Manifest.permission.POST_NOTIFICATIONS
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (!granted) {
+                        runOnUiThread {
+                            runtimePermissionsLauncher.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+                        }
+                        return false
+                    }
+                }
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun showSystemNotification(
+            title: String?,
+            body: String?,
+            channelType: String?,
+            deepRoute: String?
+        ): Boolean {
+            val safeTitle = title?.trim().orEmpty().ifEmpty { getString(R.string.app_name) }
+            val safeBody = body?.trim().orEmpty()
+            if (safeBody.isEmpty()) return false
+            val isUpdate = channelType?.trim().equals("update", ignoreCase = true) ||
+                channelType?.trim().equals("store_update", ignoreCase = true)
+            val route = deepRoute?.trim().orEmpty().ifEmpty { if (isUpdate) "updates" else "notifications" }
+            runOnUiThread {
+                postHeadsUpNotification(safeTitle, safeBody, isUpdate, route)
+            }
+            return true
+        }
+
+        @JavascriptInterface
+        fun consumePendingNotificationRoute(): String {
+            val r = pendingDeepRoute ?: ""
+            pendingDeepRoute = null
+            return r
+        }
     }
 
     private fun verifyApkSignature(): Boolean {
@@ -1079,6 +1153,9 @@ class MainActivity : AppCompatActivity() {
             .addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
+        createNotificationChannels()
+        subscribeToFirebaseTopicsSafe()
+        captureDeepRouteFromIntent(intent)
         requestRuntimePermissionsIfNeeded()
         registerApkDownloadReceiver()
         registerLiveNetworkMonitor()
@@ -1167,6 +1244,119 @@ class MainActivity : AppCompatActivity() {
                 installerLaunchedForKey = null
                 dispatchApkDownloadState(finishedKey, "completed", 100, 0L, 0L, null)
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        captureDeepRouteFromIntent(intent)
+    }
+
+    private fun captureDeepRouteFromIntent(intent: Intent?) {
+        val route = intent?.getStringExtra(EXTRA_DEEP_ROUTE)?.trim().orEmpty()
+        if (route.isEmpty()) return
+        pendingDeepRoute = route
+        intent?.removeExtra(EXTRA_DEEP_ROUTE)
+        if (::webView.isInitialized) {
+            val quoted = JSONObject.quote(route)
+            runOnUiThread {
+                webView.evaluateJavascript(
+                    "window.__jkOnNotificationTap && window.__jkOnNotificationTap($quoted);",
+                    null
+                )
+            }
+        }
+    }
+
+    private fun createNotificationChannels() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        try {
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val alertsChannel = NotificationChannel(
+                CHANNEL_ALERTS,
+                "JK Store Push Notifications",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Live announcements, app alerts, and support replies from JK Store"
+                enableVibration(true)
+                enableLights(true)
+                lightColor = Color.parseColor("#059669")
+                setShowBadge(true)
+            }
+            val updatesChannel = NotificationChannel(
+                CHANNEL_UPDATES,
+                "JK Store Updates",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "High-priority store and app update alerts"
+                enableVibration(true)
+                enableLights(true)
+                lightColor = Color.parseColor("#059669")
+                setShowBadge(true)
+            }
+            nm.createNotificationChannel(alertsChannel)
+            nm.createNotificationChannel(updatesChannel)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun subscribeToFirebaseTopicsSafe() {
+        try {
+            val fcmClass = Class.forName("com.google.firebase.messaging.FirebaseMessaging")
+            val instance = fcmClass.getMethod("getInstance").invoke(null) ?: return
+            val subMethod = fcmClass.getMethod("subscribeToTopic", String::class.java)
+            subMethod.invoke(instance, "all_users")
+            subMethod.invoke(instance, "store_updates")
+        } catch (_: Exception) {
+            // Firebase Messaging optional if google-services.json wasn't bundled
+        }
+    }
+
+    private fun postHeadsUpNotification(
+        title: String,
+        body: String,
+        isUpdate: Boolean,
+        deepRoute: String
+    ) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                return
+            }
+            createNotificationChannels()
+            val channelId = if (isUpdate) CHANNEL_UPDATES else CHANNEL_ALERTS
+            val tapIntent = Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra(EXTRA_DEEP_ROUTE, deepRoute)
+            }
+            notificationSeq += 1
+            val pendingIntent = PendingIntent.getActivity(
+                this,
+                notificationSeq,
+                tapIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            val builder = NotificationCompat.Builder(this, channelId)
+                .setSmallIcon(R.drawable.ic_launcher_foreground)
+                .setColor(Color.parseColor("#059669"))
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setDefaults(NotificationCompat.DEFAULT_ALL)
+                .setCategory(
+                    if (isUpdate) NotificationCompat.CATEGORY_STATUS
+                    else NotificationCompat.CATEGORY_MESSAGE
+                )
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setAutoCancel(true)
+                .setContentIntent(pendingIntent)
+
+            NotificationManagerCompat.from(this).notify(notificationSeq, builder.build())
+        } catch (_: Exception) {
         }
     }
 
