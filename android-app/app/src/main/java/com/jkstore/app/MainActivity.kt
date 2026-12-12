@@ -65,6 +65,9 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -99,6 +102,9 @@ class MainActivity : AppCompatActivity() {
     private var pendingApkDownloadId: Long = -1L
     private var pendingApkFileName: String? = null
     private var pendingInstallApkPath: String? = null
+    private var activeDownloadKey: String? = null
+    private var installerLaunchedForKey: String? = null
+    private var downloadProgressJob: Job? = null
     private var openInstallSettingsAfterRuntimePerm: Boolean = false
     private var lastBackPressMs: Long = 0L
     private var safeTopDp: Int = 0
@@ -227,8 +233,11 @@ class MainActivity : AppCompatActivity() {
             val completedId = intent?.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) ?: -1L
             if (completedId != -1L && completedId == pendingApkDownloadId) {
                 val fallbackFileName = pendingApkFileName
+                val itemKey = activeDownloadKey ?: "apk"
                 pendingApkDownloadId = -1L
                 pendingApkFileName = null
+                downloadProgressJob?.cancel()
+                downloadProgressJob = null
 
                 var resolvedFile: File? = null
                 try {
@@ -240,11 +249,15 @@ class MainActivity : AppCompatActivity() {
                             val localUriIdx = cursor.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI)
                             val status = if (statusIdx >= 0) cursor.getInt(statusIdx) else -1
                             if (status != DownloadManager.STATUS_SUCCESSFUL) {
-                                Toast.makeText(
-                                    this@MainActivity,
-                                    "Download did not complete. Please check your internet and try again.",
-                                    Toast.LENGTH_LONG
-                                ).show()
+                                activeDownloadKey = null
+                                dispatchApkDownloadState(
+                                    itemKey,
+                                    "failed",
+                                    0,
+                                    0L,
+                                    0L,
+                                    "Download did not complete. Please check your internet and try again."
+                                )
                                 return
                             }
                             if (localUriIdx >= 0) {
@@ -264,6 +277,9 @@ class MainActivity : AppCompatActivity() {
                 } catch (_: Exception) {
                 }
 
+                dispatchApkDownloadState(itemKey, "installing", 100, 0L, 0L, null)
+                installerLaunchedForKey = itemKey
+                activeDownloadKey = null
                 if (resolvedFile != null) {
                     installDownloadedApkFile(resolvedFile!!)
                 } else if (!fallbackFileName.isNullOrBlank()) {
@@ -916,6 +932,53 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun downloadAndInstallApk(
+            itemKey: String?,
+            url: String?,
+            fileName: String?,
+            title: String?
+        ): Boolean {
+            val safeUrl = url?.trim().orEmpty()
+            if (!safeUrl.startsWith("https://", ignoreCase = true)) return false
+            val key = itemKey?.trim().orEmpty().ifEmpty { "apk" }
+            val safeFile = fileName?.trim().orEmpty()
+            val safeTitle = title?.trim().orEmpty()
+            runOnUiThread {
+                startSecureDownload(
+                    safeUrl,
+                    if (::webView.isInitialized) webView.settings.userAgentString else "",
+                    "",
+                    "application/vnd.android.package-archive",
+                    key,
+                    safeFile.ifEmpty { null },
+                    safeTitle.ifEmpty { null }
+                )
+            }
+            return true
+        }
+
+        @JavascriptInterface
+        fun cancelApkDownload(): Boolean {
+            val prevId = pendingApkDownloadId
+            val prevKey = activeDownloadKey ?: installerLaunchedForKey ?: "apk"
+            pendingApkDownloadId = -1L
+            pendingApkFileName = null
+            activeDownloadKey = null
+            installerLaunchedForKey = null
+            downloadProgressJob?.cancel()
+            downloadProgressJob = null
+            if (prevId != -1L) {
+                try {
+                    val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                    dm.remove(prevId)
+                } catch (_: Exception) {
+                }
+            }
+            dispatchApkDownloadState(prevKey, "cancelled", 0, 0L, 0L, null)
+            return true
+        }
+
+        @JavascriptInterface
         fun setDarkStatusBar(isDark: Boolean) {
             runOnUiThread {
                 val controller = WindowInsetsControllerCompat(window, window.decorView)
@@ -1043,8 +1106,16 @@ class MainActivity : AppCompatActivity() {
                 pendingInstallApkPath = null
                 val apkFile = File(queuedPath)
                 if (apkFile.exists()) {
+                    val key = installerLaunchedForKey ?: "apk"
+                    dispatchApkDownloadState(key, "installing", 100, 0L, 0L, null)
                     installDownloadedApkFile(apkFile)
                 }
+            }
+        } else {
+            val finishedKey = installerLaunchedForKey
+            if (!finishedKey.isNullOrBlank()) {
+                installerLaunchedForKey = null
+                dispatchApkDownloadState(finishedKey, "completed", 100, 0L, 0L, null)
             }
         }
     }
@@ -1345,10 +1416,33 @@ class MainActivity : AppCompatActivity() {
                     ): Boolean {
                         val uri = request?.url ?: return false
                         val scheme = uri.scheme?.lowercase() ?: return true
-                        if (scheme != "https") return true
+                        if (scheme != "https") {
+                            closeAuthPopup()
+                            return true
+                        }
                         val host = uri.host?.lowercase() ?: return true
                         if (isTrustedAuthHost(host)) {
                             return false
+                        }
+                        closeAuthPopup()
+                        val pathLower = uri.path?.lowercase() ?: ""
+                        if (pathLower.endsWith(".apk") || pathLower.endsWith(".zip")) {
+                            startSecureDownload(
+                                uri.toString(),
+                                webView.settings.userAgentString,
+                                "",
+                                "application/vnd.android.package-archive"
+                            )
+                            return true
+                        }
+                        try {
+                            val customTabs = CustomTabsIntent.Builder().setShowTitle(true).build()
+                            customTabs.launchUrl(this@MainActivity, uri)
+                        } catch (_: Exception) {
+                            try {
+                                startActivity(Intent(Intent.ACTION_VIEW, uri))
+                            } catch (_: Exception) {
+                            }
                         }
                         return true
                     }
@@ -1474,24 +1568,158 @@ class MainActivity : AppCompatActivity() {
         authDialog = null
     }
 
+    private fun dispatchApkDownloadState(
+        key: String,
+        status: String,
+        progress: Int,
+        downloadedBytes: Long,
+        totalBytes: Long,
+        error: String? = null
+    ) {
+        if (!::webView.isInitialized) return
+        val payload = JSONObject().apply {
+            put("key", key)
+            put("status", status)
+            put("progress", progress.coerceIn(0, 100))
+            put("downloadedBytes", downloadedBytes)
+            put("totalBytes", totalBytes)
+            if (!error.isNullOrBlank()) put("error", error)
+        }.toString()
+        runOnUiThread {
+            webView.evaluateJavascript(
+                "window.__jkOnApkDownloadState && window.__jkOnApkDownloadState($payload);",
+                null
+            )
+        }
+    }
+
+    private fun startDownloadProgressMonitor(
+        downloadId: Long,
+        itemKey: String,
+        fallbackFileName: String
+    ) {
+        downloadProgressJob?.cancel()
+        downloadProgressJob = lifecycleScope.launch {
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            while (isActive && pendingApkDownloadId == downloadId) {
+                var finished = false
+                try {
+                    dm.query(DownloadManager.Query().setFilterById(downloadId))?.use { cursor ->
+                        if (!cursor.moveToFirst()) {
+                            finished = true
+                            pendingApkDownloadId = -1L
+                            activeDownloadKey = null
+                            dispatchApkDownloadState(itemKey, "cancelled", 0, 0L, 0L, null)
+                        } else {
+                            val statusIdx = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
+                            val dlIdx = cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
+                            val totalIdx = cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
+                            val localUriIdx = cursor.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI)
+
+                            val status = if (statusIdx >= 0) cursor.getInt(statusIdx) else -1
+                            val downloaded = if (dlIdx >= 0) cursor.getLong(dlIdx).coerceAtLeast(0L) else 0L
+                            val total = if (totalIdx >= 0) cursor.getLong(totalIdx).coerceAtLeast(0L) else 0L
+
+                            when (status) {
+                                DownloadManager.STATUS_PENDING,
+                                DownloadManager.STATUS_RUNNING,
+                                DownloadManager.STATUS_PAUSED -> {
+                                    val pct = if (total > 0L) {
+                                        ((downloaded * 100L) / total).toInt().coerceIn(0, 99)
+                                    } else {
+                                        0
+                                    }
+                                    dispatchApkDownloadState(itemKey, "downloading", pct, downloaded, total, null)
+                                }
+                                DownloadManager.STATUS_SUCCESSFUL -> {
+                                    finished = true
+                                    pendingApkDownloadId = -1L
+                                    pendingApkFileName = null
+                                    activeDownloadKey = null
+                                    dispatchApkDownloadState(itemKey, "installing", 100, total, total, null)
+                                    installerLaunchedForKey = itemKey
+                                    var resolvedFile: File? = null
+                                    if (localUriIdx >= 0) {
+                                        val uriStr = cursor.getString(localUriIdx)
+                                        val path = if (!uriStr.isNullOrBlank()) Uri.parse(uriStr).path else null
+                                        if (!path.isNullOrBlank()) {
+                                            val candidate = File(path)
+                                            if (candidate.exists()) resolvedFile = candidate
+                                        }
+                                    }
+                                    runOnUiThread {
+                                        if (resolvedFile != null) {
+                                            installDownloadedApkFile(resolvedFile!!)
+                                        } else {
+                                            installDownloadedApk(fallbackFileName)
+                                        }
+                                    }
+                                }
+                                DownloadManager.STATUS_FAILED -> {
+                                    finished = true
+                                    pendingApkDownloadId = -1L
+                                    pendingApkFileName = null
+                                    activeDownloadKey = null
+                                    dispatchApkDownloadState(
+                                        itemKey,
+                                        "failed",
+                                        0,
+                                        downloaded,
+                                        total,
+                                        "Download failed. Please check your internet connection and try again."
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } catch (_: Exception) {
+                }
+                if (finished) break
+                delay(300)
+            }
+        }
+    }
+
     private fun startSecureDownload(
         url: String,
         userAgent: String,
         contentDisposition: String,
-        mimeType: String
+        mimeType: String,
+        itemKey: String = "apk",
+        customFileName: String? = null,
+        displayTitle: String? = null
     ) {
         if (isDeviceSecurityBlocked()) {
             dispatchDeviceSecurityState()
-            Toast.makeText(
-                this,
-                "Downloads are blocked while VPN, Developer Mode, or Root is detected.",
-                Toast.LENGTH_LONG
-            ).show()
+            dispatchApkDownloadState(
+                itemKey,
+                "failed",
+                0,
+                0L,
+                0L,
+                "Turn off VPN & Developer Mode to install updates."
+            )
             return
         }
         try {
-            val rawName = URLUtil.guessFileName(url, contentDisposition, mimeType)
-                .replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            // Cancel any previous in-flight download cleanly
+            if (pendingApkDownloadId != -1L) {
+                try {
+                    val prevDm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                    prevDm.remove(pendingApkDownloadId)
+                } catch (_: Exception) {
+                }
+                downloadProgressJob?.cancel()
+                downloadProgressJob = null
+                pendingApkDownloadId = -1L
+            }
+
+            val guessed = if (!customFileName.isNullOrBlank()) {
+                customFileName
+            } else {
+                URLUtil.guessFileName(url, contentDisposition, mimeType)
+            }
+            val rawName = guessed.replace(Regex("[^a-zA-Z0-9._-]"), "_")
             val isApk = rawName.endsWith(".apk", ignoreCase = true) ||
                 url.lowercase().contains(".apk") ||
                 mimeType.equals("application/vnd.android.package-archive", ignoreCase = true)
@@ -1518,8 +1746,10 @@ class MainActivity : AppCompatActivity() {
                 if (resolvedMime.isNotBlank()) {
                     setMimeType(resolvedMime)
                 }
-                addRequestHeader("User-Agent", userAgent)
-                setTitle(fileName)
+                if (userAgent.isNotBlank()) {
+                    addRequestHeader("User-Agent", userAgent)
+                }
+                setTitle(displayTitle?.ifBlank { fileName } ?: fileName)
                 setDescription("Downloading from JK Store...")
                 setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 setDestinationInExternalFilesDir(this@MainActivity, Environment.DIRECTORY_DOWNLOADS, fileName)
@@ -1531,11 +1761,19 @@ class MainActivity : AppCompatActivity() {
             if (isApk) {
                 pendingApkDownloadId = downloadId
                 pendingApkFileName = fileName
+                activeDownloadKey = itemKey
+                dispatchApkDownloadState(itemKey, "downloading", 0, 0L, 0L, null)
+                startDownloadProgressMonitor(downloadId, itemKey, fileName)
             }
-
-            Toast.makeText(this, "Downloading $fileName...", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Toast.makeText(this, "Unable to start download.", Toast.LENGTH_SHORT).show()
+            dispatchApkDownloadState(
+                itemKey,
+                "failed",
+                0,
+                0L,
+                0L,
+                "Unable to start download. Please try again."
+            )
         }
     }
 
@@ -1588,6 +1826,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        downloadProgressJob?.cancel()
+        downloadProgressJob = null
         filePathCallback?.onReceiveValue(null)
         filePathCallback = null
         closeAuthPopup()
