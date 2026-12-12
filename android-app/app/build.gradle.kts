@@ -12,8 +12,8 @@ android {
         applicationId = "com.jkstore.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 786
+        versionName = "7.8.6"
         vectorDrawables.useSupportLibrary = true
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,13 +32,14 @@ android {
         }
         create("release") {
             val fixedKeystore = file("jkstore-signing.p12")
-            if (fixedKeystore.exists()) {
-                storeFile = fixedKeystore
-                storeType = "PKCS12"
-                storePassword = "android"
-                keyAlias = "jkstorekey"
-                keyPassword = "android"
+            require(fixedKeystore.exists()) {
+                "Permanent release keystore app/jkstore-signing.p12 is missing! Refusing to build an unsigned or mismatched APK."
             }
+            storeFile = fixedKeystore
+            storeType = "PKCS12"
+            storePassword = "android"
+            keyAlias = "jkstorekey"
+            keyPassword = "android"
         }
     }
 

@@ -94,6 +94,8 @@ class MainActivity : AppCompatActivity() {
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var pendingApkDownloadId: Long = -1L
     private var pendingApkFileName: String? = null
+    private var pendingInstallApkPath: String? = null
+    private var openInstallSettingsAfterRuntimePerm: Boolean = false
     private var lastBackPressMs: Long = 0L
     private var safeTopDp: Int = 0
     private var safeBottomDp: Int = 0
@@ -118,7 +120,27 @@ class MainActivity : AppCompatActivity() {
     }
 
     private val runtimePermissionsLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            if (::webView.isInitialized) {
+                webView.evaluateJavascript(
+                    "window.__jkOnPermissionsUpdated && window.__jkOnPermissionsUpdated();",
+                    null
+                )
+            }
+            if (openInstallSettingsAfterRuntimePerm) {
+                openInstallSettingsAfterRuntimePerm = false
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+                    try {
+                        val intent = Intent(
+                            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:$packageName")
+                        )
+                        startActivity(intent)
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }
 
     private val fileChooserLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -183,11 +205,49 @@ class MainActivity : AppCompatActivity() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val completedId = intent?.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) ?: -1L
             if (completedId != -1L && completedId == pendingApkDownloadId) {
-                pendingApkFileName?.let { fileName ->
-                    installDownloadedApk(fileName)
-                }
+                val fallbackFileName = pendingApkFileName
                 pendingApkDownloadId = -1L
                 pendingApkFileName = null
+
+                var resolvedFile: File? = null
+                try {
+                    val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                    val query = DownloadManager.Query().setFilterById(completedId)
+                    dm.query(query)?.use { cursor ->
+                        if (cursor.moveToFirst()) {
+                            val statusIdx = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
+                            val localUriIdx = cursor.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI)
+                            val status = if (statusIdx >= 0) cursor.getInt(statusIdx) else -1
+                            if (status != DownloadManager.STATUS_SUCCESSFUL) {
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Download did not complete. Please check your internet and try again.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                return
+                            }
+                            if (localUriIdx >= 0) {
+                                val uriStr = cursor.getString(localUriIdx)
+                                if (!uriStr.isNullOrBlank()) {
+                                    val path = Uri.parse(uriStr).path
+                                    if (!path.isNullOrBlank()) {
+                                        val candidate = File(path)
+                                        if (candidate.exists()) {
+                                            resolvedFile = candidate
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } catch (_: Exception) {
+                }
+
+                if (resolvedFile != null) {
+                    installDownloadedApkFile(resolvedFile!!)
+                } else if (!fallbackFileName.isNullOrBlank()) {
+                    installDownloadedApk(fallbackFileName)
+                }
             }
         }
     }
@@ -561,8 +621,11 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun requestAllPermissions() {
             runOnUiThread {
-                requestRuntimePermissionsIfNeeded()
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+                val launchedRuntime = requestRuntimePermissionsIfNeeded()
+                if (launchedRuntime) {
+                    // Wait for Notification/Storage dialog to finish before opening Unknown Apps Settings
+                    openInstallSettingsAfterRuntimePerm = true
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
                     try {
                         val intent = Intent(
                             Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
@@ -571,6 +634,26 @@ class MainActivity : AppCompatActivity() {
                         startActivity(intent)
                     } catch (_: Exception) {
                     }
+                } else if (::webView.isInitialized) {
+                    webView.evaluateJavascript(
+                        "window.__jkOnPermissionsUpdated && window.__jkOnPermissionsUpdated();",
+                        null
+                    )
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openAppSettings() {
+            runOnUiThread {
+                try {
+                    val intent = Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:$packageName")
+                    )
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                } catch (_: Exception) {
                 }
             }
         }
@@ -695,6 +778,17 @@ class MainActivity : AppCompatActivity() {
             dispatchNetworkState(isNetworkConnected())
             webView.evaluateJavascript("window.__jkOnAppResume && window.__jkOnAppResume();", null)
         }
+        val queuedPath = pendingInstallApkPath
+        if (!queuedPath.isNullOrBlank()) {
+            val canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()
+            if (canInstall) {
+                pendingInstallApkPath = null
+                val apkFile = File(queuedPath)
+                if (apkFile.exists()) {
+                    installDownloadedApkFile(apkFile)
+                }
+            }
+        }
     }
 
     override fun onStop() {
@@ -812,7 +906,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun requestRuntimePermissionsIfNeeded() {
+    private fun requestRuntimePermissionsIfNeeded(): Boolean {
         val missing = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -834,7 +928,9 @@ class MainActivity : AppCompatActivity() {
         }
         if (missing.isNotEmpty()) {
             runtimePermissionsLauncher.launch(missing.toTypedArray())
+            return true
         }
+        return false
     }
 
     private fun registerApkDownloadReceiver() {
@@ -1126,12 +1222,33 @@ class MainActivity : AppCompatActivity() {
         mimeType: String
     ) {
         try {
-            val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)
+            val rawName = URLUtil.guessFileName(url, contentDisposition, mimeType)
                 .replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            val isApk = rawName.endsWith(".apk", ignoreCase = true) ||
+                url.lowercase().contains(".apk") ||
+                mimeType.equals("application/vnd.android.package-archive", ignoreCase = true)
+            val fileName = if (isApk && !rawName.endsWith(".apk", ignoreCase = true)) {
+                "${rawName}.apk"
+            } else {
+                rawName
+            }
 
+            // Remove any stale APK with the same filename so DownloadManager always writes a fresh copy
+            try {
+                val downloadsDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+                if (downloadsDir != null) {
+                    val existing = File(downloadsDir, fileName)
+                    if (existing.exists()) {
+                        existing.delete()
+                    }
+                }
+            } catch (_: Exception) {
+            }
+
+            val resolvedMime = if (isApk) "application/vnd.android.package-archive" else mimeType
             val request = DownloadManager.Request(Uri.parse(url)).apply {
-                if (mimeType.isNotBlank()) {
-                    setMimeType(mimeType)
+                if (resolvedMime.isNotBlank()) {
+                    setMimeType(resolvedMime)
                 }
                 addRequestHeader("User-Agent", userAgent)
                 setTitle(fileName)
@@ -1143,7 +1260,7 @@ class MainActivity : AppCompatActivity() {
             val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
             val downloadId = dm.enqueue(request)
 
-            if (fileName.endsWith(".apk", ignoreCase = true)) {
+            if (isApk) {
                 pendingApkDownloadId = downloadId
                 pendingApkFileName = fileName
             }
@@ -1155,10 +1272,31 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun installDownloadedApk(fileName: String) {
+        val downloadsDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
+        installDownloadedApkFile(File(downloadsDir, fileName))
+    }
+
+    private fun installDownloadedApkFile(apkFile: File) {
         try {
-            val downloadsDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
-            val apkFile = File(downloadsDir, fileName)
             if (!apkFile.exists()) return
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+                pendingInstallApkPath = apkFile.absolutePath
+                Toast.makeText(
+                    this,
+                    "Allow 'Install unknown apps' to update without uninstalling.",
+                    Toast.LENGTH_LONG
+                ).show()
+                try {
+                    val settingsIntent = Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:$packageName")
+                    )
+                    startActivity(settingsIntent)
+                } catch (_: Exception) {
+                }
+                return
+            }
 
             val apkUri = FileProvider.getUriForFile(
                 this,
