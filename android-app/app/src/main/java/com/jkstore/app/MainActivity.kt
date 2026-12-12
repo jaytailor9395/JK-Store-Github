@@ -67,7 +67,10 @@ import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.io.BufferedReader
 import java.io.File
+import java.io.InputStreamReader
+import java.net.NetworkInterface
 import java.security.MessageDigest
 
 class MainActivity : AppCompatActivity() {
@@ -87,6 +90,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var assetLoader: WebViewAssetLoader
     private var connectivityManager: ConnectivityManager? = null
     private var networkCallbackRegistered: Boolean = false
+    private var vpnCallbackRegistered: Boolean = false
     private var googleSignInBusy: Boolean = false
 
     private var authDialog: Dialog? = null
@@ -105,10 +109,12 @@ class MainActivity : AppCompatActivity() {
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
             dispatchNetworkState(true)
+            dispatchDeviceSecurityState()
         }
 
         override fun onLost(network: Network) {
             dispatchNetworkState(isNetworkConnected())
+            dispatchDeviceSecurityState()
         }
 
         override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
@@ -116,6 +122,21 @@ class MainActivity : AppCompatActivity() {
                 (Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
                     caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
             dispatchNetworkState(connected)
+            dispatchDeviceSecurityState()
+        }
+    }
+
+    private val vpnCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            dispatchDeviceSecurityState()
+        }
+
+        override fun onLost(network: Network) {
+            dispatchDeviceSecurityState()
+        }
+
+        override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+            dispatchDeviceSecurityState()
         }
     }
 
@@ -285,6 +306,167 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun isVpnActive(): Boolean {
+        try {
+            val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+            if (cm != null) {
+                val activeCaps = cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }
+                if (activeCaps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true) {
+                    return true
+                }
+                @Suppress("DEPRECATION")
+                val networks = cm.allNetworks
+                for (net in networks) {
+                    val caps = cm.getNetworkCapabilities(net)
+                    if (caps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true) {
+                        return true
+                    }
+                }
+            }
+        } catch (_: Exception) {
+        }
+        try {
+            val interfaces = NetworkInterface.getNetworkInterfaces()
+            if (interfaces != null) {
+                while (interfaces.hasMoreElements()) {
+                    val iface = interfaces.nextElement()
+                    if (!iface.isUp || iface.isLoopback || iface.interfaceAddresses.isEmpty()) continue
+                    val name = iface.name?.lowercase() ?: continue
+                    if (
+                        name.startsWith("tun") ||
+                        name.startsWith("ppp") ||
+                        name.startsWith("pptp") ||
+                        name.startsWith("tap") ||
+                        name.startsWith("wg")
+                    ) {
+                        return true
+                    }
+                }
+            }
+        } catch (_: Exception) {
+        }
+        return false
+    }
+
+    private fun isDeveloperModeEnabled(): Boolean {
+        return try {
+            val devSettings = Settings.Global.getInt(
+                contentResolver,
+                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
+                0
+            ) != 0
+            val adbEnabled = Settings.Global.getInt(
+                contentResolver,
+                Settings.Global.ADB_ENABLED,
+                0
+            ) != 0
+            devSettings || adbEnabled
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun isDeviceRooted(): Boolean {
+        val buildTags = Build.TAGS
+        if (buildTags != null && buildTags.contains("test-keys")) {
+            return true
+        }
+
+        val rootPaths = arrayOf(
+            "/system/app/Superuser.apk",
+            "/sbin/su",
+            "/system/bin/su",
+            "/system/xbin/su",
+            "/data/local/xbin/su",
+            "/data/local/bin/su",
+            "/system/sd/xbin/su",
+            "/system/bin/failsafe/su",
+            "/data/local/su",
+            "/su/bin/su",
+            "/vendor/bin/su",
+            "/system/bin/magisk",
+            "/system/xbin/daemonsu",
+            "/sbin/.magisk",
+            "/data/adb/magisk",
+            "/data/adb/ksu",
+            "/data/adb/ap"
+        )
+        for (p in rootPaths) {
+            try {
+                if (File(p).exists()) return true
+            } catch (_: Exception) {
+            }
+        }
+
+        val rootPackages = arrayOf(
+            "com.topjohnwu.magisk",
+            "io.github.vvb2060.magisk",
+            "me.weishu.kernelsu",
+            "me.bmax.apatch",
+            "eu.chainfire.supersu",
+            "com.koushikdutta.superuser",
+            "com.noshufou.android.su",
+            "com.thirdparty.superuser",
+            "com.yellowes.su",
+            "com.kingroot.kinguser",
+            "com.kingo.root",
+            "de.robv.android.xposed.installer",
+            "org.lsposed.manager",
+            "com.saurik.substrate"
+        )
+        for (pkg in rootPackages) {
+            try {
+                packageManager.getPackageInfo(pkg, 0)
+                return true
+            } catch (_: Exception) {
+            }
+        }
+
+        var proc: Process? = null
+        try {
+            proc = Runtime.getRuntime().exec(arrayOf("/system/xbin/which", "su"))
+            val reader = BufferedReader(InputStreamReader(proc.inputStream))
+            val line = reader.readLine()
+            reader.close()
+            if (!line.isNullOrBlank()) return true
+        } catch (_: Exception) {
+        } finally {
+            try {
+                proc?.destroy()
+            } catch (_: Exception) {
+            }
+        }
+
+        return false
+    }
+
+    private fun getDeviceSecurityStateJson(): String {
+        val vpn = isVpnActive()
+        val dev = isDeveloperModeEnabled()
+        val rooted = isDeviceRooted()
+        return JSONObject().apply {
+            put("vpnActive", vpn)
+            put("developerMode", dev)
+            put("rooted", rooted)
+            put("blocked", vpn || dev || rooted)
+        }.toString()
+    }
+
+    private fun isDeviceSecurityBlocked(): Boolean {
+        return isVpnActive() || isDeveloperModeEnabled() || isDeviceRooted()
+    }
+
+    private fun dispatchDeviceSecurityState() {
+        if (!::webView.isInitialized) return
+        val payload = getDeviceSecurityStateJson()
+        runOnUiThread {
+            webView.evaluateJavascript(
+                "window.__jkOnSecurityStateChange && window.__jkOnSecurityStateChange($payload);",
+                null
+            )
+        }
+    }
+
     private fun registerLiveNetworkMonitor() {
         try {
             val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
@@ -294,6 +476,17 @@ class MainActivity : AppCompatActivity() {
                 .build()
             cm.registerNetworkCallback(req, networkCallback)
             networkCallbackRegistered = true
+
+            try {
+                val vpnReq = NetworkRequest.Builder()
+                    .addTransportType(NetworkCapabilities.TRANSPORT_VPN)
+                    .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                    .build()
+                cm.registerNetworkCallback(vpnReq, vpnCallback)
+                vpnCallbackRegistered = true
+            } catch (_: Exception) {
+                vpnCallbackRegistered = false
+            }
         } catch (_: Exception) {
             networkCallbackRegistered = false
         }
@@ -322,6 +515,16 @@ class MainActivity : AppCompatActivity() {
 
     private fun startNativeGoogleSignIn() {
         if (googleSignInBusy) return
+        if (isDeviceSecurityBlocked()) {
+            dispatchDeviceSecurityState()
+            dispatchNativeAuthResult(
+                false,
+                null,
+                "SECURITY_BLOCKED",
+                "Turn off VPN & Developer Mode on a non-rooted device to continue."
+            )
+            return
+        }
         if (!isNetworkConnected()) {
             dispatchNativeAuthResult(false, null, "NETWORK_ERROR", "No internet connection.")
             return
@@ -659,6 +862,60 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun getDeviceSecurityStatus(): String = getDeviceSecurityStateJson()
+
+        @JavascriptInterface
+        fun openVpnSettings() {
+            runOnUiThread {
+                try {
+                    val intent = Intent(Settings.ACTION_VPN_SETTINGS).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                    try {
+                        startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        })
+                    } catch (_: Exception) {
+                        try {
+                            startActivity(Intent(Settings.ACTION_SETTINGS).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            })
+                        } catch (_: Exception) {
+                        }
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openDeveloperSettings() {
+            runOnUiThread {
+                try {
+                    val intent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                    try {
+                        startActivity(Intent(Settings.ACTION_SETTINGS).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        })
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun exitApp() {
+            runOnUiThread {
+                finishAffinity()
+            }
+        }
+
+        @JavascriptInterface
         fun setDarkStatusBar(isDark: Boolean) {
             runOnUiThread {
                 val controller = WindowInsetsControllerCompat(window, window.decorView)
@@ -776,6 +1033,7 @@ class MainActivity : AppCompatActivity() {
         if (::webView.isInitialized) {
             injectSafeAreaCss()
             dispatchNetworkState(isNetworkConnected())
+            dispatchDeviceSecurityState()
             webView.evaluateJavascript("window.__jkOnAppResume && window.__jkOnAppResume();", null)
         }
         val queuedPath = pendingInstallApkPath
@@ -1140,6 +1398,7 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 injectSafeAreaCss()
                 dispatchNetworkState(isNetworkConnected())
+                dispatchDeviceSecurityState()
                 hideSplashOverlay()
             }
 
@@ -1221,6 +1480,15 @@ class MainActivity : AppCompatActivity() {
         contentDisposition: String,
         mimeType: String
     ) {
+        if (isDeviceSecurityBlocked()) {
+            dispatchDeviceSecurityState()
+            Toast.makeText(
+                this,
+                "Downloads are blocked while VPN, Developer Mode, or Root is detected.",
+                Toast.LENGTH_LONG
+            ).show()
+            return
+        }
         try {
             val rawName = URLUtil.guessFileName(url, contentDisposition, mimeType)
                 .replace(Regex("[^a-zA-Z0-9._-]"), "_")
@@ -1329,6 +1597,13 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {
             }
             networkCallbackRegistered = false
+        }
+        if (vpnCallbackRegistered) {
+            try {
+                connectivityManager?.unregisterNetworkCallback(vpnCallback)
+            } catch (_: Exception) {
+            }
+            vpnCallbackRegistered = false
         }
         try {
             unregisterReceiver(downloadCompleteReceiver)
