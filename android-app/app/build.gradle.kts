@@ -12,8 +12,8 @@ android {
         applicationId = "com.jkstore.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 800
-        versionName = "7.8.20"
+        versionCode = 1
+        versionName = "0.0.1"
         vectorDrawables.useSupportLibrary = true
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

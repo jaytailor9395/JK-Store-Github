@@ -1837,6 +1837,72 @@ class MainActivity : AppCompatActivity() {
         try {
             if (!apkFile.exists()) return
 
+            // Strict Upgrade-Only Guard: allow old -> new upgrades, block new -> old downgrades
+            val archiveInfo = try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    packageManager.getPackageArchiveInfo(
+                        apkFile.absolutePath,
+                        PackageManager.PackageInfoFlags.of(0)
+                    )
+                } else {
+                    @Suppress("DEPRECATION")
+                    packageManager.getPackageArchiveInfo(apkFile.absolutePath, 0)
+                }
+            } catch (_: Exception) {
+                null
+            }
+
+            if (archiveInfo != null) {
+                val targetPkg = archiveInfo.packageName
+                val targetCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    archiveInfo.longVersionCode
+                } else {
+                    @Suppress("DEPRECATION")
+                    archiveInfo.versionCode.toLong()
+                }
+                val installedInfo = try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        packageManager.getPackageInfo(targetPkg, PackageManager.PackageInfoFlags.of(0))
+                    } else {
+                        @Suppress("DEPRECATION")
+                        packageManager.getPackageInfo(targetPkg, 0)
+                    }
+                } catch (_: Exception) {
+                    null
+                }
+                if (installedInfo != null) {
+                    val installedCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        installedInfo.longVersionCode
+                    } else {
+                        @Suppress("DEPRECATION")
+                        installedInfo.versionCode.toLong()
+                    }
+                    val installedVerName = installedInfo.versionName ?: installedCode.toString()
+                    val targetVerName = archiveInfo.versionName ?: targetCode.toString()
+                    if (targetCode < installedCode) {
+                        try {
+                            apkFile.delete()
+                        } catch (_: Exception) {
+                        }
+                        val key = activeDownloadKey ?: "store_self"
+                        dispatchApkDownloadState(
+                            key,
+                            "failed",
+                            0,
+                            0L,
+                            0L,
+                            "Downgrade blocked: v$installedVerName (Build $installedCode) is already installed. Older v$targetVerName cannot replace a newer version."
+                        )
+                        Toast.makeText(
+                            this,
+                            "Downgrade blocked: newer v$installedVerName is already installed.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                        return
+                    }
+                }
+            }
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
                 pendingInstallApkPath = apkFile.absolutePath
                 Toast.makeText(
