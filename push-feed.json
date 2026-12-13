@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797162194423,
+  "updatedAt": 1797162341565,
   "latestRelease": {
     "version": "1.0.13",
     "versionCode": 113,
@@ -7,6 +7,14 @@
     "mandatory": false
   },
   "notifications": [
+    {
+      "id": "notif-mxls1zx5-bqvx",
+      "title": "Help.",
+      "body": "G and",
+      "kind": "announcement",
+      "targetAppId": "",
+      "createdAt": 1797162339493
+    },
     {
       "id": "rel_113_1797162194311",
       "title": "JK Store v1.0.13 Update Available",
