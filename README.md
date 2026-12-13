@@ -36,22 +36,55 @@
 
 ---
 
+## Latest Release Snapshot (Auto-Synced)
+
+<!-- AUTO-SYNC:LATEST-RELEASE:START -->
+| Release Field | Live Value |
+| :--- | :--- |
+| **Latest JK Store Version** | `v1.0.8` (Build `108`) |
+| **Exact Signed APK** | [`JK-Store-v1.0.8-b108.apk`](https://github.com/jaytailor9395/JK-Store-Github/releases/latest) |
+| **Package ID** | `com.jkstore.app` |
+| **Release Headline** | Automated Changelog Sync + 24/7 Background Push + 15 Signature Features |
+
+**What's New in Latest Build:**
+
+- Automated in-app Unified Changelog, GitHub Release notes, `CHANGELOG.md`, and `README.md` live sync on every update.
+- 24/7 banking-app style Android background push notifications with automatic post-update clearing.
+- 15 signature features including Device Auto-Fit, Permission Privacy X-Ray, 1-Tap APK Backup, Compare Mode, Biometric Vault, Home Screen Widget & Live Mirror Failover.
+<!-- AUTO-SYNC:LATEST-RELEASE:END -->
+
+---
+
 ## Verified 10-Category App Catalog
 
-Every JK Store category ships with a **100% real, free, open-source Android application** pointing directly to its official GitHub Releases `.apk` binary — zero demo entries, zero fake download counters, and ready for real-device testing:
+Every JK Store category ships with a **100% real, free, open-source Android application** pointing directly to its official GitHub Releases `.apk` binary — zero demo entries, zero fake download counters, and automatically refreshed whenever apps are added or updated:
 
-| # | Category | App Name | Package ID | Official Source |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | **Productivity** | **Fossify Notes** | `org.fossify.notes` | [`FossifyOrg/Notes`](https://github.com/FossifyOrg/Notes/releases) |
-| 2 | **Media** | **NewPipe** | `org.schabi.newpipe` | [`TeamNewPipe/NewPipe`](https://github.com/TeamNewPipe/NewPipe/releases) |
-| 3 | **Photography** | **Fossify Gallery** | `org.fossify.gallery` | [`FossifyOrg/Gallery`](https://github.com/FossifyOrg/Gallery/releases) |
-| 4 | **Tools** | **LocalSend** | `org.localsend.localsend_app` | [`localsend/localsend`](https://github.com/localsend/localsend/releases) |
-| 5 | **Browsers** | **DuckDuckGo Browser** | `com.duckduckgo.mobile.android` | [`duckduckgo/Android`](https://github.com/duckduckgo/Android/releases) |
-| 6 | **Health** | **Loop Habit Tracker** | `org.isoron.uhabits` | [`iSoron/uhabits`](https://github.com/iSoron/uhabits/releases) |
-| 7 | **Developer** | **Termux** | `com.termux` | [`termux/termux-app`](https://github.com/termux/termux-app/releases) |
-| 8 | **Education** | **AnkiDroid Flashcards** | `com.ichi2.anki` | [`ankidroid/Anki-Android`](https://github.com/ankidroid/Anki-Android/releases) |
-| 9 | **Games** | **Unciv** | `com.unciv.app` | [`yairm210/Unciv`](https://github.com/yairm210/Unciv/releases) |
-| 10 | **Utilities** | **Breezy Weather** | `org.breezyweather` | [`breezy-weather/breezy-weather`](https://github.com/breezy-weather/breezy-weather/releases) |
+<!-- AUTO-SYNC:CATALOG:START -->
+| # | Category | App Name | Version | Size | Package ID | Verified APK |
+| :-: | :--- | :--- | :-: | :-: | :--- | :--- |
+| 1 | **Browsers** | **DuckDuckGo Browser** | `v5.221.0` | `46 MB` | `com.duckduckgo.mobile.android` | [Download APK](https://github.com/duckduckgo/Android/releases) |
+| 2 | **Developer** | **Termux** | `v0.118.1` | `102 MB` | `com.termux` | [Download APK](https://github.com/termux/termux-app/releases) |
+| 3 | **Education** | **AnkiDroid Flashcards** | `v2.19.3` | `31 MB` | `com.ichi2.anki` | [Download APK](https://github.com/ankidroid/Anki-Android/releases) |
+| 4 | **Games** | **Unciv** | `v4.14.11` | `17 MB` | `com.unciv.app` | [Download APK](https://github.com/yairm210/Unciv/releases) |
+| 5 | **Health** | **Loop Habit Tracker** | `v2.2.0` | `8.5 MB` | `org.isoron.uhabits` | [Download APK](https://github.com/iSoron/uhabits/releases) |
+| 6 | **Media** | **NewPipe** | `v0.27.4` | `12.8 MB` | `org.schabi.newpipe` | [Download APK](https://github.com/TeamNewPipe/NewPipe/releases) |
+| 7 | **Photography** | **Fossify Gallery** | `v1.4.2` | `16.4 MB` | `org.fossify.gallery` | [Download APK](https://github.com/FossifyOrg/Gallery/releases) |
+| 8 | **Productivity** | **Fossify Notes** | `v1.1.1` | `9.2 MB` | `org.fossify.notes` | [Download APK](https://github.com/FossifyOrg/Notes/releases) |
+| 9 | **Tools** | **LocalSend** | `v1.16.1` | `25.6 MB` | `org.localsend.localsend_app` | [Download APK](https://github.com/localsend/localsend/releases) |
+| 10 | **Utilities** | **Breezy Weather** | `v5.3.2` | `19.1 MB` | `org.breezyweather` | [Download APK](https://github.com/breezy-weather/breezy-weather/releases) |
+<!-- AUTO-SYNC:CATALOG:END -->
+
+---
+
+## Recent Release Changelog (Auto-Updated)
+
+<!-- AUTO-SYNC:CHANGELOG:START -->
+| Date & Time (IST) | Type | Release / App | Version | Highlights |
+| :--- | :-: | :--- | :-: | :--- |
+| 13 Dec 2026, 04:55 pm IST | Store APK | **JK Store** | `v1.0.8 (b108)` | Automated Changelog, GitHub Release & README sync + 24/7 Background Push + 15 Signature Features |
+
+> Full chronological release & app update history is automatically maintained in [**`CHANGELOG.md`**](https://github.com/jaytailor9395/JK-Store-Github/blob/main/CHANGELOG.md).
+<!-- AUTO-SYNC:CHANGELOG:END -->
 
 ---
 
@@ -63,6 +96,28 @@ Every JK Store category ships with a **100% real, free, open-source Android appl
 - **Live Broadcast Marquee & Notification Center**: Smooth real-time ticker bar plus a persistent Notification Center with automatic update pinning and post-update auto-cleanup.
 - **Support Center & Admin-Approved Live Chat**: Members open tracked support tickets (`JK-XXXX`) and request live 1-on-1 chat sessions that unlock once approved by an administrator.
 - **Verified Member Profile**: Displays account status, India region badge, IST registration & last sign-in timestamps, installed apps, active sessions, APK cache manager, QR share cards, and device info.
+
+---
+
+## Banking-Grade 24/7 Background Push & 15 Signature Features
+
+- **24/7 Banking-App Style Background Push Engine**: Uses Android `WorkManager`, Doze-safe `AlarmManager` 3-minute heartbeat, `BOOT_COMPLETED` reboot recovery, and 24/7 GitHub `push-feed.json` failover so heads-up notifications arrive even when JK Store is closed, swiped away, or the screen is locked — and automatically stop once the user installs the update.
+- **15 Signature Power Features (100% Real Data)**:
+  1. **Device Compatibility & Hardware Spec Auto-Fit** (live OS, RAM, Free Storage & CPU ABI check)
+  2. **Smart APK Permission X-Ray & Privacy Grade** (`A+` to `B` scorecard)
+  3. **1-Tap Installed APK Backup & Export** (`Downloads/JKStore-Backups/`)
+  4. **Side-by-Side App Compare Mode** (size, rating, privacy grade, compatibility)
+  5. **Real Monthly Download Data Usage & Low-Battery (<15%) / Wi-Fi Smart Guard**
+  6. **Community "Request an App" & Upvote Board** (with Admin fulfillment queue)
+  7. **Admin-Controlled Safe APK Rollback Vault**
+  8. **Silent Background Update Checker & Auto-Suppression**
+  9. **Mini-Changelog Size Delta & Verified Source Trust Stamp**
+  10. **Personal Biometric / 4-Digit PIN Privacy Vault Lock**
+  11. **Smart "Lite Alternatives" Finder** for heavy apps (>20 MB)
+  12. **Verified Developer Profiles & Follow Alerts**
+  13. **Native Android Home Screen App Shortcuts & Live Updates Widget**
+  14. **Referral Invite (`JK-XXXXXX`) & Verified Ambassador Leaderboard**
+  15. **Live Store Mirror Failover & SSRF-Hardened Health Monitor**
 
 ---
 

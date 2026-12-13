@@ -6,4 +6,10 @@
     <string name="offline_title">No Internet Connection</string>
     <string name="offline_message">Mobile Data or Wi-Fi is turned off. Please enable internet and try again.</string>
     <string name="retry_button">Try Again</string>
+    <string name="shortcut_updates_short">Updates</string>
+    <string name="shortcut_updates_long">Check App Updates</string>
+    <string name="shortcut_search_short">Search</string>
+    <string name="shortcut_search_long">Search JK Store</string>
+    <string name="shortcut_game_short">3D Runner</string>
+    <string name="shortcut_game_long">Play 3D Infinity Runner</string>
 </resources>

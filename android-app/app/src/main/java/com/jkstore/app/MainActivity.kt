@@ -64,6 +64,14 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.lifecycle.lifecycleScope
+import android.app.ActivityManager
+import android.content.ContentValues
+import android.os.BatteryManager
+import android.os.PowerManager
+import android.os.StatFs
+import android.provider.MediaStore
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
 import androidx.webkit.WebViewAssetLoader
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -74,9 +82,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
 import java.io.InputStreamReader
 import java.net.NetworkInterface
 import java.security.MessageDigest
@@ -1077,6 +1088,287 @@ class MainActivity : AppCompatActivity() {
             pendingDeepRoute = null
             return r
         }
+
+        @JavascriptInterface
+        fun getHardwareSpecs(): String {
+            return try {
+                val am = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+                val memInfo = ActivityManager.MemoryInfo()
+                am?.getMemoryInfo(memInfo)
+                val totalRamMb = (memInfo.totalMem / (1024L * 1024L)).toInt()
+                val availRamMb = (memInfo.availMem / (1024L * 1024L)).toInt()
+
+                val stat = StatFs(Environment.getDataDirectory().path)
+                val freeStorageMb = (stat.availableBytes / (1024L * 1024L)).toInt()
+                val totalStorageMb = (stat.totalBytes / (1024L * 1024L)).toInt()
+
+                val bm = getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+                val batteryLevel = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+                val isCharging = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    bm?.isCharging ?: false
+                } else {
+                    false
+                }
+
+                val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+                val batteryOptIgnored = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    pm?.isIgnoringBatteryOptimizations(packageName) ?: true
+                } else {
+                    true
+                }
+
+                val abisJson = JSONArray()
+                Build.SUPPORTED_ABIS.forEach { abisJson.put(it) }
+
+                val biometricAvailable = try {
+                    val bMgr = BiometricManager.from(this@MainActivity)
+                    bMgr.canAuthenticate(
+                        BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                    ) == BiometricManager.BIOMETRIC_SUCCESS
+                } catch (_: Exception) {
+                    false
+                }
+
+                JSONObject().apply {
+                    put("totalRamMb", totalRamMb)
+                    put("availRamMb", availRamMb)
+                    put("freeStorageMb", freeStorageMb)
+                    put("totalStorageMb", totalStorageMb)
+                    put("supportedAbis", abisJson)
+                    put("sdkInt", Build.VERSION.SDK_INT)
+                    put("androidVersion", Build.VERSION.RELEASE ?: "")
+                    put("batteryLevel", batteryLevel)
+                    put("isCharging", isCharging)
+                    put("batteryOptIgnored", batteryOptIgnored)
+                    put("biometricAvailable", biometricAvailable)
+                }.toString()
+            } catch (_: Exception) {
+                "{}"
+            }
+        }
+
+        @JavascriptInterface
+        fun exportInstalledApk(targetPackage: String?): String {
+            val pkg = targetPackage?.trim().orEmpty()
+            if (pkg.isEmpty() || !pkg.matches(Regex("^[a-zA-Z0-9._-]+$"))) {
+                return JSONObject().apply {
+                    put("ok", false)
+                    put("error", "Invalid package name")
+                }.toString()
+            }
+            return try {
+                val appInfo = packageManager.getApplicationInfo(pkg, 0)
+                val pkgInfo = packageManager.getPackageInfo(pkg, 0)
+                val srcFile = File(appInfo.sourceDir)
+                if (!srcFile.exists() || !srcFile.canRead()) {
+                    return JSONObject().apply {
+                        put("ok", false)
+                        put("error", "Source APK is protected or unavailable on this device.")
+                    }.toString()
+                }
+                val rawLabel = packageManager.getApplicationLabel(appInfo)?.toString() ?: pkg
+                val cleanLabel = rawLabel.replace(Regex("[^a-zA-Z0-9._-]+"), "-").trim('-').ifEmpty { pkg }
+                val verName = (pkgInfo.versionName ?: "1.0").replace(Regex("[^a-zA-Z0-9._-]+"), "")
+                val fileName = "${cleanLabel}-v${verName}-backup.apk"
+                val sizeBytes = srcFile.length()
+
+                val savedPath: String
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val values = ContentValues().apply {
+                        put(MediaStore.Downloads.DISPLAY_NAME, fileName)
+                        put(MediaStore.Downloads.MIME_TYPE, "application/vnd.android.package-archive")
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/JKStore-Backups")
+                    }
+                    val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                        ?: throw IllegalStateException("Could not create backup file in Downloads.")
+                    contentResolver.openOutputStream(uri)?.use { out ->
+                        FileInputStream(srcFile).use { input ->
+                            input.copyTo(out)
+                        }
+                    } ?: throw IllegalStateException("Could not open backup output stream.")
+                    savedPath = "Downloads/JKStore-Backups/$fileName"
+                } else {
+                    @Suppress("DEPRECATION")
+                    val dir = File(
+                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                        "JKStore-Backups"
+                    )
+                    if (!dir.exists()) dir.mkdirs()
+                    val destFile = File(dir, fileName)
+                    FileInputStream(srcFile).use { input ->
+                        FileOutputStream(destFile).use { out ->
+                            input.copyTo(out)
+                        }
+                    }
+                    savedPath = destFile.absolutePath
+                }
+
+                JSONObject().apply {
+                    put("ok", true)
+                    put("fileName", fileName)
+                    put("path", savedPath)
+                    put("sizeBytes", sizeBytes)
+                }.toString()
+            } catch (e: Exception) {
+                JSONObject().apply {
+                    put("ok", false)
+                    put("error", e.message ?: "Could not export APK backup.")
+                }.toString()
+            }
+        }
+
+        @JavascriptInterface
+        fun authenticateBiometric(title: String?, subtitle: String?): Boolean {
+            val safeTitle = title?.trim().orEmpty().ifEmpty { "Unlock JK Store Vault" }
+            val safeSubtitle = subtitle?.trim().orEmpty().ifEmpty { "Verify your fingerprint, face, or device lock" }
+            runOnUiThread {
+                try {
+                    val executor = ContextCompat.getMainExecutor(this@MainActivity)
+                    val prompt = BiometricPrompt(
+                        this@MainActivity,
+                        executor,
+                        object : BiometricPrompt.AuthenticationCallback() {
+                            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                                super.onAuthenticationSucceeded(result)
+                                dispatchBiometricResult(true, null)
+                            }
+
+                            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                                super.onAuthenticationError(errorCode, errString)
+                                dispatchBiometricResult(false, errString.toString())
+                            }
+
+                            override fun onAuthenticationFailed() {
+                                super.onAuthenticationFailed()
+                            }
+                        }
+                    )
+                    val infoBuilder = BiometricPrompt.PromptInfo.Builder()
+                        .setTitle(safeTitle)
+                        .setSubtitle(safeSubtitle)
+                        .setAllowedAuthenticators(
+                            BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                                BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                        )
+                    prompt.authenticate(infoBuilder.build())
+                } catch (e: Exception) {
+                    dispatchBiometricResult(false, e.message ?: "Biometric unlock unavailable on this device.")
+                }
+            }
+            return true
+        }
+
+        @JavascriptInterface
+        @SuppressLint("BatteryLife")
+        fun requestBatteryOptimizationExemption(): Boolean {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+            return try {
+                val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+                if (pm?.isIgnoringBatteryOptimizations(packageName) == true) {
+                    return true
+                }
+                runOnUiThread {
+                    try {
+                        val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                            data = Uri.parse("package:$packageName")
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        startActivity(intent)
+                    } catch (_: Exception) {
+                        try {
+                            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            })
+                        } catch (_: Exception) {
+                        }
+                    }
+                }
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun syncBackgroundPushState(
+            apiBaseUrl: String?,
+            seenIdsJson: String?,
+            lastReleaseCode: Int
+        ): Boolean {
+            return try {
+                val prefs = getSharedPreferences(JKPushEngine.PREFS_NAME, Context.MODE_PRIVATE)
+                val editor = prefs.edit()
+                val cleanApi = apiBaseUrl?.trim().orEmpty().trimEnd('/')
+                if (cleanApi.startsWith("https://")) {
+                    editor.putString(JKPushEngine.KEY_API_BASE, cleanApi)
+                }
+                if (!seenIdsJson.isNullOrBlank()) {
+                    try {
+                        val incoming = JSONArray(seenIdsJson)
+                        val existing = prefs.getStringSet(JKPushEngine.KEY_SEEN_IDS, emptySet())?.toMutableSet()
+                            ?: mutableSetOf()
+                        for (i in 0 until incoming.length()) {
+                            val id = incoming.optString(i).trim()
+                            if (id.isNotEmpty()) existing.add(id)
+                        }
+                        val trimmed = if (existing.size > 120) existing.toList().takeLast(120).toSet() else existing
+                        editor.putStringSet(JKPushEngine.KEY_SEEN_IDS, trimmed)
+                        editor.putBoolean(JKPushEngine.KEY_SEEDED, true)
+                    } catch (_: Exception) {
+                    }
+                }
+                if (lastReleaseCode > 0) {
+                    val prev = prefs.getInt(JKPushEngine.KEY_LAST_RELEASE_CODE, 0)
+                    if (lastReleaseCode > prev) {
+                        editor.putInt(JKPushEngine.KEY_LAST_RELEASE_CODE, lastReleaseCode)
+                    }
+                }
+                editor.apply()
+                JKPushEngine.scheduleAllBackgroundJobs(this@MainActivity)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun triggerBackgroundPushCheckNow(): Boolean {
+            return try {
+                JKPushEngine.triggerImmediateCheck(this@MainActivity)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun updateHomeWidget(pendingCount: Int, subtitle: String?): Boolean {
+            return try {
+                JKStoreWidgetProvider.updateAllWidgets(
+                    this@MainActivity,
+                    pendingCount.coerceAtLeast(0),
+                    subtitle?.trim().orEmpty().ifEmpty { "All apps up to date" }
+                )
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
+
+    private fun dispatchBiometricResult(ok: Boolean, error: String?) {
+        if (!::webView.isInitialized) return
+        val payload = JSONObject().apply {
+            put("ok", ok)
+            put("error", error ?: "")
+        }.toString()
+        runOnUiThread {
+            webView.evaluateJavascript(
+                "window.__jkOnBiometricResult && window.__jkOnBiometricResult($payload);",
+                null
+            )
+        }
     }
 
     private fun verifyApkSignature(): Boolean {
@@ -1154,6 +1446,8 @@ class MainActivity : AppCompatActivity() {
             .build()
 
         createNotificationChannels()
+        JKPushEngine.ensureChannels(this)
+        JKPushEngine.scheduleAllBackgroundJobs(this)
         subscribeToFirebaseTopicsSafe()
         captureDeepRouteFromIntent(intent)
         requestRuntimePermissionsIfNeeded()
