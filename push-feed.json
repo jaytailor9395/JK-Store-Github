@@ -1,0 +1,91 @@
+{
+  "updatedAt": 1797162194423,
+  "latestRelease": {
+    "version": "1.0.13",
+    "versionCode": 113,
+    "title": "JK Store v1.0.13 (Build 113)",
+    "mandatory": false
+  },
+  "notifications": [
+    {
+      "id": "rel_113_1797162194311",
+      "title": "JK Store v1.0.13 Update Available",
+      "body": "JK Store v1.0.13 (Build 113)",
+      "kind": "store_update",
+      "targetAppId": "",
+      "createdAt": 1797162194311
+    }
+  ],
+  "apps": [
+    {
+      "id": "breezy-weather",
+      "name": "Breezy Weather",
+      "packageName": "org.breezyweather",
+      "version": "6.2.2",
+      "versionCode": 60202
+    },
+    {
+      "id": "unciv-strategy-game",
+      "name": "Unciv",
+      "packageName": "com.unciv.app",
+      "version": "5.0.6",
+      "versionCode": 506
+    },
+    {
+      "id": "duckduckgo-browser",
+      "name": "DuckDuckGo Browser",
+      "packageName": "com.duckduckgo.mobile.android",
+      "version": "5.307.0",
+      "versionCode": 53070
+    },
+    {
+      "id": "fossify-notes",
+      "name": "Fossify Notes",
+      "packageName": "org.fossify.notes",
+      "version": "1.7.0",
+      "versionCode": 13
+    },
+    {
+      "id": "newpipe-media",
+      "name": "NewPipe",
+      "packageName": "org.schabi.newpipe",
+      "version": "0.29.3",
+      "versionCode": 1009
+    },
+    {
+      "id": "ankidroid-flashcards",
+      "name": "AnkiDroid Flashcards",
+      "packageName": "com.ichi2.anki",
+      "version": "2.25.3",
+      "versionCode": 22503
+    },
+    {
+      "id": "termux-terminal",
+      "name": "Termux",
+      "packageName": "com.termux",
+      "version": "0.118.3",
+      "versionCode": 1183
+    },
+    {
+      "id": "loop-habit-tracker",
+      "name": "Loop Habit Tracker",
+      "packageName": "org.isoron.uhabits",
+      "version": "2.3.2",
+      "versionCode": 20302
+    },
+    {
+      "id": "localsend-share",
+      "name": "LocalSend",
+      "packageName": "org.localsend.localsend_app",
+      "version": "1.19.1",
+      "versionCode": 1191
+    },
+    {
+      "id": "fossify-gallery",
+      "name": "Fossify Gallery",
+      "packageName": "org.fossify.gallery",
+      "version": "1.14.3",
+      "versionCode": 50
+    }
+  ]
+}
