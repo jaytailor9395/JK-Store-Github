@@ -39,7 +39,6 @@ class JKPushWorker(
             }
 
             if (rawJson.isNullOrBlank()) {
-                JKPushEngine.scheduleNextAlarmPulse(applicationContext)
                 return@withContext Result.retry()
             }
 
@@ -176,10 +175,8 @@ class JKPushWorker(
 
             // 4. Refresh Home Screen Widget with live pending update count
             JKStoreWidgetProvider.updateAllWidgets(applicationContext, pendingUpdatesCount, widgetSubtitle)
-            JKPushEngine.scheduleNextAlarmPulse(applicationContext)
             Result.success()
         } catch (_: Exception) {
-            JKPushEngine.scheduleNextAlarmPulse(applicationContext)
             Result.retry()
         }
     }

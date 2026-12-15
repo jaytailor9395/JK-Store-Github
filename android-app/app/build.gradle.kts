@@ -12,8 +12,8 @@ android {
         applicationId = "com.jkstore.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 121
-        versionName = "1.2.1"
+        versionCode = 122
+        versionName = "1.2.2"
         vectorDrawables.useSupportLibrary = true
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -40,7 +40,15 @@ android {
             storePassword = "android"
             keyAlias = "jkstorekey"
             keyPassword = "android"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
         }
+    }
+
+    dependenciesInfo {
+        includeInApk = true
+        includeInBundle = true
     }
 
     buildTypes {

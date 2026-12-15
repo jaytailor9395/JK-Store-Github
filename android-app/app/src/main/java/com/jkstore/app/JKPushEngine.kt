@@ -1,7 +1,6 @@
 package com.jkstore.app
 
 import android.Manifest
-import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -42,8 +41,6 @@ object JKPushEngine {
 
     private const val PERIODIC_WORK_NAME = "jk_store_bg_push_periodic"
     private const val IMMEDIATE_WORK_NAME = "jk_store_bg_push_now"
-    private const val ALARM_REQUEST_CODE = 44019
-    private const val ALARM_INTERVAL_MS = 3L * 60L * 1000L // 3-minute banking-grade pulse
 
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -158,27 +155,6 @@ object JKPushEngine {
                 ExistingPeriodicWorkPolicy.UPDATE,
                 periodic
             )
-        } catch (_: Exception) {
-        }
-        scheduleNextAlarmPulse(context)
-    }
-
-    fun scheduleNextAlarmPulse(context: Context) {
-        try {
-            val am = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-            val intent = Intent(context, JKPushAlarmReceiver::class.java)
-            val pendingIntent = PendingIntent.getBroadcast(
-                context,
-                ALARM_REQUEST_CODE,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            val triggerAt = System.currentTimeMillis() + ALARM_INTERVAL_MS
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
-            } else {
-                am.set(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
-            }
         } catch (_: Exception) {
         }
     }

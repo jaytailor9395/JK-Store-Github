@@ -84,11 +84,9 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.BufferedReader
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.io.InputStreamReader
 import java.net.NetworkInterface
 import java.security.MessageDigest
 
@@ -405,76 +403,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun isDeviceRooted(): Boolean {
         val buildTags = Build.TAGS
-        if (buildTags != null && buildTags.contains("test-keys")) {
-            return true
-        }
-
-        val rootPaths = arrayOf(
-            "/system/app/Superuser.apk",
-            "/sbin/su",
-            "/system/bin/su",
-            "/system/xbin/su",
-            "/data/local/xbin/su",
-            "/data/local/bin/su",
-            "/system/sd/xbin/su",
-            "/system/bin/failsafe/su",
-            "/data/local/su",
-            "/su/bin/su",
-            "/vendor/bin/su",
-            "/system/bin/magisk",
-            "/system/xbin/daemonsu",
-            "/sbin/.magisk",
-            "/data/adb/magisk",
-            "/data/adb/ksu",
-            "/data/adb/ap"
-        )
-        for (p in rootPaths) {
-            try {
-                if (File(p).exists()) return true
-            } catch (_: Exception) {
-            }
-        }
-
-        val rootPackages = arrayOf(
-            "com.topjohnwu.magisk",
-            "io.github.vvb2060.magisk",
-            "me.weishu.kernelsu",
-            "me.bmax.apatch",
-            "eu.chainfire.supersu",
-            "com.koushikdutta.superuser",
-            "com.noshufou.android.su",
-            "com.thirdparty.superuser",
-            "com.yellowes.su",
-            "com.kingroot.kinguser",
-            "com.kingo.root",
-            "de.robv.android.xposed.installer",
-            "org.lsposed.manager",
-            "com.saurik.substrate"
-        )
-        for (pkg in rootPackages) {
-            try {
-                packageManager.getPackageInfo(pkg, 0)
-                return true
-            } catch (_: Exception) {
-            }
-        }
-
-        var proc: Process? = null
-        try {
-            proc = Runtime.getRuntime().exec(arrayOf("/system/xbin/which", "su"))
-            val reader = BufferedReader(InputStreamReader(proc.inputStream))
-            val line = reader.readLine()
-            reader.close()
-            if (!line.isNullOrBlank()) return true
-        } catch (_: Exception) {
-        } finally {
-            try {
-                proc?.destroy()
-            } catch (_: Exception) {
-            }
-        }
-
-        return false
+        return buildTags != null && buildTags.contains("test-keys")
     }
 
     private fun getDeviceSecurityStateJson(): String {
@@ -1260,7 +1189,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
-        @SuppressLint("BatteryLife")
         fun requestBatteryOptimizationExemption(): Boolean {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
             return try {
@@ -1270,14 +1198,15 @@ class MainActivity : AppCompatActivity() {
                 }
                 runOnUiThread {
                     try {
-                        val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                            data = Uri.parse("package:$packageName")
+                        startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {
                             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                        startActivity(intent)
+                        })
                     } catch (_: Exception) {
                         try {
-                            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {
+                            startActivity(Intent(
+                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:$packageName")
+                            ).apply {
                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             })
                         } catch (_: Exception) {
@@ -1747,26 +1676,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun hasFileMediaPermission(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.READ_MEDIA_IMAGES
-            ) == PackageManager.PERMISSION_GRANTED ||
-                ContextCompat.checkSelfPermission(
-                    this,
-                    Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
-                ) == PackageManager.PERMISSION_GRANTED
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.READ_MEDIA_IMAGES
-            ) == PackageManager.PERMISSION_GRANTED
-        } else {
-            ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            ) == PackageManager.PERMISSION_GRANTED
-        }
+        // File uploads use Android Storage Access Framework (ACTION_OPEN_DOCUMENT) and
+        // backups use MediaStore.Downloads, so no dangerous storage/media permissions are required.
+        return true
     }
 
     private fun requestRuntimePermissionsIfNeeded(): Boolean {
@@ -1776,17 +1688,6 @@ class MainActivity : AppCompatActivity() {
                 != PackageManager.PERMISSION_GRANTED
             ) {
                 missing.add(Manifest.permission.POST_NOTIFICATIONS)
-            }
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                missing.add(Manifest.permission.READ_MEDIA_IMAGES)
-            }
-        } else {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                missing.add(Manifest.permission.READ_EXTERNAL_STORAGE)
             }
         }
         if (missing.isNotEmpty()) {
@@ -1820,6 +1721,13 @@ class MainActivity : AppCompatActivity() {
         settings.textZoom = 100
         settings.allowFileAccess = false
         settings.allowContentAccess = true
+        @Suppress("DEPRECATION")
+        settings.allowFileAccessFromFileURLs = false
+        @Suppress("DEPRECATION")
+        settings.allowUniversalAccessFromFileURLs = false
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            settings.safeBrowsingEnabled = true
+        }
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         settings.setSupportMultipleWindows(true)
         settings.javaScriptCanOpenWindowsAutomatically = true

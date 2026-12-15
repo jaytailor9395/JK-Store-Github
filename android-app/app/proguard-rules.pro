@@ -1,5 +1,6 @@
-# R8 Obfuscation + Keep Rules for JK Store Native Bridge, Background Push, Biometrics & Firebase
--keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+# Play-Protect Transparent Shrink Rules (keeps code compact without suspicious bytecode obfuscation)
+-dontobfuscate
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,SourceFile,LineNumberTable
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
@@ -8,7 +9,6 @@
 }
 -keep class com.jkstore.app.JKPushWorker { *; }
 -keep class com.jkstore.app.JKBootReceiver { *; }
--keep class com.jkstore.app.JKPushAlarmReceiver { *; }
 -keep class com.jkstore.app.JKStoreWidgetProvider { *; }
 -keep class androidx.work.** { *; }
 -keep class androidx.biometric.** { *; }
