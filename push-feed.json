@@ -1,12 +1,20 @@
 {
-  "updatedAt": 1797336187544,
+  "updatedAt": 1797347883961,
   "latestRelease": {
-    "version": "1.2.3",
-    "versionCode": 123,
-    "title": "JK Store v1.2.3 (Build 123)",
-    "mandatory": false
+    "version": "1.2.4",
+    "versionCode": 124,
+    "title": "JK Store v1.2.4 (Build 124)",
+    "mandatory": true
   },
   "notifications": [
+    {
+      "id": "notif-mxouitrx-1ynb",
+      "title": "JK Store v1.2.4 Update Available",
+      "body": "JK Store v1.2.4 (Build 124)",
+      "kind": "store_update",
+      "targetAppId": "",
+      "createdAt": 1797347882405
+    },
     {
       "id": "rel_123_1797336185266",
       "title": "JK Store v1.2.3 Update Available",
