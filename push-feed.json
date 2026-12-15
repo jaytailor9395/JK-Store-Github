@@ -1,30 +1,36 @@
 {
-  "updatedAt": 1797162341565,
+  "updatedAt": 1797319657168,
   "latestRelease": {
-    "version": "1.0.13",
-    "versionCode": 113,
-    "title": "JK Store v1.0.13 (Build 113)",
-    "mandatory": false
+    "version": "1.2.0",
+    "versionCode": 120,
+    "title": "JK Store v1.2.0 (Build 120)",
+    "mandatory": true
   },
   "notifications": [
     {
-      "id": "notif-mxls1zx5-bqvx",
-      "title": "Help.",
-      "body": "G and",
-      "kind": "announcement",
-      "targetAppId": "",
-      "createdAt": 1797162339493
-    },
-    {
-      "id": "rel_113_1797162194311",
-      "title": "JK Store v1.0.13 Update Available",
-      "body": "JK Store v1.0.13 (Build 113)",
+      "id": "rel_120_1797319655736",
+      "title": "JK Store v1.2.0 Update Available",
+      "body": "JK Store v1.2.0 (Build 120)",
       "kind": "store_update",
       "targetAppId": "",
-      "createdAt": 1797162194311
+      "createdAt": 1797319655736
     }
   ],
   "apps": [
+    {
+      "id": "newpipe-media",
+      "name": "New Pie",
+      "packageName": "org.schabi.newpipe",
+      "version": "0.29.3",
+      "versionCode": 1009
+    },
+    {
+      "id": "duckduckgo-browser",
+      "name": "DuckDuckGo Browser",
+      "packageName": "com.duckduckgo.mobile.android",
+      "version": "5.307.0",
+      "versionCode": 53070
+    },
     {
       "id": "breezy-weather",
       "name": "Breezy Weather",
@@ -40,25 +46,11 @@
       "versionCode": 506
     },
     {
-      "id": "duckduckgo-browser",
-      "name": "DuckDuckGo Browser",
-      "packageName": "com.duckduckgo.mobile.android",
-      "version": "5.307.0",
-      "versionCode": 53070
-    },
-    {
       "id": "fossify-notes",
       "name": "Fossify Notes",
       "packageName": "org.fossify.notes",
       "version": "1.7.0",
       "versionCode": 13
-    },
-    {
-      "id": "newpipe-media",
-      "name": "NewPipe",
-      "packageName": "org.schabi.newpipe",
-      "version": "0.29.3",
-      "versionCode": 1009
     },
     {
       "id": "ankidroid-flashcards",
