@@ -1,5 +1,3 @@
-### JK Store v1.2.4 (Build 124)
-- Google Play Protect Clean-Build compliance: transparent non-obfuscated DEX, minimal permissions, WebView Safe Browsing, zero shell/root exec, and V1/V2/V3 apksigner verification.
-- OS-compliant FCM + WorkManager background push notifications & live update alerts.
-- Automated CHANGELOG.md, GitHub Release notes, and README.md synchronization.
-- Permanently signed Android APK supporting seamless in-place updates.
+- Official JK Store Android APK v1.2.4 (Build 124)
+- File: JK-Store-v1.2.4-b124.apk
+- Permanent signing key for seamless in-place updates
