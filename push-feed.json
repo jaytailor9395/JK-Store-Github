@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797319657168,
+  "updatedAt": 1797320029311,
   "latestRelease": {
     "version": "1.2.0",
     "versionCode": 120,
@@ -7,6 +7,14 @@
     "mandatory": true
   },
   "notifications": [
+    {
+      "id": "push_1797320029311_e81fa6",
+      "title": "Jay",
+      "body": "Hehehe",
+      "kind": "announcement",
+      "targetAppId": "",
+      "createdAt": 1797320027378
+    },
     {
       "id": "rel_120_1797319655736",
       "title": "JK Store v1.2.0 Update Available",
