@@ -41,18 +41,16 @@
 <!-- AUTO-SYNC:LATEST-RELEASE:START -->
 | Release Field | Live Value |
 | :--- | :--- |
-| **Latest JK Store Version** | `v1.2.3` (Build `123`) |
-| **Exact Signed APK** | [`JK-Store-v1.2.3-b123.apk`](https://github.com/jaytailor9395/JK-Store-Github/releases/download/v1.2.3-b123/JK-Store-v1.2.3-b123.apk) |
-| **APK Size** | `29.4 MB` |
-| **Published (IST)** | 15 Dec 2026, 05:30 pm IST |
-| **Release Headline** | JK Store v1.2.3 (Build 123) |
-| **SHA-256 Checksum** | `75:A2:81:B1:6D:EB:47:27:6D:D9:59:E6:FD:93:77:6E:18:78:2E:49:33:E4:F8:01:5A:09:26:9E:80:A9:A8:24` |
+| **Latest JK Store Version** | `v1.0.8` (Build `108`) |
+| **Exact Signed APK** | [`JK-Store-v1.0.8-b108.apk`](https://github.com/jaytailor9395/JK-Store-Github/releases/latest) |
+| **Package ID** | `com.jkstore.app` |
+| **Release Headline** | Automated Changelog Sync + 24/7 Background Push + 15 Signature Features |
 
 **What's New in Latest Build:**
 
-- Official JK Store Android APK v1.2.3 (Build 123)
-- File: JK-Store-v1.2.3-b123.apk
-- Permanent signing key for seamless in-place updates
+- Automated in-app Unified Changelog, GitHub Release notes, `CHANGELOG.md`, and `README.md` live sync on every update.
+- 24/7 banking-app style Android background push notifications with automatic post-update clearing.
+- 15 signature features including Device Auto-Fit, Permission Privacy X-Ray, 1-Tap APK Backup, Compare Mode, Biometric Vault, Home Screen Widget & Live Mirror Failover.
 <!-- AUTO-SYNC:LATEST-RELEASE:END -->
 
 ---
@@ -64,14 +62,16 @@ Every JK Store category ships with a **100% real, free, open-source Android appl
 <!-- AUTO-SYNC:CATALOG:START -->
 | # | Category | App Name | Version | Size | Package ID | Verified APK |
 | :-: | :--- | :--- | :-: | :-: | :--- | :--- |
-| 1 | **Browsers** | **DuckDuckGo Browser** | `v5.308.0` | `79.9 MB` | `com.duckduckgo.mobile.android` | [Download APK](https://github.com/duckduckgo/Android/releases/download/5.308.0/duckduckgo-5.308.0-play-release.apk) |
-| 2 | **Education** | **AnkiDroid Flashcards** | `v2.25.3` | `39.3 MB` | `com.ichi2.anki` | [Download APK](https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/AnkiDroid-2.25.3-arm64-v8a.apk) |
-| 3 | **Games** | **Unciv** | `v5.0.7` | `26.4 MB` | `com.unciv.app` | [Download APK](https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv-signed.apk) |
-| 4 | **Health** | **Loop Habit Tracker** | `v2.3.2` | `10.2 MB` | `org.isoron.uhabits` | [Download APK](https://github.com/iSoron/uhabits/releases/download/v2.3.2/loop-2.3.2-release.apk) |
-| 5 | **Photography** | **Fossify Gallery** | `v1.14.3` | `36.8 MB` | `org.fossify.gallery` | [Download APK](https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-50-foss-release.apk) |
-| 6 | **Productivity** | **Fossify Notes** | `v1.7.0` | `9.1 MB` | `org.fossify.notes` | [Download APK](https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk) |
-| 7 | **Tools** | **LocalSend** | `v1.19.1` | `44.7 MB` | `org.localsend.localsend_app` | [Download APK](https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm64v8.apk) |
-| 8 | **Utilities** | **Breezy Weather** | `v6.2.2` | `20.7 MB` | `org.breezyweather` | [Download APK](https://github.com/breezy-weather/breezy-weather/releases/download/v6.2.2/breezy-weather-v6.2.2_standard.apk) |
+| 1 | **Browsers** | **DuckDuckGo Browser** | `v5.221.0` | `46 MB` | `com.duckduckgo.mobile.android` | [Download APK](https://github.com/duckduckgo/Android/releases) |
+| 2 | **Developer** | **Termux** | `v0.118.1` | `102 MB` | `com.termux` | [Download APK](https://github.com/termux/termux-app/releases) |
+| 3 | **Education** | **AnkiDroid Flashcards** | `v2.19.3` | `31 MB` | `com.ichi2.anki` | [Download APK](https://github.com/ankidroid/Anki-Android/releases) |
+| 4 | **Games** | **Unciv** | `v4.14.11` | `17 MB` | `com.unciv.app` | [Download APK](https://github.com/yairm210/Unciv/releases) |
+| 5 | **Health** | **Loop Habit Tracker** | `v2.2.0` | `8.5 MB` | `org.isoron.uhabits` | [Download APK](https://github.com/iSoron/uhabits/releases) |
+| 6 | **Media** | **NewPipe** | `v0.27.4` | `12.8 MB` | `org.schabi.newpipe` | [Download APK](https://github.com/TeamNewPipe/NewPipe/releases) |
+| 7 | **Photography** | **Fossify Gallery** | `v1.4.2` | `16.4 MB` | `org.fossify.gallery` | [Download APK](https://github.com/FossifyOrg/Gallery/releases) |
+| 8 | **Productivity** | **Fossify Notes** | `v1.1.1` | `9.2 MB` | `org.fossify.notes` | [Download APK](https://github.com/FossifyOrg/Notes/releases) |
+| 9 | **Tools** | **LocalSend** | `v1.16.1` | `25.6 MB` | `org.localsend.localsend_app` | [Download APK](https://github.com/localsend/localsend/releases) |
+| 10 | **Utilities** | **Breezy Weather** | `v5.3.2` | `19.1 MB` | `org.breezyweather` | [Download APK](https://github.com/breezy-weather/breezy-weather/releases) |
 <!-- AUTO-SYNC:CATALOG:END -->
 
 ---
@@ -81,8 +81,7 @@ Every JK Store category ships with a **100% real, free, open-source Android appl
 <!-- AUTO-SYNC:CHANGELOG:START -->
 | Date & Time (IST) | Type | Release / App | Version | Highlights |
 | :--- | :-: | :--- | :-: | :--- |
-| 15 Dec 2026, 05:30 pm IST | Store APK | **JK Store** | `v1.2.3 (b123)` | Official JK Store Android APK v1.2.3 (Build 123) · File: JK-Store-v1.2.3-b123.apk · Permanent signing key for… |
-| 15 Dec 2026, 01:51 pm IST | Store APK | **JK Store** | `v1.2.2 (b122)` | Official JK Store Android APK v1.2.2 (Build 122) · File: JK-Store-v1.2.2-b122.apk · Permanent signing key for… |
+| 13 Dec 2026, 04:55 pm IST | Store APK | **JK Store** | `v1.0.8 (b108)` | Automated Changelog, GitHub Release & README sync + 24/7 Background Push + 15 Signature Features |
 
 > Full chronological release & app update history is automatically maintained in [**`CHANGELOG.md`**](https://github.com/jaytailor9395/JK-Store-Github/blob/main/CHANGELOG.md).
 <!-- AUTO-SYNC:CHANGELOG:END -->

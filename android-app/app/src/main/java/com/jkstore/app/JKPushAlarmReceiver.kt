@@ -1,3 +1,15 @@
 package com.jkstore.app
 
-// Retired: background sync now uses OS-compliant WorkManager + Firebase Cloud Messaging.
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+
+class JKPushAlarmReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent?) {
+        try {
+            JKPushEngine.ensureChannels(context)
+            JKPushEngine.triggerImmediateCheck(context)
+        } catch (_: Exception) {
+        }
+    }
+}

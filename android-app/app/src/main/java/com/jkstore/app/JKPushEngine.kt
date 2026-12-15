@@ -1,6 +1,7 @@
 package com.jkstore.app
 
 import android.Manifest
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -12,6 +13,7 @@ import android.graphics.Color
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.os.Build
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -141,6 +143,8 @@ object JKPushEngine {
         }
     }
 
+    private const val ALARM_REQUEST_CODE = 7741
+
     fun scheduleAllBackgroundJobs(context: Context) {
         try {
             val constraints = Constraints.Builder()
@@ -154,6 +158,26 @@ object JKPushEngine {
                 PERIODIC_WORK_NAME,
                 ExistingPeriodicWorkPolicy.UPDATE,
                 periodic
+            )
+        } catch (_: Exception) {
+        }
+        // Secondary AlarmManager wakeup backup for aggressive OEM battery managers
+        try {
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+            val alarmIntent = Intent(context, JKPushAlarmReceiver::class.java)
+            val pending = PendingIntent.getBroadcast(
+                context,
+                ALARM_REQUEST_CODE,
+                alarmIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            val intervalMs = AlarmManager.INTERVAL_FIFTEEN_MINUTES
+            val triggerAt = SystemClock.elapsedRealtime() + intervalMs
+            alarmManager.setInexactRepeating(
+                AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                triggerAt,
+                intervalMs,
+                pending
             )
         } catch (_: Exception) {
         }

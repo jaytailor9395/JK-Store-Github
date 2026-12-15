@@ -126,6 +126,7 @@ class MainActivity : AppCompatActivity() {
     private var pendingDeepRoute: String? = null
     private var notificationSeq: Int = 2000
     private var lastBackPressMs: Long = 0L
+    private var screenProtectionExempt: Boolean = false
     private var safeTopDp: Int = 0
     private var safeBottomDp: Int = 0
     private var safeLeftDp: Int = 0
@@ -1284,6 +1285,42 @@ class MainActivity : AppCompatActivity() {
                 false
             }
         }
+
+        @JavascriptInterface
+        fun setAdminScreenProtectionExempt(isAdmin: Boolean): Boolean {
+            return try {
+                screenProtectionExempt = isAdmin
+                runOnUiThread {
+                    applyScreenAndOverlayProtection(isAdmin)
+                }
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
+
+    private fun applyScreenAndOverlayProtection(exemptAdmin: Boolean) {
+        try {
+            if (exemptAdmin) {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            } else {
+                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                try {
+                    window.setHideOverlayWindows(!exemptAdmin)
+                } catch (_: Exception) {
+                }
+            }
+            if (::rootContainer.isInitialized) {
+                rootContainer.filterTouchesWhenObscured = !exemptAdmin
+            }
+            if (::webView.isInitialized) {
+                webView.filterTouchesWhenObscured = !exemptAdmin
+            }
+        } catch (_: Exception) {
+        }
     }
 
     private fun dispatchBiometricResult(ok: Boolean, error: String?) {
@@ -1350,6 +1387,9 @@ class MainActivity : AppCompatActivity() {
         splashOverlay = findViewById(R.id.splashOverlay)
         offlineContainer = findViewById(R.id.offlineContainer)
         retryButton = findViewById(R.id.retryButton)
+
+        // Default-LOCKED: Block screenshots, screen recorders, and third-party sticky overlays for non-admin users
+        applyScreenAndOverlayProtection(false)
 
         // Zero-flicker cold-launch dark/light surface alignment
         val savedDark = try {
@@ -1426,6 +1466,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        applyScreenAndOverlayProtection(screenProtectionExempt)
+        JKPushEngine.scheduleAllBackgroundJobs(this)
         if (::webView.isInitialized) {
             injectSafeAreaCss()
             dispatchNetworkState(isNetworkConnected())
@@ -2145,6 +2187,21 @@ class MainActivity : AppCompatActivity() {
             return
         }
         try {
+            val parsedUri = Uri.parse(url.trim())
+            val scheme = parsedUri.scheme?.lowercase() ?: ""
+            val host = parsedUri.host?.lowercase() ?: ""
+            if (scheme != "https" || host.isBlank()) {
+                dispatchApkDownloadState(
+                    itemKey,
+                    "failed",
+                    0,
+                    0L,
+                    0L,
+                    "Blocked unsafe download URL (HTTPS required)."
+                )
+                return
+            }
+
             // Cancel any previous in-flight download cleanly
             if (pendingApkDownloadId != -1L) {
                 try {
@@ -2162,7 +2219,11 @@ class MainActivity : AppCompatActivity() {
             } else {
                 URLUtil.guessFileName(url, contentDisposition, mimeType)
             }
-            val rawName = guessed.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            val rawName = guessed
+                .replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                .replace(Regex("\.{2,}"), ".")
+                .trimStart('.')
+                .ifBlank { "jk_store_download.apk" }
             val isApk = rawName.endsWith(".apk", ignoreCase = true) ||
                 url.lowercase().contains(".apk") ||
                 mimeType.equals("application/vnd.android.package-archive", ignoreCase = true)
@@ -2172,12 +2233,13 @@ class MainActivity : AppCompatActivity() {
                 rawName
             }
 
-            // Remove any stale APK with the same filename so DownloadManager always writes a fresh copy
+            // Remove any stale APK with the same filename (strictly confined inside app downloadsDir)
             try {
                 val downloadsDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
                 if (downloadsDir != null) {
+                    val baseCanonical = downloadsDir.canonicalPath + File.separator
                     val existing = File(downloadsDir, fileName)
-                    if (existing.exists()) {
+                    if (existing.canonicalPath.startsWith(baseCanonical) && existing.exists()) {
                         existing.delete()
                     }
                 }
@@ -2222,7 +2284,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun installDownloadedApk(fileName: String) {
         val downloadsDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
-        installDownloadedApkFile(File(downloadsDir, fileName))
+        val safeName = fileName.replace(Regex("[^a-zA-Z0-9._-]"), "_").replace(Regex("\.{2,}"), ".").trimStart('.')
+        if (safeName.isBlank()) return
+        val target = File(downloadsDir, safeName)
+        val baseCanonical = downloadsDir.canonicalPath + File.separator
+        if (!target.canonicalPath.startsWith(baseCanonical)) return
+        installDownloadedApkFile(target)
     }
 
     private fun installDownloadedApkFile(apkFile: File) {

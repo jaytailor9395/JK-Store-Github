@@ -27,15 +27,22 @@ class JKPushWorker(
                 .trimEnd('/')
 
             val candidateUrls = mutableListOf<String>()
-            if (configuredApi.startsWith("https://")) {
-                candidateUrls.add("$configuredApi/api/push/feed")
+            // Skip private dev-only proxy URLs that return HTML auth walls instead of JSON
+            if (
+                configuredApi.startsWith("https://") &&
+                !configuredApi.contains("ais-dev-", ignoreCase = true)
+            ) {
+                candidateUrls.add("$configuredApi/api/push/feed?t=${System.currentTimeMillis() / 60000L}")
             }
-            candidateUrls.add(JKPushEngine.FALLBACK_GITHUB_FEED_URL)
+            candidateUrls.add("${JKPushEngine.FALLBACK_GITHUB_FEED_URL}?t=${System.currentTimeMillis() / 60000L}")
 
             var rawJson: String? = null
             for (feedUrl in candidateUrls) {
-                rawJson = fetchUrl(feedUrl)
-                if (!rawJson.isNullOrBlank()) break
+                val fetched = fetchUrl(feedUrl)?.trim()
+                if (!fetched.isNullOrEmpty() && fetched.startsWith("{")) {
+                    rawJson = fetched
+                    break
+                }
             }
 
             if (rawJson.isNullOrBlank()) {
@@ -44,8 +51,10 @@ class JKPushWorker(
 
             val root = JSONObject(rawJson)
             val ownVersionCode = getOwnLongVersionCode()
+            val nowMs = System.currentTimeMillis()
+            val ttl24hMs = 24L * 60L * 60L * 1000L
 
-            // 1. Check Broadcast Push Notifications (fires even when app is swiped away!)
+            // 1. Check Broadcast & Update Push Notifications (24h auto-expiry window, fires even when closed!)
             val notifications = root.optJSONArray("notifications") ?: JSONArray()
             val alreadySeeded = prefs.getBoolean(JKPushEngine.KEY_SEEDED, false)
             val seenSet = prefs.getStringSet(JKPushEngine.KEY_SEEN_IDS, emptySet())?.toMutableSet()
@@ -53,14 +62,15 @@ class JKPushWorker(
             var seenChanged = false
 
             if (!alreadySeeded) {
-                // First background check on fresh install: notify only the latest alert if created within 15 min
-                val nowMs = System.currentTimeMillis()
+                // First background check on fresh install: notify up to 2 recent alerts created within 24 hours
+                var initialFired = 0
                 for (i in 0 until notifications.length()) {
                     val item = notifications.optJSONObject(i) ?: continue
                     val id = item.optString("id").trim()
                     if (id.isEmpty()) continue
                     val createdAt = item.optLong("createdAt", 0L)
-                    if (i == 0 && createdAt > 0L && (nowMs - createdAt) <= 15L * 60L * 1000L) {
+                    val isFresh24h = createdAt <= 0L || (nowMs - createdAt) <= ttl24hMs
+                    if (initialFired < 2 && isFresh24h) {
                         val title = item.optString("title").trim().ifEmpty { "JK Store Alert" }
                         val body = item.optString("body").trim()
                         val kind = item.optString("kind").trim()
@@ -69,6 +79,7 @@ class JKPushWorker(
                             val isUpd = kind.equals("store_update", true) || kind.equals("app_update", true)
                             val route = if (targetAppId.isNotEmpty()) "app:$targetAppId" else if (isUpd) "updates" else "notifications"
                             JKPushEngine.showBankingHeadsUp(applicationContext, title, body, isUpd, route, "notif_$id")
+                            initialFired += 1
                         }
                     }
                     seenSet.add(id)
@@ -85,6 +96,8 @@ class JKPushWorker(
                     if (id.isEmpty() || seenSet.contains(id)) continue
                     seenSet.add(id)
                     seenChanged = true
+                    val createdAt = item.optLong("createdAt", 0L)
+                    if (createdAt > 0L && (nowMs - createdAt) > ttl24hMs) continue
                     if (fired < 3) {
                         val title = item.optString("title").trim().ifEmpty { "JK Store" }
                         val body = item.optString("body").trim()
