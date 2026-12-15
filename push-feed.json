@@ -1,12 +1,20 @@
 {
-  "updatedAt": 1797320029311,
+  "updatedAt": 1797322185359,
   "latestRelease": {
-    "version": "1.2.0",
-    "versionCode": 120,
-    "title": "JK Store v1.2.0 (Build 120)",
+    "version": "1.2.1",
+    "versionCode": 121,
+    "title": "JK Store v1.2.1 (Build 121)",
     "mandatory": true
   },
   "notifications": [
+    {
+      "id": "rel_121_1797322183922",
+      "title": "JK Store v1.2.1 Update Available",
+      "body": "JK Store v1.2.1 (Build 121)",
+      "kind": "store_update",
+      "targetAppId": "",
+      "createdAt": 1797322183922
+    },
     {
       "id": "push_1797320029311_e81fa6",
       "title": "Jay",
@@ -26,6 +34,20 @@
   ],
   "apps": [
     {
+      "id": "unciv-strategy-game",
+      "name": "Unciv",
+      "packageName": "com.unciv.app",
+      "version": "5.0.7",
+      "versionCode": 507
+    },
+    {
+      "id": "duckduckgo-browser",
+      "name": "DuckDuckGo Browser",
+      "packageName": "com.duckduckgo.mobile.android",
+      "version": "5.308.0",
+      "versionCode": 53071
+    },
+    {
       "id": "newpipe-media",
       "name": "New Pie",
       "packageName": "org.schabi.newpipe",
@@ -33,11 +55,11 @@
       "versionCode": 1009
     },
     {
-      "id": "duckduckgo-browser",
-      "name": "DuckDuckGo Browser",
-      "packageName": "com.duckduckgo.mobile.android",
-      "version": "5.307.0",
-      "versionCode": 53070
+      "id": "termux-terminal",
+      "name": "Termux",
+      "packageName": "com.termux",
+      "version": "0.118.3",
+      "versionCode": 1183
     },
     {
       "id": "breezy-weather",
@@ -45,13 +67,6 @@
       "packageName": "org.breezyweather",
       "version": "6.2.2",
       "versionCode": 60202
-    },
-    {
-      "id": "unciv-strategy-game",
-      "name": "Unciv",
-      "packageName": "com.unciv.app",
-      "version": "5.0.6",
-      "versionCode": 506
     },
     {
       "id": "fossify-notes",
@@ -66,13 +81,6 @@
       "packageName": "com.ichi2.anki",
       "version": "2.25.3",
       "versionCode": 22503
-    },
-    {
-      "id": "termux-terminal",
-      "name": "Termux",
-      "packageName": "com.termux",
-      "version": "0.118.3",
-      "versionCode": 1183
     },
     {
       "id": "loop-habit-tracker",
