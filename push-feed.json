@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797347883961,
+  "updatedAt": 1797348086469,
   "latestRelease": {
     "version": "1.2.4",
     "versionCode": 124,
@@ -7,6 +7,14 @@
     "mandatory": true
   },
   "notifications": [
+    {
+      "id": "notif-mxoun53h-mup6",
+      "title": "JK Store v1.2.4 Update Available",
+      "body": "JK Store v1.2.4 (Build 124)",
+      "kind": "store_update",
+      "targetAppId": "",
+      "createdAt": 1797348083696
+    },
     {
       "id": "notif-mxouitrx-1ynb",
       "title": "JK Store v1.2.4 Update Available",
