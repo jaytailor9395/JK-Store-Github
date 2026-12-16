@@ -1,5 +1,5 @@
-import { $ as toggleStoreReleasePublished, $n as Copy, A as createPushNotification, An as RefreshCw, At as formatTimestamp, B as isPrivateAiStudioDevUrl, Bn as LogOut, C as sendAdminGuestTicketReply, Cn as ShieldAlert, Ct as subscribeToSecurityAlerts, D as computeMaintenanceMetrics, Dn as RotateCcw, Dt as formatDateTimeIST, E as MaintenanceView, En as Search, Et as formatBytes, F as deleteUserReview, Fn as OctagonAlert, Ft as parseApkIdentity, G as saveStoreConfig, Gn as Headphones, H as pushAppVersionUpdate, Hn as LoaderCircle, Ht as startNativeApkDownload, I as fetchAppReviews, In as MessageSquare, J as subscribeToAllUsers, Jn as Flame, K as setAdminServerUrl, Kn as Globe, L as fetchGitHubReleases, Ln as MessageSquarePlus, Lt as isNativeAndroidApk, M as deleteAppListing, Mt as isAdminEmail, N as deletePushNotification, Nn as Pencil, Nt as isNotificationExpired24h, O as browseGitHubRepo, On as Rocket, Ot as formatDownloads, P as deleteStoreRelease, Pn as Package, Pt as normalizeGitHubUrl, Q as toggleReviewVisibility, Qn as Crown, R as fetchGitHubServerStatus, Rn as Megaphone, S as pingAdminPresence, Sn as ShieldCheck, St as subscribeToAllDeviceSessions, T as usePreferences, Tn as Send, Tt as APP_CATEGORIES, U as repushNotification, Un as Layers, Ut as triggerNativeHaptic, V as parseApiJson, W as resolveApiUrl, X as syncReleaseDocsToGitHub, Xn as Download, Y as syncGitHubReadme, Z as toggleNotificationActive, Zn as Database, _ as LanguageSwitcher3D, _n as Store, _r as __toESM, _t as banUserEverywhere, a as sendSupportMessage, ar as ChevronRight, at as adminPostPro, b as deleteAdminGuestTicket, bn as Smartphone, bt as revokeDeviceSession, c as adminUpdateCommunityRequest, cn as Wrench, cr as CheckCheck, ct as addUpcomingDrop, d as fetchCommunityRequests, dn as UserCheck, dr as ArrowLeft, dt as removeUpcomingDrop, er as Clock, et as updateAppListing, f as DEFAULT_COMPLIANCE_POLICY, fn as Upload, fr as Activity, ft as setAdminReviewReply, g as saveAdminCompliancePolicy, gn as ThumbsUp, gr as require_react, gt as useStoreExtras, h as fetchAdminComplianceDashboard, hn as Ticket, hr as require_react_dom, ht as upsertCuratedCollection, i as adminUpdateSupportTicket, ir as ChevronUp, it as uploadFileToGitHub, j as createStoreRelease, jn as Plus, jt as getAverageRating, k as createAppListing, kn as Reply, kt as formatNotificationRemaining24h, l as checkMirrorUrlsHealth, ln as Vote, lr as Bot, lt as deleteCuratedCollection, m as adminReopenComplianceAccount, mn as Trash2, mr as require_jsx_runtime, mt as updateScheduledBroadcastStatus, n as REAL_CATEGORY_APPS, nr as CirclePause, nt as updateStoreRelease, o as subscribeToAllTickets, or as ChevronDown, ot as fetchAdminProOverview, p as adminIssueComplianceWarning, pn as TriangleAlert, pr as createLucideIcon, pt as updateAppControl, q as setUserDisabledStatus, r as adminDeleteSupportTicket, rr as CircleCheck, rt as uploadBinaryToGitHubRelease, s as subscribeToTicketMessages, sn as X, sr as Check, st as addScheduledBroadcast, t as JkAiCopilot, tr as CircleX, tt as updatePushNotification, u as dispatchBackgroundPushFeed, un as Users, ur as Bell, ut as deleteScheduledBroadcast, v as ThemeToggle3D, vn as Star, vt as resolveSecurityAlert, w as updateAdminGuestTicket, wt as unbanUserAccount, x as fetchAdminGuestTickets, xn as Shield, xt as subscribeToAllActivityLogs, y as AppIcon, yn as Sparkles, yt as revokeAllUserSessions, z as getAdminServerUrl, zn as Mail } from "./index-DkGK6EdU.js";
-import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-DOoVbWPI.js";
+import { $ as toggleStoreReleasePublished, $n as Crown, A as createPushNotification, An as Reply, At as formatTimestamp, B as isPrivateAiStudioDevUrl, Bn as Mail, C as sendAdminGuestTicketReply, Cn as ShieldCheck, Ct as subscribeToSecurityAlerts, D as computeMaintenanceMetrics, Dn as Search, Dt as formatDateTimeIST, E as MaintenanceView, En as Send, Et as formatBytes, F as deleteUserReview, Fn as Package, Ft as parseApkIdentity, G as saveStoreConfig, H as pushAppVersionUpdate, Ht as startNativeApkDownload, I as fetchAppReviews, In as OctagonAlert, J as subscribeToAllUsers, K as setAdminServerUrl, Kn as Headphones, L as fetchGitHubReleases, Ln as MessageSquare, Lt as isNativeAndroidApk, M as deleteAppListing, Mn as Plus, Mt as isAdminEmail, N as deletePushNotification, Nt as isNotificationExpired24h, O as browseGitHubRepo, On as RotateCcw, Ot as formatDownloads, P as deleteStoreRelease, Pn as Pencil, Pt as normalizeGitHubUrl, Q as toggleReviewVisibility, Qn as Database, R as fetchGitHubServerStatus, Rn as MessageSquarePlus, S as pingAdminPresence, Sn as Shield, St as subscribeToAllDeviceSessions, T as usePreferences, Tt as APP_CATEGORIES, U as repushNotification, Un as LoaderCircle, Ut as triggerNativeHaptic, V as parseApiJson, Vn as LogOut, W as resolveApiUrl, Wn as Layers, X as syncReleaseDocsToGitHub, Y as syncGitHubReadme, Yn as Flame, Z as toggleNotificationActive, Zn as Download, _ as LanguageSwitcher3D, _n as ThumbsUp, _r as require_react_dom, _t as banUserEverywhere, a as sendSupportMessage, ar as ChevronUp, at as adminPostPro, b as deleteAdminGuestTicket, bn as Sparkles, bt as revokeDeviceSession, c as adminUpdateCommunityRequest, cn as Wrench, cr as Check, ct as addUpcomingDrop, d as fetchCommunityRequests, dn as UserCheck, dr as Bell, dt as removeUpcomingDrop, er as Copy, et as updateAppListing, f as DEFAULT_COMPLIANCE_POLICY, fn as Upload, fr as BellRing, ft as setAdminReviewReply, g as saveAdminCompliancePolicy, gn as Ticket, gr as require_jsx_runtime, gt as useStoreExtras, h as fetchAdminComplianceDashboard, hr as createLucideIcon, ht as upsertCuratedCollection, i as adminUpdateSupportTicket, ir as CircleCheck, it as uploadFileToGitHub, j as createStoreRelease, jn as RefreshCw, jt as getAverageRating, k as createAppListing, kn as Rocket, kt as formatNotificationRemaining24h, l as checkMirrorUrlsHealth, ln as Vote, lr as CheckCheck, lt as deleteCuratedCollection, m as adminReopenComplianceAccount, mn as Trash2, mr as Activity, mt as updateScheduledBroadcastStatus, n as REAL_CATEGORY_APPS, nr as CircleX, nt as updateStoreRelease, o as subscribeToAllTickets, or as ChevronRight, ot as fetchAdminProOverview, p as adminIssueComplianceWarning, pn as TriangleAlert, pr as ArrowLeft, pt as updateAppControl, q as setUserDisabledStatus, qn as Globe, r as adminDeleteSupportTicket, rr as CirclePause, rt as uploadBinaryToGitHubRelease, s as subscribeToTicketMessages, sn as X, sr as ChevronDown, st as addScheduledBroadcast, t as JkAiCopilot, tr as Clock, tt as updatePushNotification, u as dispatchBackgroundPushFeed, un as Users, ur as Bot, ut as deleteScheduledBroadcast, v as ThemeToggle3D, vn as Store, vr as require_react, vt as resolveSecurityAlert, w as updateAdminGuestTicket, wn as ShieldAlert, wt as unbanUserAccount, x as fetchAdminGuestTickets, xn as Smartphone, xt as subscribeToAllActivityLogs, y as AppIcon, yn as Star, yr as __toESM, yt as revokeAllUserSessions, z as getAdminServerUrl, zn as Megaphone } from "./index-Dm5gigvw.js";
+import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-BAqpug4J.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -6675,13 +6675,23 @@ function emptyAppForm(defaultRepo) {
 		published: true
 	};
 }
-function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, storeConfig, onExitAdminMode, onOpenFirestoreManager, onStartPreviewMode, onRefreshBootstrap, onSignOut, onRefreshAll, onNotify, onRegisterBackHandler, onPreviewTopNotification }) {
+function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, storeConfig, managerTotpChallenges = [], managerTotpServerOffsetMs = 0, onExitAdminMode, onOpenFirestoreManager, onStartPreviewMode, onRefreshBootstrap, onSignOut, onRefreshAll, onNotify, onRegisterBackHandler, onPreviewTopNotification }) {
 	const { lang, setLang, theme, toggleTheme, t } = usePreferences();
 	const extras = useStoreExtras();
 	const [activeTab, setActiveTab] = (0, import_react.useState)("overview");
+	const [totpTickMs, setTotpTickMs] = (0, import_react.useState)(() => Date.now());
+	const [copiedTotpId, setCopiedTotpId] = (0, import_react.useState)(null);
 	const [replyingModId, setReplyingModId] = (0, import_react.useState)(null);
 	const [replyDraft, setReplyDraft] = (0, import_react.useState)("");
 	const [moreSheetOpen, setMoreSheetOpen] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (managerTotpChallenges.length === 0) return;
+		setTotpTickMs(Date.now());
+		const tId = window.setInterval(() => {
+			setTotpTickMs(Date.now());
+		}, 500);
+		return () => window.clearInterval(tId);
+	}, [managerTotpChallenges.length]);
 	const [menuSearch, setMenuSearch] = (0, import_react.useState)("");
 	const [pendingSupportCount, setPendingSupportCount] = (0, import_react.useState)(0);
 	const [unresolvedAlertCount, setUnresolvedAlertCount] = (0, import_react.useState)(0);
@@ -8456,6 +8466,100 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 						className: "lg:col-span-9 space-y-8 min-w-0",
 						children: [
+							managerTotpChallenges.filter((ch) => ch.expiresAt > totpTickMs - managerTotpServerOffsetMs).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+								"aria-label": "JK Manager 2FA Login Verification Codes",
+								className: "rounded-3xl bg-slate-900 border border-emerald-500/40 text-white p-5 space-y-3.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "flex flex-wrap items-center justify-between gap-2",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BellRing, { className: "w-4 h-4" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "text-sm font-bold text-white",
+											children: "JK Manager Login 2FA Notification"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[11px] text-slate-400",
+											children: "Single-use 6-digit verification code · expires strictly in 30 seconds"
+										})] })]
+									})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "space-y-2.5",
+									children: managerTotpChallenges.map((ch) => {
+										const serverNowApprox = totpTickMs - managerTotpServerOffsetMs;
+										const remSec = Math.max(0, Math.ceil((ch.expiresAt - serverNowApprox) / 1e3));
+										return {
+											...ch,
+											remSec
+										};
+									}).filter((ch) => ch.remSec > 0).map((ch) => {
+										const pct = Math.min(100, Math.max(0, ch.remSec / 30 * 100));
+										const isLow = ch.remSec <= 8;
+										const isCopied = copiedTotpId === ch.challengeId;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "rounded-2xl bg-slate-800/90 border border-slate-700 p-4 space-y-3",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex flex-wrap items-center justify-between gap-3",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "space-y-0.5 min-w-0",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-xs font-semibold text-white truncate",
+														children: ch.email
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+														className: "text-[11px] text-slate-400 truncate tabular-nums",
+														children: [
+															ch.deviceHint || "JK Manager",
+															" · IP ",
+															ch.ipMasked || "—",
+															" · Attempts left: ",
+															ch.attemptsLeft,
+															"/3"
+														]
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center gap-2.5",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-2xl font-extrabold font-mono tracking-[0.22em] text-emerald-300 bg-slate-950 border border-slate-700 px-3.5 py-1.5 rounded-xl tabular-nums",
+															children: [
+																ch.code.slice(0, 3),
+																" ",
+																ch.code.slice(3)
+															]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+															type: "button",
+															onClick: async () => {
+																try {
+																	await navigator.clipboard.writeText(ch.code);
+																	setCopiedTotpId(ch.challengeId);
+																	onNotify("6-digit JK Manager TOTP copied!", "success");
+																	window.setTimeout(() => setCopiedTotpId(null), 2e3);
+																} catch {
+																	onNotify("Copy failed — enter digits manually.", "error");
+																}
+															},
+															className: "h-10 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap",
+															children: [isCopied ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isCopied ? "Copied" : "Copy" })]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: `text-xs font-bold tabular-nums px-2.5 py-1.5 rounded-xl ${isLow ? "bg-rose-500/20 text-rose-300" : "bg-emerald-500/20 text-emerald-300"}`,
+															children: [ch.remSec, "s"]
+														})
+													]
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "h-1.5 w-full rounded-full bg-slate-900 overflow-hidden",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: `h-full transition-all duration-300 ${isLow ? "bg-rose-500" : "bg-emerald-500"}`,
+													style: { width: `${pct}%` }
+												})
+											})]
+										}, ch.challengeId);
+									})
+								})]
+							}),
 							activeTab === "overview" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-8",
 								children: [

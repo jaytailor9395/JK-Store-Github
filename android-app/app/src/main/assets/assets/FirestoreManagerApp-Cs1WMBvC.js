@@ -1,5 +1,5 @@
-import { $n as Copy, $t as updateDoc, An as RefreshCw, B as isPrivateAiStudioDevUrl, Bn as LogOut, Bt as signInWithEmail, Cn as ShieldAlert, En as Search, G as saveStoreConfig, Gt as getCountFromServer, Hn as LoaderCircle, Ht as startNativeApkDownload, In as MessageSquare, It as db, Jt as limit, Kt as getDoc, Lt as isNativeAndroidApk, Mn as Play, On as Rocket, Pn as Package, Qt as startAfter, Rt as resetPasswordByEmail, Sn as ShieldCheck, T as usePreferences, Tn as Send, Ut as triggerNativeHaptic, V as parseApiJson, Vn as Lock, Vt as signInWithGoogle, W as resolveApiUrl, Wn as KeyRound, Wt as deleteDoc, Xn as Download, Xt as query, Yn as ExternalLink, Yt as orderBy, Zn as Database, Zt as setDoc, _n as Store, _r as __toESM, an as deleteField, ar as ChevronRight, bn as Smartphone, dn as UserCheck, dr as ArrowLeft, en as where, er as Clock, gr as require_react, in as collection, ir as ChevronUp, jn as Plus, mn as Trash2, mr as require_jsx_runtime, nn as Timestamp, on as serverTimestamp, or as ChevronDown, pn as TriangleAlert, pr as createLucideIcon, qn as FolderOpen, qt as getDocs, rn as Ye, rr as CircleCheck, sn as X, sr as Check, tn as writeBatch, ur as Bell, v as ThemeToggle3D, wn as Share2, z as getAdminServerUrl, zt as shareNativeText } from "./index-DkGK6EdU.js";
-import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-DOoVbWPI.js";
+import { $t as updateDoc, B as isPrivateAiStudioDevUrl, Bt as signInWithEmail, Cn as ShieldCheck, Dn as Search, En as Send, Fn as Package, G as saveStoreConfig, Gn as KeyRound, Gt as getCountFromServer, Hn as Lock, Ht as startNativeApkDownload, It as db, Jn as FolderOpen, Jt as limit, Kt as getDoc, Ln as MessageSquare, Lt as isNativeAndroidApk, Mn as Plus, Nn as Play, Qn as Database, Qt as startAfter, Rt as resetPasswordByEmail, T as usePreferences, Tn as Share2, Un as LoaderCircle, Ut as triggerNativeHaptic, V as parseApiJson, Vn as LogOut, Vt as signInWithGoogle, W as resolveApiUrl, Wt as deleteDoc, Xn as ExternalLink, Xt as query, Yt as orderBy, Zn as Download, Zt as setDoc, an as deleteField, ar as ChevronUp, cr as Check, dn as UserCheck, dr as Bell, en as where, er as Copy, fr as BellRing, gr as require_jsx_runtime, hn as Timer, hr as createLucideIcon, in as collection, ir as CircleCheck, jn as RefreshCw, kn as Rocket, mn as Trash2, nn as Timestamp, on as serverTimestamp, or as ChevronRight, pn as TriangleAlert, pr as ArrowLeft, qt as getDocs, rn as Ye, sn as X, sr as ChevronDown, tn as writeBatch, tr as Clock, v as ThemeToggle3D, vn as Store, vr as require_react, wn as ShieldAlert, xn as Smartphone, yr as __toESM, z as getAdminServerUrl, zt as shareNativeText } from "./index-Dm5gigvw.js";
+import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-BAqpug4J.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -31,6 +31,46 @@ var Hammer = createLucideIcon("hammer", [
 	["path", {
 		d: "m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5",
 		key: "15ts47"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Server = createLucideIcon("server", [
+	["rect", {
+		width: "20",
+		height: "8",
+		x: "2",
+		y: "2",
+		rx: "2",
+		ry: "2",
+		key: "ngkwjq"
+	}],
+	["rect", {
+		width: "20",
+		height: "8",
+		x: "2",
+		y: "14",
+		rx: "2",
+		ry: "2",
+		key: "iecqi9"
+	}],
+	["line", {
+		x1: "6",
+		x2: "6.01",
+		y1: "6",
+		y2: "6",
+		key: "16zg32"
+	}],
+	["line", {
+		x1: "6",
+		x2: "6.01",
+		y1: "18",
+		y2: "18",
+		key: "nzw8ys"
 	}]
 ]);
 // src/services/firestoreManagerApi.ts
@@ -2820,6 +2860,16 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 	const [loginPassword, setLoginPassword] = (0, import_react.useState)("");
 	const [authBusy, setAuthBusy] = (0, import_react.useState)(false);
 	const [authError, setAuthError] = (0, import_react.useState)("");
+	const [totpSession, setTotpSession] = (0, import_react.useState)(null);
+	const [totpChallenge, setTotpChallenge] = (0, import_react.useState)(null);
+	const [totpInput, setTotpInput] = (0, import_react.useState)("");
+	const [totpRequesting, setTotpRequesting] = (0, import_react.useState)(false);
+	const [totpVerifying, setTotpVerifying] = (0, import_react.useState)(false);
+	const [totpError, setTotpError] = (0, import_react.useState)("");
+	const [totpLockedUntil, setTotpLockedUntil] = (0, import_react.useState)(null);
+	const [totpCooldownUntil, setTotpCooldownUntil] = (0, import_react.useState)(null);
+	const [totpNowMs, setTotpNowMs] = (0, import_react.useState)(() => Date.now());
+	const autoRequestedUidRef = (0, import_react.useRef)(null);
 	const [countsMap, setCountsMap] = (0, import_react.useState)({});
 	const [loadingCounts, setLoadingCounts] = (0, import_react.useState)(false);
 	const [customPathInput, setCustomPathInput] = (0, import_react.useState)("");
@@ -2874,12 +2924,183 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 			return "";
 		}
 	})());
+	const isTotpUnlocked = Boolean(user && isAdmin && totpSession && totpNowMs < totpSession.expiresAt);
+	(0, import_react.useEffect)(() => {
+		if (!user || !isAdmin) return;
+		if (!totpChallenge && !totpLockedUntil && !totpCooldownUntil && !totpSession) return;
+		const t = window.setInterval(() => {
+			const now = Date.now();
+			setTotpNowMs(now);
+			if (totpSession && now >= totpSession.expiresAt) setTotpSession(null);
+		}, 500);
+		return () => window.clearInterval(t);
+	}, [
+		user,
+		isAdmin,
+		totpChallenge,
+		totpLockedUntil,
+		totpCooldownUntil,
+		totpSession
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!user || !isAdmin) {
+			setTotpSession(null);
+			setTotpChallenge(null);
+			setTotpInput("");
+			setTotpError("");
+			setTotpLockedUntil(null);
+			setTotpCooldownUntil(null);
+			autoRequestedUidRef.current = null;
+		}
+	}, [user, isAdmin]);
+	const requestTotpChallenge = (0, import_react.useCallback)(async () => {
+		if (!user || !isAdmin || totpRequesting) return;
+		setTotpRequesting(true);
+		setTotpError("");
+		try {
+			const idToken = await user.getIdToken();
+			const resp = await fetch(resolveApiUrl("/api/manager/totp/request"), {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${idToken}`,
+					"X-JK-Manager-Client": "1"
+				},
+				body: JSON.stringify({ deviceHint: isNativeAndroidApk() ? "JK Manager APK (Android)" : typeof navigator !== "undefined" ? navigator.platform || "Web Console" : "Web Console" })
+			});
+			const payload = await resp.json().catch(() => ({}));
+			if (!resp.ok) {
+				if (typeof payload.lockedUntil === "number") setTotpLockedUntil(payload.lockedUntil);
+				if (typeof payload.retryAfterSeconds === "number" && resp.status === 429 && !payload.lockedUntil) setTotpCooldownUntil(Date.now() + payload.retryAfterSeconds * 1e3);
+				setTotpError(typeof payload.error === "string" && payload.error ? payload.error : "Unable to send TOTP verification notification.");
+				return;
+			}
+			const serverNow = typeof payload.serverNow === "number" ? payload.serverNow : Date.now();
+			const expiresAt = typeof payload.expiresAt === "number" ? payload.expiresAt : Date.now() + 3e4;
+			setTotpChallenge({
+				challengeId: String(payload.challengeId || ""),
+				expiresAt,
+				serverOffsetMs: Date.now() - serverNow,
+				attemptsLeft: typeof payload.attemptsLeft === "number" ? payload.attemptsLeft : 3
+			});
+			setTotpInput("");
+			setTotpCooldownUntil(Date.now() + 1e4);
+			setTotpLockedUntil(null);
+			setTotpNowMs(Date.now());
+			onNotify("6-digit TOTP sent to JK Store Admin notification (valid 30s).", "success");
+		} catch (err) {
+			setTotpError(err instanceof Error ? err.message : "Network error sending Admin TOTP alert.");
+		} finally {
+			setTotpRequesting(false);
+		}
+	}, [
+		user,
+		isAdmin,
+		totpRequesting,
+		onNotify
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!user || !isAdmin || isTotpUnlocked) return;
+		if (autoRequestedUidRef.current === user.uid) return;
+		autoRequestedUidRef.current = user.uid;
+		requestTotpChallenge();
+	}, [
+		user,
+		isAdmin,
+		isTotpUnlocked,
+		requestTotpChallenge
+	]);
+	const handleVerifyTotp = async (e) => {
+		if (e) e.preventDefault();
+		if (!user || !isAdmin || totpVerifying) return;
+		const cleanCode = totpInput.replace(/\D/g, "").slice(0, 6);
+		if (cleanCode.length !== 6) {
+			setTotpError("Enter the 6-digit TOTP code from the JK Store Admin notification.");
+			return;
+		}
+		if (!totpChallenge?.challengeId) {
+			setTotpError("Request a fresh 30-second TOTP code first.");
+			return;
+		}
+		setTotpVerifying(true);
+		setTotpError("");
+		try {
+			const idToken = await user.getIdToken();
+			const resp = await fetch(resolveApiUrl("/api/manager/totp/verify"), {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${idToken}`,
+					"X-JK-Manager-Client": "1"
+				},
+				body: JSON.stringify({
+					challengeId: totpChallenge.challengeId,
+					code: cleanCode
+				})
+			});
+			const payload = await resp.json().catch(() => ({}));
+			if (!resp.ok || !payload.verified || typeof payload.managerToken !== "string") {
+				if (typeof payload.lockedUntil === "number") setTotpLockedUntil(payload.lockedUntil);
+				if (typeof payload.attemptsLeft === "number") {
+					const left = payload.attemptsLeft;
+					setTotpChallenge((prev) => prev ? {
+						...prev,
+						attemptsLeft: left
+					} : null);
+				}
+				if (resp.status === 410 || payload.expired) setTotpChallenge(null);
+				setTotpError(typeof payload.error === "string" && payload.error ? payload.error : "Invalid or expired 6-digit TOTP code.");
+				return;
+			}
+			const sessionExpiresAt = typeof payload.sessionExpiresAt === "number" ? payload.sessionExpiresAt : Date.now() + 36e5;
+			setTotpSession({
+				token: payload.managerToken,
+				expiresAt: sessionExpiresAt
+			});
+			setTotpChallenge(null);
+			setTotpInput("");
+			setTotpError("");
+			setTotpLockedUntil(null);
+			triggerNativeHaptic();
+			onNotify("JK Manager verified cleanly. TOTP session active.", "success");
+		} catch (err) {
+			setTotpError(err instanceof Error ? err.message : "Unable to verify TOTP code.");
+		} finally {
+			setTotpVerifying(false);
+		}
+	};
+	const lockManagerSession = (0, import_react.useCallback)(async (andSignOut = false) => {
+		const currentToken = totpSession?.token || "";
+		setTotpSession(null);
+		setTotpChallenge(null);
+		setTotpInput("");
+		setTotpError("");
+		autoRequestedUidRef.current = null;
+		if (user && currentToken) try {
+			const idToken = await user.getIdToken();
+			await fetch(resolveApiUrl("/api/manager/totp/revoke"), {
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${idToken}`,
+					"X-JK-Manager-Client": "1",
+					"X-JK-Manager-Totp": currentToken
+				}
+			});
+		} catch {}
+		if (andSignOut) onSignOut();
+		else onNotify("JK Manager session locked. Enter a new 30s TOTP to resume.", "success");
+	}, [
+		totpSession,
+		user,
+		onSignOut,
+		onNotify
+	]);
 	(0, import_react.useEffect)(() => {
 		if (initialTab) setActiveTab(initialTab);
 	}, [initialTab]);
 	const descriptor = (0, import_react.useMemo)(() => getDescriptorForPath(selectedCollection), [selectedCollection]);
 	const loadAllCollectionCounts = (0, import_react.useCallback)(async () => {
-		if (!user || !isAdmin) return;
+		if (!user || !isAdmin || !isTotpUnlocked) return;
 		setLoadingCounts(true);
 		try {
 			const entries = await Promise.all(KNOWN_FIRESTORE_COLLECTIONS.map(async (c) => {
@@ -2896,9 +3117,13 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		} finally {
 			setLoadingCounts(false);
 		}
-	}, [user, isAdmin]);
+	}, [
+		user,
+		isAdmin,
+		isTotpUnlocked
+	]);
 	const loadCollectionDocs = (0, import_react.useCallback)(async (colPath, append = false, cursor) => {
-		if (!user || !isAdmin) return;
+		if (!user || !isAdmin || !isTotpUnlocked) return;
 		setDocsLoading(true);
 		setDocsError("");
 		try {
@@ -2911,21 +3136,27 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		} finally {
 			setDocsLoading(false);
 		}
-	}, [user, isAdmin]);
+	}, [
+		user,
+		isAdmin,
+		isTotpUnlocked
+	]);
 	(0, import_react.useEffect)(() => {
-		if (!user || !isAdmin) return;
+		if (!user || !isAdmin || !isTotpUnlocked) return;
 		loadAllCollectionCounts();
 	}, [
 		user,
 		isAdmin,
+		isTotpUnlocked,
 		loadAllCollectionCounts
 	]);
 	(0, import_react.useEffect)(() => {
-		if (!user || !isAdmin || activeTab !== "docs") return;
+		if (!user || !isAdmin || !isTotpUnlocked || activeTab !== "docs") return;
 		loadCollectionDocs(selectedCollection, false, null);
 	}, [
 		user,
 		isAdmin,
+		isTotpUnlocked,
 		activeTab,
 		selectedCollection,
 		loadCollectionDocs
@@ -3214,12 +3445,13 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		onNotify
 	]);
 	(0, import_react.useEffect)(() => {
-		if (activeTab !== "apk" || !user || !isAdmin) return;
+		if (activeTab !== "apk" || !user || !isAdmin || !isTotpUnlocked) return;
 		fetchManagerApkStatus(true);
 	}, [
 		activeTab,
 		user,
 		isAdmin,
+		isTotpUnlocked,
 		fetchManagerApkStatus
 	]);
 	(0, import_react.useEffect)(() => {
@@ -3230,7 +3462,7 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		return () => window.clearInterval(t);
 	}, [pollingManagerApk, fetchManagerApkStatus]);
 	const handleBuildManagerApk = async () => {
-		if (!user || !isAdmin || buildingManagerApk) return;
+		if (!user || !isAdmin || !isTotpUnlocked || !totpSession || buildingManagerApk) return;
 		const ver = managerVersion.trim() || "1.0.0";
 		if (!/^[0-9]+(?:\.[0-9]+){1,2}$/.test(ver)) {
 			onNotify("Use version format like 1.0.0 or 1.2.0.", "error");
@@ -3247,7 +3479,9 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
-					Authorization: `Bearer ${token}`
+					Authorization: `Bearer ${token}`,
+					"X-JK-Manager-Client": "1",
+					"X-JK-Manager-Totp": totpSession.token
 				},
 				body: JSON.stringify({
 					appFlavor: "manager",
@@ -3260,6 +3494,7 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 					apiBaseUrl: configuredApiBase || void 0
 				})
 			});
+			if (resp.status === 403) setTotpSession(null);
 			const data = await parseApiJson(resp, "Failed starting Manager APK build.");
 			if (!data.started && data.needsWorkflowScope) {
 				setManagerApkStatus({
@@ -3330,7 +3565,7 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		docSortMode
 	]);
 	if (!user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6",
+		className: "min-h-screen safe-top safe-bottom bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6",
 			children: [
@@ -3450,7 +3685,7 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		})
 	});
 	if (!isAdmin) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col items-center justify-center p-4",
+		className: "min-h-screen safe-top safe-bottom bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col items-center justify-center p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-center space-y-5",
 			children: [
@@ -3492,12 +3727,149 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 			]
 		})
 	});
+	if (!isTotpUnlocked) {
+		const serverNowApprox = totpChallenge ? totpNowMs - totpChallenge.serverOffsetMs : totpNowMs;
+		const challengeRemainingSec = totpChallenge ? Math.max(0, Math.ceil((totpChallenge.expiresAt - serverNowApprox) / 1e3)) : 0;
+		const isChallengeActive = Boolean(totpChallenge && challengeRemainingSec > 0);
+		const challengeProgressPct = isChallengeActive ? Math.min(100, Math.max(0, challengeRemainingSec / 30 * 100)) : 0;
+		const lockoutRemainingSec = totpLockedUntil && totpLockedUntil > totpNowMs ? Math.ceil((totpLockedUntil - totpNowMs) / 1e3) : 0;
+		const resendCooldownSec = totpCooldownUntil && totpCooldownUntil > totpNowMs ? Math.ceil((totpCooldownUntil - totpNowMs) / 1e3) : 0;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "min-h-screen safe-top safe-bottom bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "w-11 h-11 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-5 h-5" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+									className: "text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate",
+									children: "JK Manager 2FA Lock"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-slate-500 font-mono truncate",
+									children: user.email
+								})]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeToggle3D, {
+							theme,
+							onToggle: toggleTheme,
+							size: "compact"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-slate-900 dark:bg-slate-950 border border-slate-800 p-4 text-white space-y-3",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-start justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start gap-2.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BellRing, { className: "w-4 h-4 text-emerald-400 mt-0.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-semibold text-white",
+											children: isChallengeActive ? "Code Sent to JK Store Admin Notification" : totpRequesting ? "Sending 6-Digit Code to Admin Panel..." : "30-Second TOTP Code Expired or Not Requested"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[11px] text-slate-400 mt-0.5 leading-relaxed",
+											children: "Open your JK Store Admin Panel or Admin APK notification to view the live 6-digit login code."
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `text-xs font-bold tabular-nums px-2.5 py-1 rounded-lg shrink-0 ${isChallengeActive ? challengeRemainingSec <= 8 ? "bg-rose-500/20 text-rose-300" : "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}`,
+									children: isChallengeActive ? `${challengeRemainingSec}s` : "0s"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-1.5 w-full rounded-full bg-slate-800 overflow-hidden",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: `h-full transition-all duration-300 ${challengeRemainingSec <= 8 ? "bg-rose-500" : "bg-emerald-500"}`,
+									style: { width: `${challengeProgressPct}%` }
+								})
+							}),
+							totpChallenge && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between text-[11px] text-slate-400 tabular-nums",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									"Attempts left: ",
+									totpChallenge.attemptsLeft,
+									"/3"
+								] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Single-use · 30s strict expiry" })]
+							})
+						]
+					}),
+					lockoutRemainingSec > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "tabular-nums",
+							children: [
+								"Too many failed attempts. Rate-limit lockout active for ",
+								lockoutRemainingSec,
+								"s."
+							]
+						})]
+					}),
+					totpError && lockoutRemainingSec <= 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300",
+						children: totpError
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						onSubmit: (e) => void handleVerifyTotp(e),
+						className: "space-y-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5",
+							children: "6-Digit Admin Notification TOTP"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "text",
+							inputMode: "numeric",
+							autoComplete: "one-time-code",
+							maxLength: 6,
+							disabled: lockoutRemainingSec > 0,
+							value: totpInput,
+							onChange: (e) => setTotpInput(e.target.value.replace(/\D/g, "").slice(0, 6)),
+							placeholder: "••••••",
+							className: "w-full h-12 px-4 text-center text-xl font-bold font-mono tracking-[0.45em] bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-emerald-600 tabular-nums disabled:opacity-50"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "submit",
+							disabled: totpVerifying || lockoutRemainingSec > 0 || !isChallengeActive || totpInput.length !== 6,
+							className: "w-full h-12 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors",
+							children: [totpVerifying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Verify & Enter JK Manager" })]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-col sm:flex-row gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							disabled: totpRequesting || lockoutRemainingSec > 0 || resendCooldownSec > 0,
+							onClick: () => void requestTotpChallenge(),
+							className: "flex-1 h-11 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 text-xs font-semibold flex items-center justify-center gap-2 tabular-nums",
+							children: [totpRequesting ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Timer, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: resendCooldownSec > 0 ? `Resend in ${resendCooldownSec}s` : "Send New 30s Code" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => void lockManagerSession(true),
+							className: "h-11 px-4 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Sign Out" })]
+						})]
+					}),
+					onOpenStorefront && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onOpenStorefront,
+						className: "w-full h-10 text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Open JK Store Admin to View Code" })]
+					})
+				]
+			})
+		});
+	}
 	const navItems = [
 		{
 			id: "collections",
-			label: "Collections",
-			mobileLabel: "Data",
-			icon: Database
+			label: "DC Overview",
+			mobileLabel: "DC",
+			icon: Server
 		},
 		{
 			id: "docs",
@@ -3525,6 +3897,7 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		}
 	];
 	const totalLiveDocs = Object.values(countsMap).reduce((acc, val) => acc + (typeof val === "number" ? val : 0), 0);
+	const sessionMinutesLeft = totpSession ? Math.max(1, Math.ceil((totpSession.expiresAt - totpNowMs) / 6e4)) : 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex",
 		children: [
@@ -3537,10 +3910,10 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 							className: "flex items-center gap-2.5 min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, { className: "w-4 h-4" })
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Server, { className: "w-4 h-4" })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "font-bold text-sm tracking-tight truncate",
-								children: "JK Manager"
+								children: "JK Manager DC"
 							})]
 						})
 					}),
@@ -3585,24 +3958,41 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "px-2 py-1 text-xs",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "font-semibold text-slate-900 dark:text-white truncate",
-									children: user.displayName || "Store Admin"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[11px] font-mono text-slate-500 truncate",
-									children: user.email
-								})]
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "font-semibold text-slate-900 dark:text-white truncate",
+										children: user.displayName || "Store Admin"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] font-mono text-slate-500 truncate",
+										children: user.email
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-[11px] text-emerald-700 dark:text-emerald-400 font-medium mt-0.5 tabular-nums",
+										children: [
+											"2FA Session · ",
+											sessionMinutesLeft,
+											"m left"
+										]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => void lockManagerSession(false),
+								className: "w-full min-h-[38px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Lock Session" })]
 							}),
 							onOpenStorefront && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: onOpenStorefront,
-								className: "w-full min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800",
+								className: "w-full min-h-[38px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Switch to JK Store" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: onSignOut,
-								className: "w-full min-h-[40px] px-3 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center gap-2",
+								onClick: () => void lockManagerSession(true),
+								className: "w-full min-h-[38px] px-3 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Sign Out" })]
 							})
 						]
@@ -3611,86 +4001,217 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex-1 lg:pl-64 flex flex-col min-w-0",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-					className: "sticky top-0 z-30 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 flex items-center justify-between gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2.5 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "lg:hidden w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, { className: "w-4 h-4" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-							className: "text-base font-bold tracking-tight whitespace-nowrap truncate",
-							children: activeTab === "collections" ? "JK Manager" : activeTab === "docs" ? selectedCollection : activeTab === "controls" ? "Quick Controls" : activeTab === "rules" ? "Firestore Rules" : "Manager APK"
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+					className: "sticky top-0 z-30 safe-top bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "h-14 px-4 lg:px-6 flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "lg:hidden w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Server, { className: "w-4 h-4" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+								className: "text-base font-bold tracking-tight whitespace-nowrap truncate",
+								children: activeTab === "collections" ? "JK Manager · DC" : activeTab === "docs" ? selectedCollection : activeTab === "controls" ? "Quick Controls" : activeTab === "rules" ? "Firestore Rules" : "Manager APK"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 shrink-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeToggle3D, {
+									theme,
+									onToggle: toggleTheme,
+									size: "compact"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										triggerNativeHaptic();
+										if (activeTab === "docs") loadCollectionDocs(selectedCollection, false, null);
+										else loadAllCollectionCounts();
+									},
+									"aria-label": "Refresh Firestore",
+									className: "min-w-[42px] min-h-[40px] px-2.5 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-3.5 h-3.5 ${loadingCounts || docsLoading ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "hidden sm:inline",
+										children: "Refresh"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => void lockManagerSession(false),
+									"aria-label": "Lock JK Manager Session",
+									className: "min-w-[42px] min-h-[40px] px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "hidden sm:inline",
+										children: "Lock"
+									})]
+								}),
+								onOpenStorefront && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: onOpenStorefront,
+									className: "lg:hidden min-w-[42px] min-h-[40px] px-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "hidden xs:inline",
+										children: "Store"
+									})]
+								})
+							]
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 shrink-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeToggle3D, {
-								theme,
-								onToggle: toggleTheme,
-								size: "compact"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => {
-									triggerNativeHaptic();
-									if (activeTab === "docs") loadCollectionDocs(selectedCollection, false, null);
-									else loadAllCollectionCounts();
-								},
-								"aria-label": "Refresh Firestore",
-								className: "min-w-[44px] min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-3.5 h-3.5 ${loadingCounts || docsLoading ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "hidden sm:inline",
-									children: "Refresh"
-								})]
-							}),
-							onOpenStorefront && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: onOpenStorefront,
-								className: "lg:hidden min-w-[44px] min-h-[40px] px-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Store" })]
-							})
-						]
-					})]
+					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-					className: "flex-1 p-4 lg:p-6 pb-24 lg:pb-8 max-w-6xl w-full mx-auto space-y-5",
+					className: "flex-1 p-4 lg:p-6 pb-28 lg:pb-8 max-w-6xl w-full mx-auto space-y-5",
 					children: [
 						activeTab === "collections" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-5",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex flex-wrap items-center justify-between gap-3",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-										className: "text-xl font-bold tracking-tight text-balance",
-										children: "Firestore Collections"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										className: "text-xs text-slate-500 mt-0.5 tabular-nums",
+									className: "rounded-3xl bg-slate-900 dark:bg-slate-900 border border-slate-800 text-white p-5 sm:p-6 space-y-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-start justify-between gap-4",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "space-y-1",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-[11px] font-semibold uppercase tracking-wider text-emerald-400",
+													children: "Data Center Command · Live Production"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+													className: "text-xl sm:text-2xl font-bold tracking-tight",
+													children: "jk-store-github Operations"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-xs text-slate-400 tabular-nums",
+													children: [
+														"Signed in as ",
+														user.email,
+														" · 2FA verified · ",
+														sessionMinutesLeft,
+														"m session remaining"
+													]
+												})
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void lockManagerSession(false),
+												className: "h-10 px-3.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3.5 h-3.5 text-emerald-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Lock Now" })]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												disabled: exportingAllBackup,
+												onClick: () => void handleExportAllCollectionsBackup(),
+												className: "h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60 whitespace-nowrap",
+												children: [exportingAllBackup ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Full Backup JSON" })]
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1",
 										children: [
-											"jk-store-github · ",
-											KNOWN_FIRESTORE_COLLECTIONS.length,
-											" collections ·",
-											" ",
-											totalLiveDocs,
-											" indexed records"
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-[11px] text-slate-400",
+													children: "Indexed Records"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xl font-bold text-white tabular-nums mt-1",
+													children: loadingCounts ? "..." : totalLiveDocs
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-[11px] text-slate-400",
+													children: "Core Collections"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xl font-bold text-white tabular-nums mt-1",
+													children: KNOWN_FIRESTORE_COLLECTIONS.length
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-[11px] text-slate-400",
+													children: "Published Apps"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xl font-bold text-emerald-400 tabular-nums mt-1",
+													children: typeof countsMap.apps === "number" ? countsMap.apps : "—"
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-[11px] text-slate-400",
+													children: "Security Posture"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-sm font-bold text-emerald-400 mt-1.5",
+													children: "Strict RBAC + 2FA"
+												})]
+											})
 										]
-									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex flex-wrap items-center gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 sm:grid-cols-4 gap-2.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => openCollection("apps"),
+											className: "h-12 px-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 text-xs font-semibold flex items-center justify-between gap-2 transition-colors",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-2 truncate",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-4 h-4 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "truncate",
+													children: "Browse Apps"
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => {
+												triggerNativeHaptic();
+												setActiveTab("controls");
+											},
+											className: "h-12 px-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 text-xs font-semibold flex items-center justify-between gap-2 transition-colors",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-2 truncate",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { className: "w-4 h-4 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "truncate",
+													children: "Quick Controls"
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											onClick: () => {
 												triggerNativeHaptic();
 												setActiveTab("rules");
 											},
-											className: "h-10 px-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-emerald-500 whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileCode2, { className: "w-3.5 h-3.5 text-emerald-700" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Rules & Probe" })]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											className: "h-12 px-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 text-xs font-semibold flex items-center justify-between gap-2 transition-colors",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-2 truncate",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileCode2, { className: "w-4 h-4 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "truncate",
+													children: "Rules & Probe"
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
-											disabled: exportingAllBackup,
-											onClick: () => void handleExportAllCollectionsBackup(),
-											className: "h-10 px-3.5 rounded-xl bg-slate-900 dark:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60 whitespace-nowrap",
-											children: [exportingAllBackup ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Full Backup JSON" })]
-										})]
-									})]
+											onClick: () => {
+												triggerNativeHaptic();
+												setActiveTab("apk");
+											},
+											className: "h-12 px-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 text-xs font-semibold flex items-center justify-between gap-2 transition-colors",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-2 truncate",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "truncate",
+													children: "Manager APK"
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" })]
+										})
+									]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 									onSubmit: (e) => {
@@ -4209,22 +4730,25 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 				"aria-label": "JK Manager Navigation",
-				className: "lg:hidden fixed bottom-0 inset-x-0 z-40 h-16 pb-safe bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 items-center",
-				children: navItems.map((item) => {
-					const Icon = item.icon;
-					const active = activeTab === item.id;
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => {
-							triggerNativeHaptic();
-							setActiveTab(item.id);
-						},
-						className: `min-h-[48px] flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${active ? "text-emerald-700 dark:text-emerald-400 font-semibold" : "text-slate-500 dark:text-slate-400"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-5 h-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "truncate max-w-full px-1 whitespace-nowrap",
-							children: item.mobileLabel
-						})]
-					}, item.id);
+				className: "lg:hidden fixed bottom-0 inset-x-0 z-40 safe-bottom bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "h-16 grid grid-cols-5 items-center",
+					children: navItems.map((item) => {
+						const Icon = item.icon;
+						const active = activeTab === item.id;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								triggerNativeHaptic();
+								setActiveTab(item.id);
+							},
+							className: `min-h-[48px] flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${active ? "text-emerald-700 dark:text-emerald-400 font-semibold" : "text-slate-500 dark:text-slate-400"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-5 h-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "truncate max-w-full px-1 whitespace-nowrap",
+								children: item.mobileLabel
+							})]
+						}, item.id);
+					})
 				})
 			}),
 			(editingDoc || creatingNewDoc) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
