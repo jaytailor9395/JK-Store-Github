@@ -1,5 +1,3 @@
-### JK Store v2.0.1 (Build 201)
-- Google Play Protect Clean-Build compliance: transparent non-obfuscated DEX, minimal permissions, WebView Safe Browsing, zero shell/root exec, and V1/V2/V3 apksigner verification.
-- OS-compliant FCM + WorkManager background push notifications & live update alerts.
-- Automated CHANGELOG.md, GitHub Release notes, and README.md synchronization.
-- Permanently signed Android APK supporting seamless in-place updates.
+- Official JK Store Android APK v2.0.1 (Build 201)
+- File: JK-Store-v2.0.1-b201.apk
+- Permanent signing key for seamless in-place updates
