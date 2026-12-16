@@ -4,6 +4,23 @@ All **JK Store Android APK releases** and **Verified Catalog App updates** are a
 
 ---
 
+<!-- jk-entry:store-v3.0.5-b305:start -->
+## [JK Store v3.0.5 (Build 305)] — 16 Dec 2026, 08:26 pm IST
+
+- **Type:** Store APK Release
+- **Headline:** JK Store v3.0.5 (Build 305)
+- **APK File:** `JK-Store-v3.0.5-b305.apk`
+- **Size:** `8.6 MB`
+- **SHA-256:** `1bdbe81b1ce1b167b3553f5859fe1b3034b6d8b61884723e13e709973113717f`
+- **Verified Download:** [Direct APK Link](https://github.com/jaytailor9395/JK-Store-Github/releases/download/v3.0.5-b305/JK-Store-v3.0.5-b305.apk)
+
+### Changes
+- Official JK Store Android APK v3.0.5 (Build 305)
+- File: JK-Store-v3.0.5-b305.apk
+- Permanent signing key for seamless in-place updates
+
+---
+<!-- jk-entry:store-v3.0.5-b305:end -->
 <!-- jk-entry:store-v1.2.4-b124:start -->
 ## [JK Store v1.2.4 (Build 124)] — 15 Dec 2026, 08:46 pm IST
 
