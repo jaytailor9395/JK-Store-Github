@@ -48,7 +48,7 @@ jobs:
           if [ -n "$APKSIGNER" ] && [ -x "$APKSIGNER" ]; then
             "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
           fi
-          VER=$(grep -oP 'versionName\s*=\s*"\K[^"]+' android-app/app/build.gradle.kts || echo "2.0.1")
+          VER=$(grep -oP 'versionName\s*=\s*"\K[^"]+' android-app/app/build.gradle.kts || echo "3.0.0")
           VCODE=$(grep -oP 'versionCode\s*=\s*\K[0-9]+' android-app/app/build.gradle.kts || echo "101")
           CERT_INFO=$(keytool -list -v -storetype PKCS12 -keystore "android-app/app/jkstore-signing.p12" -alias jkstorekey -storepass android -keypass android 2>/dev/null || true)
           SHA1=$(echo "$CERT_INFO" | grep -m1 'SHA1:' | awk '{print $2}')
@@ -79,31 +79,32 @@ jobs:
           TITLE="JK Store v${VER} (Build ${VCODE})"
           cp android-app/app/build/outputs/apk/release/app-release.apk "$APK_NAME"
           APK_BYTES=$(stat -c%s "$APK_NAME" 2>/dev/null || wc -c < "$APK_NAME")
-          APK_SIZE_MB=$(awk "BEGIN {printf "%.2f MB", $APK_BYTES/1048576}")
+          APK_SIZE_MB=$(awk -v b="$APK_BYTES" 'BEGIN {printf "%.2f MB", b/1048576}')
+          BT='`'
           {
             echo "# 🚀 JK Store v${VER} (Build ${VCODE})"
             echo ""
-            echo "Clean, transparent, permanently signed Android release APK for **JK Store** (`com.jkstore.app`) — V1/V2/V3 verified with Play Protect compliance hardening, zero bytecode obfuscation, and seamless in-place updates."
+            echo "Clean, transparent, permanently signed Android release APK for **JK Store** (${BT}com.jkstore.app${BT}) — V1/V2/V3 verified with Play Protect compliance hardening, zero bytecode obfuscation, and seamless in-place updates."
             echo ""
             echo "## 📦 Release Details"
             echo ""
             echo "| Field | Value |"
             echo "| :--- | :--- |"
-            echo "| **Version** | `v${VER}` |"
-            echo "| **Build Code** | `${VCODE}` |"
-            echo "| **Exact APK File** | `${APK_NAME}` |"
-            echo "| **APK Size** | `${APK_SIZE_MB}` |"
-            echo "| **APK File SHA-256** | `${{ steps.meta.outputs.apk_sha256 }}` |"
+            echo "| **Version** | ${BT}v${VER}${BT} |"
+            echo "| **Build Code** | ${BT}${VCODE}${BT} |"
+            echo "| **Exact APK File** | ${BT}${APK_NAME}${BT} |"
+            echo "| **APK Size** | ${BT}${APK_SIZE_MB}${BT} |"
+            echo "| **APK File SHA-256** | ${BT}${{ steps.meta.outputs.apk_sha256 }}${BT} |"
             echo "| **Uploaded (IST)** | ${BUILT_AT_IST} |"
-            echo "| **Uploaded (UTC)** | `${BUILT_AT_UTC}` |"
-            echo "| **Package ID** | `com.jkstore.app` |"
-            echo "| **Signing SHA-1** | `${{ steps.meta.outputs.sha1 }}` |"
-            echo "| **Signing SHA-256** | `${{ steps.meta.outputs.sha256 }}` |"
+            echo "| **Uploaded (UTC)** | ${BT}${BUILT_AT_UTC}${BT} |"
+            echo "| **Package ID** | ${BT}com.jkstore.app${BT} |"
+            echo "| **Signing SHA-1** | ${BT}${{ steps.meta.outputs.sha1 }}${BT} |"
+            echo "| **Signing SHA-256** | ${BT}${{ steps.meta.outputs.sha256 }}${BT} |"
             echo ""
             echo "## 🛡️ Google Play Protect Verification"
             echo ""
-            echo "- Signed with APK Signature Schemes **v1 + v2 + v3** and verified via `apksigner`."
-            echo "- Built with transparent non-obfuscated DEX bytecode (`-dontobfuscate`), Google Safe Browsing enabled, minimal clean permissions, and zero shell/root execution."
+            echo "- Signed with APK Signature Schemes **v1 + v2 + v3** and verified via ${BT}apksigner${BT}."
+            echo "- Built with transparent non-obfuscated DEX bytecode (${BT}-dontobfuscate${BT}), Google Safe Browsing enabled, minimal clean permissions, and zero shell/root execution."
             echo "- On first install of a brand-new sideloaded version, Android 14+ may offer **Scan app** — tap **Scan app** once to confirm **App looks safe**."
             echo ""
             echo "## ✨ What's New & Changelog"
@@ -118,7 +119,7 @@ jobs:
             echo ""
             echo "## 📲 How to Install / Upgrade"
             echo ""
-            echo "1. Download **`${APK_NAME}`** from the Assets section below."
+            echo "1. Download **${BT}${APK_NAME}${BT}** from the Assets section below."
             echo "2. Tap the APK file on your Android phone and press **Update / Install**."
             echo "3. Once installed, all pending update alerts in JK Store clear automatically."
             echo ""
