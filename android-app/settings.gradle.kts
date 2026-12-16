@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "JKManager"
+rootProject.name = "JKStore"
 include(":app")

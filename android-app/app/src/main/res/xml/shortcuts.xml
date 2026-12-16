@@ -9,8 +9,8 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.jkstore.app.MainActivity"
-            android:targetPackage="com.jkstore.manager">
-            <extra android:name="jk_deep_route" android:value="manager_collections" />
+            android:targetPackage="com.jkstore.app">
+            <extra android:name="jk_deep_route" android:value="updates" />
         </intent>
     </shortcut>
     <shortcut
@@ -22,8 +22,8 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.jkstore.app.MainActivity"
-            android:targetPackage="com.jkstore.manager">
-            <extra android:name="jk_deep_route" android:value="manager_docs" />
+            android:targetPackage="com.jkstore.app">
+            <extra android:name="jk_deep_route" android:value="search" />
         </intent>
     </shortcut>
     <shortcut
@@ -35,8 +35,8 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.jkstore.app.MainActivity"
-            android:targetPackage="com.jkstore.manager">
-            <extra android:name="jk_deep_route" android:value="manager_controls" />
+            android:targetPackage="com.jkstore.app">
+            <extra android:name="jk_deep_route" android:value="offline_game" />
         </intent>
     </shortcut>
 </shortcuts>
