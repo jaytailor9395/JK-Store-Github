@@ -1,43 +1,19 @@
 {
-  "updatedAt": 1797348171104,
+  "updatedAt": 1797433026064,
   "latestRelease": {
-    "version": "1.2.4",
-    "versionCode": 124,
-    "title": "JK Store v1.2.4 (Build 124)",
-    "mandatory": true
+    "version": "3.0.5",
+    "versionCode": 305,
+    "title": "JK Store v3.0.5 (Build 305)",
+    "mandatory": false
   },
   "notifications": [
     {
-      "id": "notif-mxouoz5e-lk7e",
-      "title": "JK Store v1.2.4 Update Available",
-      "body": "JK Store v1.2.4 (Build 124)",
+      "id": "notif-mxq97quz-6jyr",
+      "title": "JK Store v3.0.5 Update Available",
+      "body": "JK Store v3.0.5 (Build 305)",
       "kind": "store_update",
       "targetAppId": "",
-      "createdAt": 1797348169557
-    },
-    {
-      "id": "notif-mxoun53h-mup6",
-      "title": "JK Store v1.2.4 Update Available",
-      "body": "JK Store v1.2.4 (Build 124)",
-      "kind": "store_update",
-      "targetAppId": "",
-      "createdAt": 1797348083696
-    },
-    {
-      "id": "notif-mxouitrx-1ynb",
-      "title": "JK Store v1.2.4 Update Available",
-      "body": "JK Store v1.2.4 (Build 124)",
-      "kind": "store_update",
-      "targetAppId": "",
-      "createdAt": 1797347882405
-    },
-    {
-      "id": "rel_123_1797336185266",
-      "title": "JK Store v1.2.3 Update Available",
-      "body": "JK Store v1.2.3 (Build 123)",
-      "kind": "store_update",
-      "targetAppId": "",
-      "createdAt": 1797336185266
+      "createdAt": 1797433025912
     }
   ],
   "apps": [
