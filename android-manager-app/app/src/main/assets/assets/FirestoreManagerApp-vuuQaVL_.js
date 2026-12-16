@@ -1,5 +1,5 @@
-import { $n as Copy, $t as updateDoc, An as RefreshCw, Bn as LogOut, Bt as signInWithEmail, Cn as ShieldAlert, En as Search, G as saveStoreConfig, Gt as getCountFromServer, Hn as LoaderCircle, Ht as startNativeApkDownload, In as MessageSquare, It as db, Jt as limit, Kt as getDoc, Lt as isNativeAndroidApk, Mn as Play, On as Rocket, Pn as Package, Qt as startAfter, Rt as resetPasswordByEmail, Sn as ShieldCheck, T as usePreferences, Tn as Send, Ut as triggerNativeHaptic, V as parseApiJson, Vn as Lock, Vt as signInWithGoogle, W as resolveApiUrl, Wn as KeyRound, Wt as deleteDoc, Xn as Download, Xt as query, Yn as ExternalLink, Yt as orderBy, Zn as Database, Zt as setDoc, _n as Store, _r as __toESM, an as deleteField, ar as ChevronRight, bn as Smartphone, dn as UserCheck, dr as ArrowLeft, en as where, er as Clock, gr as require_react, in as collection, ir as ChevronUp, jn as Plus, mn as Trash2, mr as require_jsx_runtime, nn as Timestamp, on as serverTimestamp, or as ChevronDown, pn as TriangleAlert, pr as createLucideIcon, qn as FolderOpen, qt as getDocs, rn as Ye, rr as CircleCheck, sn as X, sr as Check, tn as writeBatch, ur as Bell, v as ThemeToggle3D, wn as Share2, zt as shareNativeText } from "./index-BQJ3UfiY.js";
-import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-CPbAeDOo.js";
+import { $n as Copy, $t as updateDoc, An as RefreshCw, B as isPrivateAiStudioDevUrl, Bn as LogOut, Bt as signInWithEmail, Cn as ShieldAlert, En as Search, G as saveStoreConfig, Gt as getCountFromServer, Hn as LoaderCircle, Ht as startNativeApkDownload, In as MessageSquare, It as db, Jt as limit, Kt as getDoc, Lt as isNativeAndroidApk, Mn as Play, On as Rocket, Pn as Package, Qt as startAfter, Rt as resetPasswordByEmail, Sn as ShieldCheck, T as usePreferences, Tn as Send, Ut as triggerNativeHaptic, V as parseApiJson, Vn as Lock, Vt as signInWithGoogle, W as resolveApiUrl, Wn as KeyRound, Wt as deleteDoc, Xn as Download, Xt as query, Yn as ExternalLink, Yt as orderBy, Zn as Database, Zt as setDoc, _n as Store, _r as __toESM, an as deleteField, ar as ChevronRight, bn as Smartphone, dn as UserCheck, dr as ArrowLeft, en as where, er as Clock, gr as require_react, in as collection, ir as ChevronUp, jn as Plus, mn as Trash2, mr as require_jsx_runtime, nn as Timestamp, on as serverTimestamp, or as ChevronDown, pn as TriangleAlert, pr as createLucideIcon, qn as FolderOpen, qt as getDocs, rn as Ye, rr as CircleCheck, sn as X, sr as Check, tn as writeBatch, ur as Bell, v as ThemeToggle3D, wn as Share2, z as getAdminServerUrl, zt as shareNativeText } from "./index-DkGK6EdU.js";
+import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-DOoVbWPI.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -384,9 +384,12 @@ async function saveFirestoreDocFromRawJson(collectionPath, docId, jsonText, opti
 	});
 }
 async function patchFirestoreField(docPath, fieldName, value, autoUpdatedAt = false) {
+	await patchFirestoreFields(docPath, { [fieldName]: value }, autoUpdatedAt);
+}
+async function patchFirestoreFields(docPath, fields, autoUpdatedAt = false) {
 	const clean = normalizePath(docPath);
 	const ref = Ye(db, clean);
-	const updatePayload = { [fieldName]: value };
+	const updatePayload = { ...fields };
 	if (autoUpdatedAt) updatePayload.updatedAt = serverTimestamp();
 	await updateDoc(ref, updatePayload);
 }
@@ -1942,13 +1945,16 @@ function FirestoreQuickOpsPanel({ user, storeConfig, onOpenCollection, onRefresh
 	const handleResolveAlert = async (alert) => {
 		setBusyId(`al_${alert.id}`);
 		try {
-			await patchFirestoreField(alert.path, "resolved", true, false);
-			await patchFirestoreField(alert.path, "actionTaken", "Resolved in JK Manager", false);
+			await patchFirestoreFields(alert.path, {
+				resolved: true,
+				actionTaken: "Resolved in JK Manager"
+			}, false);
 			setAlertDocs((prev) => prev.map((a) => a.id === alert.id ? {
 				...a,
 				data: {
 					...a.data,
-					resolved: true
+					resolved: true,
+					actionTaken: "Resolved in JK Manager"
 				}
 			} : a));
 			triggerNativeHaptic();
@@ -1962,13 +1968,18 @@ function FirestoreQuickOpsPanel({ user, storeConfig, onOpenCollection, onRefresh
 	const handleRevokeSession = async (session) => {
 		setBusyId(`sess_${session.id}`);
 		try {
-			await patchFirestoreField(session.path, "active", false, false);
-			await patchFirestoreField(session.path, "revokedReason", "Revoked in JK Manager", false);
+			await patchFirestoreFields(session.path, {
+				active: false,
+				revokedReason: "Revoked in JK Manager",
+				logoutAt: serverTimestamp(),
+				lastActiveAt: serverTimestamp()
+			}, false);
 			setSessionDocs((prev) => prev.map((s) => s.id === session.id ? {
 				...s,
 				data: {
 					...s.data,
-					active: false
+					active: false,
+					revokedReason: "Revoked in JK Manager"
 				}
 			} : s));
 			triggerNativeHaptic();
@@ -2796,9 +2807,15 @@ function formatBytesShort(bytes) {
 	if (!bytes || bytes <= 0) return "—";
 	return `${(bytes / 1048576).toFixed(2)} MB`;
 }
-function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = false, onNotify, onSignOut, onOpenStorefront }) {
+function bumpManagerPatchVersion(raw) {
+	const parts = raw.trim().split(".");
+	if (parts.length === 3 && /^\d+$/.test(parts[2])) return `${parts[0]}.${parts[1]}.${Number(parts[2]) + 1}`;
+	if (parts.length === 2 && /^\d+$/.test(parts[1])) return `${parts[0]}.${Number(parts[1]) + 1}.0`;
+	return "1.0.1";
+}
+function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = false, initialTab, activeApkDownload = null, onCancelApkDownload, onRegisterBackHandler, onNotify, onSignOut, onOpenStorefront }) {
 	const { theme, toggleTheme } = usePreferences();
-	const [activeTab, setActiveTab] = (0, import_react.useState)("collections");
+	const [activeTab, setActiveTab] = (0, import_react.useState)(initialTab || "collections");
 	const [loginEmail, setLoginEmail] = (0, import_react.useState)("jayinoxticwala@gmail.com");
 	const [loginPassword, setLoginPassword] = (0, import_react.useState)("");
 	const [authBusy, setAuthBusy] = (0, import_react.useState)(false);
@@ -2850,7 +2867,16 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 	const [buildingManagerApk, setBuildingManagerApk] = (0, import_react.useState)(false);
 	const [pollingManagerApk, setPollingManagerApk] = (0, import_react.useState)(false);
 	const [managerApkStatus, setManagerApkStatus] = (0, import_react.useState)(null);
-	const expectedManagerCommitRef = (0, import_react.useRef)("");
+	const expectedManagerCommitRef = (0, import_react.useRef)((() => {
+		try {
+			return JSON.parse(localStorage.getItem(MANAGER_APK_LAST_BUILD_KEY) || "{}").expectedCommitSha || "";
+		} catch {
+			return "";
+		}
+	})());
+	(0, import_react.useEffect)(() => {
+		if (initialTab) setActiveTab(initialTab);
+	}, [initialTab]);
 	const descriptor = (0, import_react.useMemo)(() => getDescriptorForPath(selectedCollection), [selectedCollection]);
 	const loadAllCollectionCounts = (0, import_react.useCallback)(async () => {
 		if (!user || !isAdmin) return;
@@ -2948,12 +2974,37 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		setCloneModalOpen(false);
 		setAddFieldName("");
 	};
-	const closeEditor = () => {
+	const closeEditor = (0, import_react.useCallback)(() => {
 		setEditingDoc(null);
 		setCreatingNewDoc(false);
 		setConfirmDeleteOpen(false);
 		setCloneModalOpen(false);
-	};
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (!onRegisterBackHandler) return;
+		onRegisterBackHandler(() => {
+			if (editingDoc || creatingNewDoc) {
+				closeEditor();
+				return true;
+			}
+			if (activeTab !== "collections") {
+				setActiveTab("collections");
+				return true;
+			}
+			if (onOpenStorefront) {
+				onOpenStorefront();
+				return true;
+			}
+			return false;
+		});
+	}, [
+		onRegisterBackHandler,
+		editingDoc,
+		creatingNewDoc,
+		closeEditor,
+		activeTab,
+		onOpenStorefront
+	]);
 	const handleSaveDoc = async () => {
 		if (!user || !isAdmin) return;
 		const targetId = creatingNewDoc ? newDocIdInput.trim() : editingDoc?.id || "";
@@ -3138,17 +3189,21 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 			const data = await parseApiJson(resp, "Could not check Manager APK status.");
 			setManagerApkStatus((prev) => ({
 				...data,
-				needsWorkflowScope: prev?.needsWorkflowScope,
-				oneClickGithubUrl: prev?.oneClickGithubUrl,
-				workflowYaml: data.workflowYaml || prev?.workflowYaml,
-				workflowEditUrl: data.workflowEditUrl || prev?.workflowEditUrl,
-				message: prev?.message
+				needsWorkflowScope: false,
+				message: data.status === "queued" || data.status === "in_progress" ? prev?.message : void 0
 			}));
 			if (data.status === "completed" && (data.conclusion !== "success" || Boolean(data.apkDownloadUrl)) || data.apkDownloadUrl) {
 				expectedManagerCommitRef.current = "";
+				try {
+					const saved = JSON.parse(localStorage.getItem(MANAGER_APK_LAST_BUILD_KEY) || "{}");
+					if (saved.expectedCommitSha) {
+						delete saved.expectedCommitSha;
+						localStorage.setItem(MANAGER_APK_LAST_BUILD_KEY, JSON.stringify(saved));
+					}
+				} catch {}
 				setPollingManagerApk(false);
 				if (!silent && data.apkDownloadUrl) onNotify(`${data.apkName || "JK Manager APK"} is ready to install!`, "success");
-			}
+			} else if (data.status === "queued" || data.status === "in_progress") setPollingManagerApk(true);
 		} catch {}
 	}, [
 		user,
@@ -3184,6 +3239,10 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 		setBuildingManagerApk(true);
 		try {
 			const token = await user.getIdToken();
+			const savedServer = storeConfig.liveApiServerUrl?.trim() || getAdminServerUrl();
+			const windowOrigin = typeof window !== "undefined" && /^https:\/\//i.test(window.location.origin) && window.location.hostname !== "appassets.androidplatform.net" ? window.location.origin : "";
+			const configuredApiBase = (savedServer && !isPrivateAiStudioDevUrl(savedServer) ? savedServer : "") || (windowOrigin && !isPrivateAiStudioDevUrl(windowOrigin) ? windowOrigin : "") || savedServer || windowOrigin;
+			const targetCode = Math.max(1, Math.floor(managerCode || 100));
 			const resp = await fetch(resolveApiUrl("/api/admin/build-apk"), {
 				method: "POST",
 				headers: {
@@ -3197,12 +3256,12 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 					branch: storeConfig.githubBranch || "main",
 					appName: managerAppName.trim() || "JK Manager",
 					versionName: ver,
-					versionCode: Math.max(1, Math.floor(managerCode || 100)),
-					apiBaseUrl: storeConfig.liveApiServerUrl || void 0
+					versionCode: targetCode,
+					apiBaseUrl: configuredApiBase || void 0
 				})
 			});
 			const data = await parseApiJson(resp, "Failed starting Manager APK build.");
-			if (data.needsWorkflowScope) {
+			if (!data.started && data.needsWorkflowScope) {
 				setManagerApkStatus({
 					status: "needs_workflow_scope",
 					conclusion: null,
@@ -3212,19 +3271,17 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 					apkSize: 0,
 					needsWorkflowScope: true,
 					oneClickGithubUrl: data.oneClickGithubUrl,
-					workflowEditUrl: data.workflowEditUrl,
-					workflowYaml: data.workflowYaml,
-					workflowOutdated: true,
-					message: data.message || "Manager Android source pushed to android-manager-app/. Click once to add the Manager workflow on GitHub."
+					message: data.message || "Please verify GitHub workflow access in your repository Actions tab."
 				});
-				onNotify("Manager source pushed! Click the 1-click button to enable GitHub APK build.", "success");
+				onNotify("GitHub workflow check needed. See link below.", "error");
 				return;
 			}
 			expectedManagerCommitRef.current = data.buildCommitSha || "";
 			try {
 				localStorage.setItem(MANAGER_APK_LAST_BUILD_KEY, JSON.stringify({
 					version: ver,
-					versionCode: managerCode
+					versionCode: targetCode,
+					expectedCommitSha: data.buildCommitSha || ""
 				}));
 			} catch {}
 			setManagerApkStatus({
@@ -3232,14 +3289,13 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 				conclusion: null,
 				runUrl: data.actionsUrl || "",
 				apkDownloadUrl: "",
-				apkName: data.expectedApkName || `JK-Manager-v${ver}-b${managerCode}.apk`,
+				apkName: data.expectedApkName || `JK-Manager-v${ver}-b${targetCode}.apk`,
 				apkSize: 0,
-				releaseTag: data.expectedReleaseTag || `manager-v${ver}-b${managerCode}`,
+				releaseTag: data.expectedReleaseTag || `manager-v${ver}-b${targetCode}`,
 				versionName: ver,
-				versionCode: managerCode,
-				workflowOutdated: data.workflowOutdated,
-				workflowEditUrl: data.workflowEditUrl,
-				workflowYaml: data.workflowYaml
+				versionCode: targetCode,
+				relayedViaStoreWorkflow: data.relayedViaStoreWorkflow,
+				needsWorkflowScope: false
 			});
 			setPollingManagerApk(true);
 			onNotify(`JK Manager APK build started (${data.expectedApkName || ver})!`, "success");
@@ -4008,18 +4064,52 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 										]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex flex-wrap items-center gap-3",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											disabled: buildingManagerApk,
-											onClick: () => void handleBuildManagerApk(),
-											className: "h-12 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-semibold flex items-center gap-2 whitespace-nowrap",
-											children: [buildingManagerApk ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hammer, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Build Separate JK Manager APK" })]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: () => void fetchManagerApkStatus(false),
-											className: "h-12 px-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-3.5 h-3.5 ${pollingManagerApk ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check Build Status" })]
+										className: "flex flex-wrap items-center gap-2.5",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												disabled: buildingManagerApk,
+												onClick: () => void handleBuildManagerApk(),
+												className: "h-12 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-semibold flex items-center gap-2 whitespace-nowrap",
+												children: [buildingManagerApk ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hammer, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1-Click Build JK Manager APK" })]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => {
+													triggerNativeHaptic();
+													setManagerVersion((v) => bumpManagerPatchVersion(v));
+													setManagerCode((c) => Math.max(1, c + 1));
+												},
+												className: "h-12 px-4 rounded-xl border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-950/30 whitespace-nowrap",
+												children: "+1 Next Version"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void fetchManagerApkStatus(false),
+												className: "h-12 px-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-3.5 h-3.5 ${pollingManagerApk ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check Status" })]
+											})
+										]
+									}),
+									activeApkDownload && activeApkDownload.key === "manager_self" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between gap-2 text-xs",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-semibold text-emerald-900 dark:text-emerald-200",
+												children: activeApkDownload.status === "installing" ? `Installing ${activeApkDownload.title}...` : `Downloading ${activeApkDownload.title} (${activeApkDownload.progress}%)`
+											}), onCancelApkDownload && activeApkDownload.status === "downloading" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: onCancelApkDownload,
+												className: "text-xs font-semibold text-rose-600 hover:underline",
+												children: "Cancel"
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "w-full h-2 bg-emerald-200/70 dark:bg-emerald-900/60 rounded-full overflow-hidden",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "h-full bg-emerald-700 dark:bg-emerald-400 transition-all duration-300",
+												style: { width: `${Math.max(4, activeApkDownload.progress)}%` }
+											})
 										})]
 									}),
 									managerApkStatus && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -4027,9 +4117,9 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 										children: [
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												className: "flex flex-wrap items-center justify-between gap-2 text-xs",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-semibold",
-													children: managerApkStatus.apkDownloadUrl ? `Ready: ${managerApkStatus.apkName}` : managerApkStatus.needsWorkflowScope ? "Workflow File Needed on GitHub" : managerApkStatus.status === "in_progress" || managerApkStatus.status === "queued" ? `Building JK Manager APK (${managerApkStatus.status})...` : managerApkStatus.status === "completed" && managerApkStatus.conclusion !== "success" ? `Build ended (${managerApkStatus.conclusion || "check logs"})` : "Status checked"
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-semibold flex items-center gap-2",
+													children: [(managerApkStatus.status === "in_progress" || managerApkStatus.status === "queued") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin text-emerald-700" }), managerApkStatus.apkDownloadUrl ? `Ready: ${managerApkStatus.apkName}` : managerApkStatus.status === "in_progress" ? "Compiling JK Manager APK on GitHub Actions..." : managerApkStatus.status === "queued" ? "Queued for GitHub Actions build..." : managerApkStatus.status === "completed" && managerApkStatus.conclusion !== "success" ? `Build ended (${managerApkStatus.conclusion || "check logs"})` : "Build status synced"]
 												}), managerApkStatus.runUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 													href: managerApkStatus.runUrl,
 													target: "_blank",
@@ -4039,51 +4129,41 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 												})]
 											}),
 											managerApkStatus.needsWorkflowScope && managerApkStatus.oneClickGithubUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2",
+												className: "p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex flex-wrap items-center justify-between gap-2",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 													className: "text-xs text-amber-950 dark:text-amber-200",
 													children: managerApkStatus.message
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-													className: "flex flex-wrap items-center gap-2",
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-														href: managerApkStatus.oneClickGithubUrl,
-														target: "_blank",
-														rel: "noopener noreferrer",
-														className: "h-9 px-3.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1-Click: Create Manager Workflow on GitHub" })]
-													}), managerApkStatus.workflowYaml && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-														type: "button",
-														onClick: () => void handleCopyText(managerApkStatus.workflowYaml || "", "Manager Workflow YAML"),
-														className: "h-9 px-3 rounded-lg border border-amber-300 text-xs font-semibold inline-flex items-center gap-1.5",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy YAML" })]
-													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+													href: managerApkStatus.oneClickGithubUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "h-9 px-3.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Enable on GitHub" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-3.5 h-3.5" })]
 												})]
 											}),
-											!managerApkStatus.needsWorkflowScope && managerApkStatus.workflowOutdated && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-													className: "text-xs text-amber-950 dark:text-amber-200",
-													children: [
-														"Update ",
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-															className: "font-mono",
-															children: ".github/workflows/build-jk-manager-apk.yml"
-														}),
-														" once so GitHub Actions builds the Manager APK automatically."
-													]
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-													className: "flex flex-wrap items-center gap-2",
-													children: [managerApkStatus.workflowYaml && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											(managerApkStatus.apkSha1 || managerApkStatus.apkSha256) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5 text-[11px]",
+												children: [managerApkStatus.apkSha1 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "font-mono text-slate-600 dark:text-slate-300 truncate",
+														children: ["SHA-1: ", managerApkStatus.apkSha1]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 														type: "button",
-														onClick: () => void handleCopyText(managerApkStatus.workflowYaml || "", "Manager Workflow YAML"),
-														className: "h-9 px-3 rounded-lg bg-amber-700 text-white text-xs font-semibold inline-flex items-center gap-1.5",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy Manager Workflow YAML" })]
-													}), managerApkStatus.workflowEditUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-														href: managerApkStatus.workflowEditUrl,
-														target: "_blank",
-														rel: "noopener noreferrer",
-														className: "h-9 px-3 rounded-lg border border-amber-300 text-xs font-semibold inline-flex items-center gap-1.5",
-														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Open on GitHub" })
+														onClick: () => void handleCopyText(managerApkStatus.apkSha1 || "", "SHA-1"),
+														className: "text-emerald-700 font-semibold shrink-0",
+														children: "Copy"
+													})]
+												}), managerApkStatus.apkSha256 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "font-mono text-slate-600 dark:text-slate-300 truncate",
+														children: ["SHA-256: ", managerApkStatus.apkSha256]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => void handleCopyText(managerApkStatus.apkSha256 || "", "SHA-256"),
+														className: "text-emerald-700 font-semibold shrink-0",
+														children: "Copy"
 													})]
 												})]
 											}),
@@ -4103,15 +4183,19 @@ function FirestoreManagerApp({ user, isAdmin, storeConfig, isStandaloneApk = fal
 												}), isNativeAndroidApk() ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 													type: "button",
 													onClick: () => {
-														if (!startNativeApkDownload("manager_self", managerApkStatus.apkDownloadUrl, managerApkStatus.apkName || `JK-Manager-v${managerVersion}-b${managerCode}.apk`, `${managerAppName} v${managerVersion}`) && /^https:\/\//i.test(managerApkStatus.apkDownloadUrl)) window.location.href = managerApkStatus.apkDownloadUrl;
+														triggerNativeHaptic();
+														const targetName = managerApkStatus.apkName || `JK-Manager-v${managerApkStatus.versionName || managerVersion}-b${managerApkStatus.versionCode || managerCode}.apk`;
+														const ok = startNativeApkDownload("manager_self", managerApkStatus.apkDownloadUrl, targetName, `${managerAppName} v${managerApkStatus.versionName || managerVersion}`);
+														if (!ok && /^https:\/\//i.test(managerApkStatus.apkDownloadUrl)) window.location.href = managerApkStatus.apkDownloadUrl;
+														else if (ok) onNotify(`Downloading ${targetName}...`, "success");
 													},
-													className: "h-10 px-4 rounded-xl bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5",
+													className: "h-10 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Install JK Manager APK" })]
 												}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 													href: managerApkStatus.apkDownloadUrl,
-													target: "_blank",
+													download: managerApkStatus.apkName || `JK-Manager-v${managerVersion}-b${managerCode}.apk`,
 													rel: "noopener noreferrer",
-													className: "h-10 px-4 rounded-xl bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5",
+													className: "h-10 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Download ", managerApkStatus.apkName] })]
 												})]
 											})

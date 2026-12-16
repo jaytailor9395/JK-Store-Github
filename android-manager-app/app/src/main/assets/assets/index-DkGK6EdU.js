@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminPanelView-DJbb7jOj.js","assets/user-x-CPbAeDOo.js","assets/FirestoreManagerApp-8bSjp44F.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminPanelView-WTf-gCgy.js","assets/user-x-DOoVbWPI.js","assets/FirestoreManagerApp-vuuQaVL_.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -122259,8 +122259,8 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // src/App.tsx
-var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-DJbb7jOj.js"), __vite__mapDeps([0,1])));
-var LazyFirestoreManagerApp = (0, import_react.lazy)(() => __vitePreload(() => import("./FirestoreManagerApp-8bSjp44F.js").then((m) => ({ default: m.FirestoreManagerApp })), __vite__mapDeps([2,1])));
+var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-WTf-gCgy.js"), __vite__mapDeps([0,1])));
+var LazyFirestoreManagerApp = (0, import_react.lazy)(() => __vitePreload(() => import("./FirestoreManagerApp-vuuQaVL_.js").then((m) => ({ default: m.FirestoreManagerApp })), __vite__mapDeps([2,1])));
 var INSTALLED_APPS_KEY = "jk_store_installed_apps_v1";
 var STORE_CLIENT_VER_KEY = "jk_store_client_version_v1";
 var ADMIN_SESSION_MODE_KEY = "jk_store_session_mode_v1";
@@ -122399,6 +122399,7 @@ function AppShell() {
 			return false;
 		}
 	});
+	const [managerInitialTab, setManagerInitialTab] = (0, import_react.useState)(void 0);
 	const [sessionMode, setSessionMode] = (0, import_react.useState)("normal");
 	const [showModeChooser, setShowModeChooser] = (0, import_react.useState)(false);
 	const [activeSessionId, setActiveSessionId] = (0, import_react.useState)(null);
@@ -123285,7 +123286,7 @@ function AppShell() {
 				};
 				setActiveDownload((prev) => ({
 					key,
-					title: prev?.key === key ? prev.title : "App Update",
+					title: prev?.key === key ? prev.title : key === "manager_self" ? "JK Manager APK" : "App Update",
 					version: prev?.key === key ? prev.version : "",
 					status: ev.status === "installing" ? "installing" : "downloading",
 					progress: Math.max(0, Math.min(100, Number(ev.progress) || 0)),
@@ -123298,7 +123299,11 @@ function AppShell() {
 				setDownloadEtaSec(0);
 				setActiveDownload((prev) => prev?.key === key ? null : prev);
 				if (Number(ev.totalBytes) > 0) recordRealDownloadBytes(Number(ev.totalBytes));
-				if (key === "store_self") {
+				if (key === "manager_self") setToast({
+					message: "JK Manager APK is ready! Confirm Android installer to finish updating.",
+					tone: "success"
+				});
+				else if (key === "store_self") {
 					setPushUpdateModalRelease(null);
 					const nativeSelf = getNativeSelfAppVersion();
 					if (nativeSelf) {
@@ -123427,6 +123432,31 @@ function AppShell() {
 				if (isAuthenticated) setNotifOpen(true);
 				return;
 			}
+			if (target === "manager_collections") {
+				setManagerInitialTab("collections");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_docs") {
+				setManagerInitialTab("docs");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_controls") {
+				setManagerInitialTab("controls");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_rules") {
+				setManagerInitialTab("rules");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_apk") {
+				setManagerInitialTab("apk");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
 			if (target.startsWith("app:")) {
 				const appId = target.slice(4).trim();
 				const found = publishedApps.find((a) => a.id === appId);
@@ -123445,11 +123475,22 @@ function AppShell() {
 	}, [
 		nativeApp,
 		isAuthenticated,
+		isVerifiedAdmin,
+		launchedFromManagerApk,
 		publishedApps
 	]);
 	(0, import_react.useEffect)(() => {
 		window.__jkHandleHardwareBack = () => {
-			if (deviceSecurity.blocked || !onboardingDone) return false;
+			if (deviceSecurity.blocked) return false;
+			if (standaloneManagerMode) {
+				if (toast) {
+					setToast(null);
+					return true;
+				}
+				if (subBackHandlerRef.current && subBackHandlerRef.current()) return true;
+				return false;
+			}
+			if (!onboardingDone) return false;
 			if (quickRunnerOpen) {
 				setQuickRunnerOpen(false);
 				return true;
@@ -123535,6 +123576,7 @@ function AppShell() {
 				return;
 			}
 			if (subBackHandlerRef.current && subBackHandlerRef.current()) return;
+			if (standaloneManagerMode) return;
 			if (route === "detail") {
 				setRoute(lastBrowseTab);
 				return;
@@ -123556,6 +123598,7 @@ function AppShell() {
 		};
 	}, [
 		deviceSecurity.blocked,
+		standaloneManagerMode,
 		onboardingDone,
 		quickRunnerOpen,
 		vaultModalMode,
@@ -124623,6 +124666,13 @@ function AppShell() {
 			isAdmin: isVerifiedAdmin,
 			storeConfig: effectiveStoreConfig,
 			isStandaloneApk: nativeApp && launchedFromManagerApk,
+			initialTab: managerInitialTab,
+			activeApkDownload: activeDownload,
+			onCancelApkDownload: () => {
+				cancelNativeApkDownload();
+				setActiveDownload(null);
+			},
+			onRegisterBackHandler: registerSubBackHandler,
 			onNotify: (message, tone = "success") => setToast({
 				message,
 				tone
