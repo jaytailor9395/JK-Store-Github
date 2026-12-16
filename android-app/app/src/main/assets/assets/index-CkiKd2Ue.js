@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminPanelView-ChvS8DpX.js","assets/user-x-BAqpug4J.js","assets/FirestoreManagerApp-Cs1WMBvC.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminPanelView-C9aD8NUI.js","assets/user-x-p0tdl0vH.js","assets/FirestoreManagerApp-CPu3DYDF.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -122259,8 +122259,8 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // src/App.tsx
-var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-ChvS8DpX.js"), __vite__mapDeps([0,1])));
-var LazyFirestoreManagerApp = (0, import_react.lazy)(() => __vitePreload(() => import("./FirestoreManagerApp-Cs1WMBvC.js").then((m) => ({ default: m.FirestoreManagerApp })), __vite__mapDeps([2,1])));
+var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-C9aD8NUI.js"), __vite__mapDeps([0,1])));
+var LazyFirestoreManagerApp = (0, import_react.lazy)(() => __vitePreload(() => import("./FirestoreManagerApp-CPu3DYDF.js").then((m) => ({ default: m.FirestoreManagerApp })), __vite__mapDeps([2,1])));
 var INSTALLED_APPS_KEY = "jk_store_installed_apps_v1";
 var STORE_CLIENT_VER_KEY = "jk_store_client_version_v1";
 var ADMIN_SESSION_MODE_KEY = "jk_store_session_mode_v1";

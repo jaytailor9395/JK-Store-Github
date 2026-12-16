@@ -1,5 +1,5 @@
-import { $ as toggleStoreReleasePublished, $n as Crown, A as createPushNotification, An as Reply, At as formatTimestamp, B as isPrivateAiStudioDevUrl, Bn as Mail, C as sendAdminGuestTicketReply, Cn as ShieldCheck, Ct as subscribeToSecurityAlerts, D as computeMaintenanceMetrics, Dn as Search, Dt as formatDateTimeIST, E as MaintenanceView, En as Send, Et as formatBytes, F as deleteUserReview, Fn as Package, Ft as parseApkIdentity, G as saveStoreConfig, H as pushAppVersionUpdate, Ht as startNativeApkDownload, I as fetchAppReviews, In as OctagonAlert, J as subscribeToAllUsers, K as setAdminServerUrl, Kn as Headphones, L as fetchGitHubReleases, Ln as MessageSquare, Lt as isNativeAndroidApk, M as deleteAppListing, Mn as Plus, Mt as isAdminEmail, N as deletePushNotification, Nt as isNotificationExpired24h, O as browseGitHubRepo, On as RotateCcw, Ot as formatDownloads, P as deleteStoreRelease, Pn as Pencil, Pt as normalizeGitHubUrl, Q as toggleReviewVisibility, Qn as Database, R as fetchGitHubServerStatus, Rn as MessageSquarePlus, S as pingAdminPresence, Sn as Shield, St as subscribeToAllDeviceSessions, T as usePreferences, Tt as APP_CATEGORIES, U as repushNotification, Un as LoaderCircle, Ut as triggerNativeHaptic, V as parseApiJson, Vn as LogOut, W as resolveApiUrl, Wn as Layers, X as syncReleaseDocsToGitHub, Y as syncGitHubReadme, Yn as Flame, Z as toggleNotificationActive, Zn as Download, _ as LanguageSwitcher3D, _n as ThumbsUp, _r as require_react_dom, _t as banUserEverywhere, a as sendSupportMessage, ar as ChevronUp, at as adminPostPro, b as deleteAdminGuestTicket, bn as Sparkles, bt as revokeDeviceSession, c as adminUpdateCommunityRequest, cn as Wrench, cr as Check, ct as addUpcomingDrop, d as fetchCommunityRequests, dn as UserCheck, dr as Bell, dt as removeUpcomingDrop, er as Copy, et as updateAppListing, f as DEFAULT_COMPLIANCE_POLICY, fn as Upload, fr as BellRing, ft as setAdminReviewReply, g as saveAdminCompliancePolicy, gn as Ticket, gr as require_jsx_runtime, gt as useStoreExtras, h as fetchAdminComplianceDashboard, hr as createLucideIcon, ht as upsertCuratedCollection, i as adminUpdateSupportTicket, ir as CircleCheck, it as uploadFileToGitHub, j as createStoreRelease, jn as RefreshCw, jt as getAverageRating, k as createAppListing, kn as Rocket, kt as formatNotificationRemaining24h, l as checkMirrorUrlsHealth, ln as Vote, lr as CheckCheck, lt as deleteCuratedCollection, m as adminReopenComplianceAccount, mn as Trash2, mr as Activity, mt as updateScheduledBroadcastStatus, n as REAL_CATEGORY_APPS, nr as CircleX, nt as updateStoreRelease, o as subscribeToAllTickets, or as ChevronRight, ot as fetchAdminProOverview, p as adminIssueComplianceWarning, pn as TriangleAlert, pr as ArrowLeft, pt as updateAppControl, q as setUserDisabledStatus, qn as Globe, r as adminDeleteSupportTicket, rr as CirclePause, rt as uploadBinaryToGitHubRelease, s as subscribeToTicketMessages, sn as X, sr as ChevronDown, st as addScheduledBroadcast, t as JkAiCopilot, tr as Clock, tt as updatePushNotification, u as dispatchBackgroundPushFeed, un as Users, ur as Bot, ut as deleteScheduledBroadcast, v as ThemeToggle3D, vn as Store, vr as require_react, vt as resolveSecurityAlert, w as updateAdminGuestTicket, wn as ShieldAlert, wt as unbanUserAccount, x as fetchAdminGuestTickets, xn as Smartphone, xt as subscribeToAllActivityLogs, y as AppIcon, yn as Star, yr as __toESM, yt as revokeAllUserSessions, z as getAdminServerUrl, zn as Megaphone } from "./index-Dm5gigvw.js";
-import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-BAqpug4J.js";
+import { $ as toggleStoreReleasePublished, $n as Crown, A as createPushNotification, An as Reply, At as formatTimestamp, B as isPrivateAiStudioDevUrl, Bn as Mail, C as sendAdminGuestTicketReply, Cn as ShieldCheck, Ct as subscribeToSecurityAlerts, D as computeMaintenanceMetrics, Dn as Search, Dt as formatDateTimeIST, E as MaintenanceView, En as Send, Et as formatBytes, F as deleteUserReview, Fn as Package, Ft as parseApkIdentity, G as saveStoreConfig, H as pushAppVersionUpdate, Ht as startNativeApkDownload, I as fetchAppReviews, In as OctagonAlert, J as subscribeToAllUsers, K as setAdminServerUrl, Kn as Headphones, L as fetchGitHubReleases, Ln as MessageSquare, Lt as isNativeAndroidApk, M as deleteAppListing, Mn as Plus, Mt as isAdminEmail, N as deletePushNotification, Nt as isNotificationExpired24h, O as browseGitHubRepo, On as RotateCcw, Ot as formatDownloads, P as deleteStoreRelease, Pn as Pencil, Pt as normalizeGitHubUrl, Q as toggleReviewVisibility, Qn as Database, R as fetchGitHubServerStatus, Rn as MessageSquarePlus, S as pingAdminPresence, Sn as Shield, St as subscribeToAllDeviceSessions, T as usePreferences, Tt as APP_CATEGORIES, U as repushNotification, Un as LoaderCircle, Ut as triggerNativeHaptic, V as parseApiJson, Vn as LogOut, W as resolveApiUrl, Wn as Layers, X as syncReleaseDocsToGitHub, Y as syncGitHubReadme, Yn as Flame, Z as toggleNotificationActive, Zn as Download, _ as LanguageSwitcher3D, _n as ThumbsUp, _r as require_react_dom, _t as banUserEverywhere, a as sendSupportMessage, ar as ChevronUp, at as adminPostPro, b as deleteAdminGuestTicket, bn as Sparkles, bt as revokeDeviceSession, c as adminUpdateCommunityRequest, cn as Wrench, cr as Check, ct as addUpcomingDrop, d as fetchCommunityRequests, dn as UserCheck, dr as Bell, dt as removeUpcomingDrop, er as Copy, et as updateAppListing, f as DEFAULT_COMPLIANCE_POLICY, fn as Upload, fr as BellRing, ft as setAdminReviewReply, g as saveAdminCompliancePolicy, gn as Ticket, gr as require_jsx_runtime, gt as useStoreExtras, h as fetchAdminComplianceDashboard, hr as createLucideIcon, ht as upsertCuratedCollection, i as adminUpdateSupportTicket, ir as CircleCheck, it as uploadFileToGitHub, j as createStoreRelease, jn as RefreshCw, jt as getAverageRating, k as createAppListing, kn as Rocket, kt as formatNotificationRemaining24h, l as checkMirrorUrlsHealth, ln as Vote, lr as CheckCheck, lt as deleteCuratedCollection, m as adminReopenComplianceAccount, mn as Trash2, mr as Activity, mt as updateScheduledBroadcastStatus, n as REAL_CATEGORY_APPS, nr as CircleX, nt as updateStoreRelease, o as subscribeToAllTickets, or as ChevronRight, ot as fetchAdminProOverview, p as adminIssueComplianceWarning, pn as TriangleAlert, pr as ArrowLeft, pt as updateAppControl, q as setUserDisabledStatus, qn as Globe, r as adminDeleteSupportTicket, rr as CirclePause, rt as uploadBinaryToGitHubRelease, s as subscribeToTicketMessages, sn as X, sr as ChevronDown, st as addScheduledBroadcast, t as JkAiCopilot, tr as Clock, tt as updatePushNotification, u as dispatchBackgroundPushFeed, un as Users, ur as Bot, ut as deleteScheduledBroadcast, v as ThemeToggle3D, vn as Store, vr as require_react, vt as resolveSecurityAlert, w as updateAdminGuestTicket, wn as ShieldAlert, wt as unbanUserAccount, x as fetchAdminGuestTickets, xn as Smartphone, xt as subscribeToAllActivityLogs, y as AppIcon, yn as Star, yr as __toESM, yt as revokeAllUserSessions, z as getAdminServerUrl, zn as Megaphone } from "./index-CkiKd2Ue.js";
+import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-p0tdl0vH.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -6721,7 +6721,12 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 	const [pushingVersion, setPushingVersion] = (0, import_react.useState)(false);
 	const [confirmDeleteAppId, setConfirmDeleteAppId] = (0, import_react.useState)(null);
 	const LAST_APK_BUILD_KEY = "jk_admin_last_apk_build_v1";
+	const MANAGER_APK_BUILD_KEY = "jk_manager_apk_last_build_v1";
 	const APK_UPLOAD_TIME_CACHE_KEY = "jk_admin_apk_upload_times_v1";
+	const [apkTargetFlavor, setApkTargetFlavor] = (0, import_react.useState)("store");
+	const [autoPublishOnBuild, setAutoPublishOnBuild] = (0, import_react.useState)(true);
+	const autoPublishPendingRef = (0, import_react.useRef)(null);
+	const autoPublishedKeysRef = (0, import_react.useRef)(/* @__PURE__ */ new Set());
 	const [apkUploadTimeCache, setApkUploadTimeCache] = (0, import_react.useState)(() => {
 		try {
 			const raw = localStorage.getItem(APK_UPLOAD_TIME_CACHE_KEY);
@@ -6784,6 +6789,26 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 	const expectedBuildCommitShaRef = (0, import_react.useRef)("");
 	const [buildingApk, setBuildingApk] = (0, import_react.useState)(false);
 	const [pollingApkBuild, setPollingApkBuild] = (0, import_react.useState)(false);
+	const [mgrBuildVersion, setMgrBuildVersion] = (0, import_react.useState)(() => {
+		try {
+			const saved = JSON.parse(localStorage.getItem(MANAGER_APK_BUILD_KEY) || "{}");
+			return saved.version ? bumpPatchVersion(saved.version) : "1.0.1";
+		} catch {
+			return "1.0.1";
+		}
+	});
+	const [mgrBuildCode, setMgrBuildCode] = (0, import_react.useState)(() => {
+		try {
+			const saved = JSON.parse(localStorage.getItem(MANAGER_APK_BUILD_KEY) || "{}");
+			return saved.versionCode && saved.versionCode >= 100 ? saved.versionCode + 1 : 101;
+		} catch {
+			return 101;
+		}
+	});
+	const expectedMgrCommitShaRef = (0, import_react.useRef)("");
+	const [buildingMgrApk, setBuildingMgrApk] = (0, import_react.useState)(false);
+	const [pollingMgrApk, setPollingMgrApk] = (0, import_react.useState)(false);
+	const [mgrApkStatus, setMgrApkStatus] = (0, import_react.useState)(null);
 	const [releaseForm, setReleaseForm] = (0, import_react.useState)({
 		version: initialApkTarget.version,
 		versionCode: initialApkTarget.versionCode,
@@ -6888,6 +6913,118 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 		if (options?.switchToUpdater) setActiveTab("updater");
 		if (options?.notifyText) onNotify(options.notifyText, "success");
 	};
+	const triggerAutoPublishStoreRelease = async (meta) => {
+		const parsed = parseApkIdentity(meta.apkDownloadUrl || meta.apkName || "", meta.releaseTag || "");
+		const exactVersion = parsed.version || meta.versionName || apkBuildVersion;
+		const exactCode = parsed.versionCode ?? (meta.versionCode && meta.versionCode > 0 ? meta.versionCode : apkBuildCode);
+		const dedupeKey = `${exactVersion}#${exactCode}`;
+		if (autoPublishedKeysRef.current.has(dedupeKey)) return;
+		if (storeReleases.some((r) => r.versionCode === exactCode && r.downloadUrl === meta.apkDownloadUrl)) {
+			autoPublishedKeysRef.current.add(dedupeKey);
+			return;
+		}
+		autoPublishedKeysRef.current.add(dedupeKey);
+		const title = `${ghConfig.storeName} v${exactVersion} (Build ${exactCode})`;
+		const changelog = releaseForm.changelog.trim() || `- Official ${ghConfig.storeName} Android APK v${exactVersion} (Build ${exactCode})\n- File: ${parsed.fileName || meta.apkName || `JK-Store-v${exactVersion}-b${exactCode}.apk`}\n- Permanent signing key for seamless in-place updates`;
+		const fileSize = meta.apkSize && meta.apkSize > 0 ? formatBytes(meta.apkSize) : releaseForm.fileSize || "6.5 MB";
+		const sha256 = meta.apkSha256 || releaseForm.sha256 || "";
+		try {
+			await createStoreRelease({
+				version: exactVersion,
+				versionCode: exactCode,
+				title,
+				changelog,
+				downloadUrl: meta.apkDownloadUrl,
+				fileSize,
+				sha256,
+				mandatory: releaseForm.mandatory,
+				published: true
+			});
+			const alertTitle = `${ghConfig.storeName} v${exactVersion} Update Available`;
+			const alertBody = title;
+			const newNotifId = await createPushNotification({
+				title: alertTitle,
+				body: alertBody,
+				kind: "store_update",
+				active: true
+			});
+			onPreviewTopNotification?.({
+				id: newNotifId,
+				title: alertTitle,
+				body: alertBody,
+				kind: "store_update",
+				targetAppId: "",
+				actionUrl: "",
+				active: true,
+				createdBy: user?.uid || "admin"
+			});
+			await dispatchBackgroundPushFeed({
+				notification: {
+					id: newNotifId,
+					title: alertTitle,
+					body: alertBody,
+					kind: "store_update",
+					createdAt: Date.now()
+				},
+				latestRelease: {
+					version: exactVersion,
+					versionCode: exactCode,
+					title,
+					mandatory: releaseForm.mandatory
+				},
+				apps: apps.map((a) => ({
+					id: a.id,
+					name: a.name,
+					packageName: a.packageName,
+					version: a.version,
+					versionCode: a.versionCode
+				})),
+				owner: ghConfig.githubOwner,
+				repo: ghConfig.githubRepo,
+				branch: ghConfig.githubBranch
+			}).catch(() => {});
+			const virtualRelease = {
+				id: `store-v${exactVersion}-b${exactCode}`,
+				version: exactVersion,
+				versionCode: exactCode,
+				title,
+				changelog,
+				downloadUrl: meta.apkDownloadUrl,
+				fileSize,
+				sha256,
+				mandatory: releaseForm.mandatory,
+				published: true,
+				createdBy: user?.uid || "admin"
+			};
+			const mergedReleases = [virtualRelease, ...storeReleases.filter((r) => !(r.version === exactVersion && r.versionCode === exactCode))];
+			syncReleaseDocsToGitHub({
+				owner: resolvedGhOwner || "jaytailor9395",
+				repo: resolvedGhRepo || "JK-Store-Github",
+				branch: resolvedGhBranch || "main",
+				entry: {
+					id: virtualRelease.id,
+					kind: "store_update",
+					version: exactVersion,
+					versionCode: exactCode,
+					title,
+					changelog,
+					apkName: parsed.fileName || meta.apkName || `JK-Store-v${exactVersion}-b${exactCode}.apk`,
+					downloadUrl: meta.apkDownloadUrl,
+					fileSize,
+					sha256,
+					mandatory: releaseForm.mandatory,
+					releasedAtIso: meta.apkUploadedAt || (/* @__PURE__ */ new Date()).toISOString()
+				},
+				storeReleases: mergedReleases,
+				apps
+			}).then((syncRes) => setLastDocsSync(syncRes)).catch(() => {});
+			await onRefreshAll();
+			onNotify(`Auto-Published JK Store v${exactVersion} (Build ${exactCode}) live update to all users!`, "success");
+		} catch (err) {
+			autoPublishedKeysRef.current.delete(dedupeKey);
+			onNotify(err instanceof Error ? `APK ready, but auto-publish failed: ${err.message}` : "APK ready, click Publish Store Update below.", "error");
+		}
+	};
 	const fetchApkBuildStatus = async (silent = false) => {
 		if (!user) return;
 		try {
@@ -6930,7 +7067,20 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 					versionName: data.versionName || targetVer,
 					versionCode: data.versionCode || apkBuildCode
 				});
-				if ((!silent || data.autoSyncedExactRelease || buildFinishedCleanly) && data.apkDownloadUrl) onNotify(`Compiled ${data.apkName || `JK-Store-v${targetVer}-b${apkBuildCode}.apk`} synced & ready!`, "success");
+				const pending = autoPublishPendingRef.current;
+				if (autoPublishOnBuild && pending && data.apkDownloadUrl && !editingReleaseId && (data.versionCode === pending.versionCode || (data.apkName || "").includes(`-b${pending.versionCode}.apk`))) {
+					autoPublishPendingRef.current = null;
+					triggerAutoPublishStoreRelease({
+						apkDownloadUrl: data.apkDownloadUrl,
+						apkName: data.apkName,
+						apkSize: data.apkSize,
+						apkUploadedAt: data.apkUploadedAt || data.updatedAt || "",
+						apkSha256: data.apkSha256,
+						releaseTag: data.releaseTag,
+						versionName: data.versionName || pending.version,
+						versionCode: data.versionCode || pending.versionCode
+					});
+				} else if ((!silent || data.autoSyncedExactRelease || buildFinishedCleanly) && data.apkDownloadUrl) onNotify(`Compiled ${data.apkName || `JK-Store-v${targetVer}-b${apkBuildCode}.apk`} synced & ready!`, "success");
 			}
 		} catch {}
 	};
@@ -7014,7 +7164,7 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 		setBuildingApk(true);
 		try {
 			const token = await user.getIdToken();
-			const savedServer = getAdminServerUrl();
+			const savedServer = ghConfig.liveApiServerUrl?.trim() || storeConfig.liveApiServerUrl?.trim() || getAdminServerUrl();
 			const windowOrigin = typeof window !== "undefined" && /^https:\/\//i.test(window.location.origin) && window.location.hostname !== "appassets.androidplatform.net" ? window.location.origin : "";
 			const configuredApiBase = (savedServer && !isPrivateAiStudioDevUrl(savedServer) ? savedServer : "") || (windowOrigin && !isPrivateAiStudioDevUrl(windowOrigin) ? windowOrigin : "") || savedServer || windowOrigin;
 			const targetVer = apkBuildVersion.trim() || "1.0.3";
@@ -7025,6 +7175,7 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 					"Content-Type": "application/json"
 				},
 				body: JSON.stringify({
+					appFlavor: "store",
 					owner: ghConfig.githubOwner || "jaytailor9395",
 					repo: ghConfig.githubRepo || "JK-Store-Github",
 					branch: ghConfig.githubBranch || "main",
@@ -7058,6 +7209,10 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 				return;
 			}
 			expectedBuildCommitShaRef.current = data.buildCommitSha || "";
+			autoPublishPendingRef.current = autoPublishOnBuild ? {
+				version: targetVer,
+				versionCode: apkBuildCode
+			} : null;
 			try {
 				localStorage.setItem(LAST_APK_BUILD_KEY, JSON.stringify({
 					version: targetVer,
@@ -7081,11 +7236,112 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 				repoGradleCode: apkBuildCode
 			});
 			setPollingApkBuild(true);
-			onNotify(`Cloud APK ${expectedApk} (Tag ${expectedTag}) started! Auto-syncs exact filename when ready (~2–3 min).`, "success");
+			onNotify(autoPublishOnBuild ? `Cloud APK ${expectedApk} started! Auto-publishes live update when build completes (~2–3 min).` : `Cloud APK ${expectedApk} (Tag ${expectedTag}) started! Auto-syncs when ready (~2–3 min).`, "success");
 		} catch (err) {
 			onNotify(err instanceof Error ? err.message : "Cloud APK build failed.", "error");
 		} finally {
 			setBuildingApk(false);
+		}
+	};
+	const fetchMgrApkBuildStatus = async (silent = false) => {
+		if (!user) return;
+		try {
+			const token = await user.getIdToken();
+			const targetVer = mgrBuildVersion.trim() || "1.0.1";
+			const params = new URLSearchParams({
+				appFlavor: "manager",
+				owner: ghConfig.githubOwner || "jaytailor9395",
+				repo: ghConfig.githubRepo || "JK-Store-Github",
+				branch: ghConfig.githubBranch || "main",
+				versionName: targetVer,
+				versionCode: String(mgrBuildCode),
+				...expectedMgrCommitShaRef.current ? { expectedCommitSha: expectedMgrCommitShaRef.current } : {}
+			});
+			const resp = await fetch(resolveApiUrl(`/api/admin/build-apk/status?${params.toString()}`), { headers: { Authorization: `Bearer ${token}` } });
+			if (!resp.ok) return;
+			const data = await parseApiJson(resp, "Could not fetch JK Manager APK build status.");
+			setMgrApkStatus(data);
+			if (data.status === "completed" && (data.conclusion !== "success" || Boolean(data.apkDownloadUrl)) || data.apkDownloadUrl) {
+				expectedMgrCommitShaRef.current = "";
+				setPollingMgrApk(false);
+				if (!silent && data.apkDownloadUrl) onNotify(`${data.apkName || "JK Manager APK"} is ready to install!`, "success");
+			} else if (data.status === "queued" || data.status === "in_progress") setPollingMgrApk(true);
+		} catch {}
+	};
+	const handleStartMgrApkBuild = async () => {
+		if (!user || buildingMgrApk) return;
+		const targetVer = mgrBuildVersion.trim() || "1.0.1";
+		if (!/^[0-9]+(?:\.[0-9]+){1,2}$/.test(targetVer)) {
+			onNotify("Use version format like 1.0.1 or 1.1.0.", "error");
+			return;
+		}
+		setBuildingMgrApk(true);
+		try {
+			const token = await user.getIdToken();
+			const savedServer = ghConfig.liveApiServerUrl?.trim() || storeConfig.liveApiServerUrl?.trim() || getAdminServerUrl();
+			const windowOrigin = typeof window !== "undefined" && /^https:\/\//i.test(window.location.origin) && window.location.hostname !== "appassets.androidplatform.net" ? window.location.origin : "";
+			const configuredApiBase = (savedServer && !isPrivateAiStudioDevUrl(savedServer) ? savedServer : "") || (windowOrigin && !isPrivateAiStudioDevUrl(windowOrigin) ? windowOrigin : "") || savedServer || windowOrigin;
+			const targetCode = Math.max(1, Math.floor(mgrBuildCode || 101));
+			const resp = await fetch(resolveApiUrl("/api/admin/build-apk"), {
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${token}`,
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					appFlavor: "manager",
+					owner: ghConfig.githubOwner || "jaytailor9395",
+					repo: ghConfig.githubRepo || "JK-Store-Github",
+					branch: ghConfig.githubBranch || "main",
+					appName: "JK Manager",
+					versionName: targetVer,
+					versionCode: targetCode,
+					apiBaseUrl: configuredApiBase || void 0,
+					releaseNotes: `JK Manager v${targetVer} (Build ${targetCode}) · Data Center UI, 30s Admin TOTP 2FA & Hardened WebView`
+				})
+			});
+			const data = await parseApiJson(resp, "Could not start JK Manager APK build.");
+			if (!data.started && data.needsWorkflowScope) {
+				setMgrApkStatus({
+					status: "needs_workflow_scope",
+					conclusion: null,
+					runUrl: data.actionsUrl || "",
+					apkDownloadUrl: "",
+					apkName: "",
+					apkSize: 0,
+					needsWorkflowScope: true,
+					oneClickGithubUrl: data.oneClickGithubUrl,
+					message: data.message || "Click the 1-click GitHub button to enable JK Manager workflow."
+				});
+				onNotify("GitHub workflow setup required for JK Manager APK.", "error");
+				return;
+			}
+			expectedMgrCommitShaRef.current = data.buildCommitSha || "";
+			try {
+				localStorage.setItem(MANAGER_APK_BUILD_KEY, JSON.stringify({
+					version: targetVer,
+					versionCode: targetCode,
+					expectedCommitSha: data.buildCommitSha || ""
+				}));
+			} catch {}
+			const expectedApk = data.expectedApkName || `JK-Manager-v${targetVer}-b${targetCode}.apk`;
+			setMgrApkStatus({
+				status: "queued",
+				conclusion: null,
+				runUrl: data.actionsUrl || "",
+				releaseTag: data.expectedReleaseTag || `manager-v${targetVer}-b${targetCode}`,
+				versionName: targetVer,
+				versionCode: targetCode,
+				apkDownloadUrl: "",
+				apkName: expectedApk,
+				apkSize: 0
+			});
+			setPollingMgrApk(true);
+			onNotify(`JK Manager APK ${expectedApk} build started on GitHub Actions (~2–3 min)!`, "success");
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Could not start JK Manager APK build.", "error");
+		} finally {
+			setBuildingMgrApk(false);
 		}
 	};
 	const [notifForm, setNotifForm] = (0, import_react.useState)({
@@ -7153,7 +7409,23 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 		ghConfig.githubRepo
 	]);
 	(0, import_react.useEffect)(() => {
-		if (isAdmin && user && (activeTab === "overview" || activeTab === "updater")) fetchApkBuildStatus(true);
+		if (!pollingMgrApk) return;
+		const timer = window.setInterval(() => {
+			fetchMgrApkBuildStatus(true);
+		}, 1e4);
+		return () => window.clearInterval(timer);
+	}, [
+		pollingMgrApk,
+		mgrBuildVersion,
+		mgrBuildCode,
+		ghConfig.githubOwner,
+		ghConfig.githubRepo
+	]);
+	(0, import_react.useEffect)(() => {
+		if (isAdmin && user && (activeTab === "overview" || activeTab === "updater")) {
+			fetchApkBuildStatus(true);
+			if (activeTab === "updater") fetchMgrApkBuildStatus(true);
+		}
 	}, [
 		isAdmin,
 		user,
@@ -9381,32 +9653,199 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+											className: "p-5 flex flex-col gap-4",
 											style: { background: "linear-gradient(135deg, #064e3b 0%, #0f172a 100%)" },
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "space-y-1 min-w-0",
-												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-														className: "flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-300",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Permanent Signing Key Locked · Zero-Mismatch GitHub Pipeline" })]
-													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-														className: "text-base font-bold text-white tracking-tight",
-														children: "1-Click Android Real .APK Cloud Builder"
-													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-														className: "text-xs text-slate-300 leading-relaxed max-w-xl",
-														children: "Compiles a signed release APK on GitHub Actions with your exact Version & Build Code and binds the exact binary + upload timestamp to the Push Updater below."
-													})
-												]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-												type: "button",
-												disabled: buildingApk,
-												onClick: handleStartCloudApkBuild,
-												className: "inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 rounded-xl transition-colors whitespace-nowrap shrink-0",
-												children: [buildingApk ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-4 h-4" }), buildingApk ? "Starting Build..." : "Build Real .APK Now"]
+												className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "space-y-1 min-w-0",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-300",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Permanent Signing Key Locked · Dual-App GitHub Pipeline" })]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+															className: "text-base font-bold text-white tracking-tight",
+															children: apkTargetFlavor === "store" ? "1-Click JK Store .APK Builder & Auto-Updater" : "1-Click JK Manager .APK Builder (DC Admin App)"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+															className: "text-xs text-slate-300 leading-relaxed max-w-xl",
+															children: apkTargetFlavor === "store" ? "Compiles signed JK Store APK (com.jkstore.app) with live backend URL & auto-publishes the Push Store Update." : "Compiles separate JK Manager APK (com.jkstore.manager) with DC Overview screen, safe-top/bottom insets, and 30s TOTP 2FA."
+														})
+													]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													disabled: apkTargetFlavor === "store" ? buildingApk : buildingMgrApk,
+													onClick: () => apkTargetFlavor === "store" ? void handleStartCloudApkBuild() : void handleStartMgrApkBuild(),
+													className: "inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 rounded-xl transition-colors whitespace-nowrap shrink-0",
+													children: [(apkTargetFlavor === "store" ? buildingApk : buildingMgrApk) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-4 h-4" }), apkTargetFlavor === "store" ? buildingApk ? "Starting Build..." : "Build JK Store .APK" : buildingMgrApk ? "Starting Build..." : "Build JK Manager .APK"]
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "inline-grid grid-cols-2 p-1 rounded-xl bg-slate-950/60 border border-white/10 w-full sm:w-auto self-start",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setApkTargetFlavor("store"),
+													className: `px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${apkTargetFlavor === "store" ? "bg-emerald-500 text-slate-950" : "text-slate-300 hover:text-white"}`,
+													children: "JK Store APK (User App)"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => setApkTargetFlavor("manager"),
+													className: `px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${apkTargetFlavor === "manager" ? "bg-emerald-500 text-slate-950" : "text-slate-300 hover:text-white"}`,
+													children: "JK Manager APK (DC 2FA)"
+												})]
 											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										}), apkTargetFlavor === "manager" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "p-5 space-y-4",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "grid grid-cols-2 sm:grid-cols-4 gap-3",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+															className: "block text-[11px] font-semibold text-slate-600 mb-1",
+															children: "Manager Version"
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+															type: "text",
+															value: mgrBuildVersion,
+															onChange: (e) => setMgrBuildVersion(e.target.value),
+															className: "w-full h-9 px-3 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+														})] }),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+															className: "block text-[11px] font-semibold text-slate-600 mb-1",
+															children: "Manager Build Code"
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+															type: "number",
+															min: 1,
+															value: mgrBuildCode,
+															onChange: (e) => setMgrBuildCode(Math.max(1, Number(e.target.value) || 1)),
+															className: "w-full h-9 px-3 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 tabular-nums"
+														})] }),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "col-span-2 flex items-end justify-end gap-2",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+																type: "button",
+																onClick: () => {
+																	setMgrBuildVersion((v) => bumpPatchVersion(v));
+																	setMgrBuildCode((c) => c + 1);
+																},
+																className: "h-9 px-3 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors whitespace-nowrap",
+																children: "+1 Next Version"
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+																type: "button",
+																onClick: () => void fetchMgrApkBuildStatus(false),
+																className: "h-9 px-3 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-3.5 h-3.5 ${pollingMgrApk ? "animate-spin" : ""}` }), "Check Status"]
+															})]
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-xs tabular-nums",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "min-w-0",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																className: "text-[10px] font-semibold uppercase tracking-wide text-slate-500",
+																children: "Release Tag"
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+																className: "font-mono font-bold text-slate-900 truncate mt-0.5",
+																children: [
+																	"manager-v",
+																	mgrBuildVersion.trim() || "1.0.1",
+																	"-b",
+																	mgrBuildCode
+																]
+															})]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "min-w-0",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																className: "text-[10px] font-semibold uppercase tracking-wide text-slate-500",
+																children: "Exact APK File Name"
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+																className: "font-mono font-bold text-emerald-800 truncate mt-0.5",
+																children: [
+																	"JK-Manager-v",
+																	mgrBuildVersion.trim() || "1.0.1",
+																	"-b",
+																	mgrBuildCode,
+																	".apk"
+																]
+															})]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "min-w-0",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																className: "text-[10px] font-semibold uppercase tracking-wide text-slate-500",
+																children: "Pipeline Status"
+															}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: "flex items-center justify-between gap-2 mt-0.5",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																	className: "font-semibold text-slate-800 truncate",
+																	children: mgrApkStatus?.apkDownloadUrl ? "Compiled & Ready" : mgrApkStatus?.status === "in_progress" || mgrApkStatus?.status === "queued" ? `Compiling (${mgrApkStatus.status})...` : mgrApkStatus?.status === "completed" && mgrApkStatus.conclusion !== "success" ? `Ended (${mgrApkStatus.conclusion || "check logs"})` : "Ready to Build"
+																}), mgrApkStatus?.runUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+																	href: mgrApkStatus.runUrl,
+																	target: "_blank",
+																	rel: "noopener noreferrer",
+																	className: "text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2 shrink-0",
+																	children: "Logs"
+																})]
+															})]
+														})
+													]
+												}),
+												mgrApkStatus?.needsWorkflowScope && mgrApkStatus.oneClickGithubUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+														className: "text-xs text-amber-900",
+														children: mgrApkStatus.message
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+														href: mgrApkStatus.oneClickGithubUrl,
+														target: "_blank",
+														rel: "noopener noreferrer",
+														className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rocket, { className: "w-3.5 h-3.5" }), "1-Click: Enable JK Manager Workflow"]
+													})]
+												}),
+												mgrApkStatus?.apkDownloadUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "border border-emerald-200 bg-emerald-50/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "space-y-1 min-w-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "flex items-center gap-2 text-xs font-bold text-emerald-900",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "truncate",
+																children: mgrApkStatus.apkName
+															})]
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+															className: "text-[11px] text-slate-600 tabular-nums",
+															children: [
+																"v",
+																mgrApkStatus.versionName || mgrBuildVersion,
+																" · Code ",
+																mgrApkStatus.versionCode || mgrBuildCode,
+																mgrApkStatus.apkSize > 0 ? ` · ${formatBytes(mgrApkStatus.apkSize)}` : ""
+															]
+														})]
+													}), isNativeAndroidApk() ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+														type: "button",
+														onClick: () => {
+															triggerNativeHaptic();
+															const ok = startNativeApkDownload("manager_self", mgrApkStatus.apkDownloadUrl, mgrApkStatus.apkName || `JK-Manager-v${mgrBuildVersion}-b${mgrBuildCode}.apk`, `JK Manager v${mgrApkStatus.versionName || mgrBuildVersion}`);
+															if (!ok && /^https:\/\//i.test(mgrApkStatus.apkDownloadUrl)) window.location.href = mgrApkStatus.apkDownloadUrl;
+															else if (ok) onNotify(`Downloading ${mgrApkStatus.apkName}...`, "success");
+														},
+														className: "inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl whitespace-nowrap shrink-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), "Install JK Manager .APK"]
+													}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+														href: mgrApkStatus.apkDownloadUrl,
+														download: mgrApkStatus.apkName || `JK-Manager-v${mgrBuildVersion}-b${mgrBuildCode}.apk`,
+														rel: "noopener noreferrer",
+														className: "inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl whitespace-nowrap shrink-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), "Download JK Manager .APK"]
+													})]
+												})
+											]
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "p-5 space-y-4",
 											children: [
 												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -9456,6 +9895,15 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 															})]
 														})
 													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+													className: "flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs text-slate-800 cursor-pointer",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														type: "checkbox",
+														checked: autoPublishOnBuild,
+														onChange: (e) => setAutoPublishOnBuild(e.target.checked),
+														className: "rounded border-emerald-400 text-emerald-700"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Auto-Publish Store Update Live" }), " when GitHub APK finishes compiling (syncs Store Release + sends user update notification automatically)"] })]
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-xs tabular-nums",

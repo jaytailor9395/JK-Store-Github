@@ -1034,6 +1034,10 @@
     display: inline-flex;
   }
 
+  .inline-grid {
+    display: inline-grid;
+  }
+
   .aspect-video {
     aspect-ratio: var(--aspect-video);
   }
@@ -6964,6 +6968,10 @@
 
     .sm\:w-\[420px\] {
       width: 420px;
+    }
+
+    .sm\:w-auto {
+      width: auto;
     }
 
     .sm\:max-w-3xl {
