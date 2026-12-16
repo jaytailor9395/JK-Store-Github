@@ -1034,6 +1034,10 @@
     display: inline-flex;
   }
 
+  .inline-grid {
+    display: inline-grid;
+  }
+
   .aspect-video {
     aspect-ratio: var(--aspect-video);
   }
@@ -1692,6 +1696,10 @@
 
   .min-w-\[40px\] {
     min-width: 40px;
+  }
+
+  .min-w-\[42px\] {
+    min-width: 42px;
   }
 
   .min-w-\[44px\] {
@@ -3510,6 +3518,16 @@
     }
   }
 
+  .bg-rose-500\/20 {
+    background-color: #ff235733;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-rose-500\/20 {
+      background-color: color-mix(in oklab, var(--color-rose-500) 20%, transparent);
+    }
+  }
+
   .bg-rose-600 {
     background-color: var(--color-rose-600);
   }
@@ -3674,6 +3692,26 @@
 
   .bg-slate-800 {
     background-color: var(--color-slate-800);
+  }
+
+  .bg-slate-800\/80 {
+    background-color: #1d293dcc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-800\/80 {
+      background-color: color-mix(in oklab, var(--color-slate-800) 80%, transparent);
+    }
+  }
+
+  .bg-slate-800\/90 {
+    background-color: #1d293de6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-800\/90 {
+      background-color: color-mix(in oklab, var(--color-slate-800) 90%, transparent);
+    }
   }
 
   .bg-slate-900 {
@@ -4693,6 +4731,10 @@
     padding-bottom: calc(var(--spacing) * 24);
   }
 
+  .pb-28 {
+    padding-bottom: calc(var(--spacing) * 28);
+  }
+
   .pl-2 {
     padding-left: calc(var(--spacing) * 2);
   }
@@ -4870,6 +4912,16 @@
   .tracking-\[0\.5em\] {
     --tw-tracking: .5em;
     letter-spacing: .5em;
+  }
+
+  .tracking-\[0\.22em\] {
+    --tw-tracking: .22em;
+    letter-spacing: .22em;
+  }
+
+  .tracking-\[0\.45em\] {
+    --tw-tracking: .45em;
+    letter-spacing: .45em;
   }
 
   .tracking-tight {
@@ -6918,6 +6970,10 @@
       width: 420px;
     }
 
+    .sm\:w-auto {
+      width: auto;
+    }
+
     .sm\:max-w-3xl {
       max-width: var(--container-3xl);
     }
@@ -8328,11 +8384,11 @@ html.dark input, html.dark textarea, html.dark select {
   border-color: #334155 !important;
 }
 
-.safe-top {
+.safe-top, .pt-safe {
   padding-top: var(--jk-safe-top, env(safe-area-inset-top, 0px));
 }
 
-.safe-bottom {
+.safe-bottom, .pb-safe {
   padding-bottom: var(--jk-safe-bottom, env(safe-area-inset-bottom, 0px));
 }
 

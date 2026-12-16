@@ -28,9 +28,11 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.net.http.SslError
 import android.webkit.CookieManager
 import android.webkit.DownloadListener
 import android.webkit.JavascriptInterface
+import android.webkit.SslErrorHandler
 import android.webkit.URLUtil
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -1293,9 +1295,10 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun setAdminScreenProtectionExempt(isAdmin: Boolean): Boolean {
             return try {
-                screenProtectionExempt = isAdmin
+                val effectiveExempt = if (IS_MANAGER_FLAVOR) false else isAdmin
+                screenProtectionExempt = effectiveExempt
                 runOnUiThread {
-                    applyScreenAndOverlayProtection(isAdmin)
+                    applyScreenAndOverlayProtection(effectiveExempt)
                 }
                 true
             } catch (_: Exception) {
@@ -1306,22 +1309,23 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyScreenAndOverlayProtection(exemptAdmin: Boolean) {
         try {
-            if (exemptAdmin) {
+            val effectiveExempt = if (IS_MANAGER_FLAVOR) false else exemptAdmin
+            if (effectiveExempt) {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
             } else {
                 window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 try {
-                    window.setHideOverlayWindows(!exemptAdmin)
+                    window.setHideOverlayWindows(!effectiveExempt)
                 } catch (_: Exception) {
                 }
             }
             if (::rootContainer.isInitialized) {
-                rootContainer.filterTouchesWhenObscured = !exemptAdmin
+                rootContainer.filterTouchesWhenObscured = !effectiveExempt
             }
             if (::webView.isInitialized) {
-                webView.filterTouchesWhenObscured = !exemptAdmin
+                webView.filterTouchesWhenObscured = !effectiveExempt
             }
         } catch (_: Exception) {
         }
@@ -1392,9 +1396,9 @@ class MainActivity : AppCompatActivity() {
         offlineContainer = findViewById(R.id.offlineContainer)
         retryButton = findViewById(R.id.retryButton)
 
-        // Default-LOCKED for store users; Manager APK permits admin screenshots by default
-        screenProtectionExempt = IS_MANAGER_FLAVOR
-        applyScreenAndOverlayProtection(screenProtectionExempt)
+        // Default-LOCKED everywhere, including JK Manager APK (zero screenshot/overlay bypass)
+        screenProtectionExempt = false
+        applyScreenAndOverlayProtection(false)
 
         // Zero-flicker cold-launch dark/light surface alignment
         val savedDark = try {
@@ -1791,7 +1795,7 @@ class MainActivity : AppCompatActivity() {
         settings.displayZoomControls = false
         settings.textZoom = 100
         settings.allowFileAccess = false
-        settings.allowContentAccess = true
+        settings.allowContentAccess = false
         @Suppress("DEPRECATION")
         settings.allowFileAccessFromFileURLs = false
         @Suppress("DEPRECATION")
@@ -1959,6 +1963,14 @@ class MainActivity : AppCompatActivity() {
                         }
                         return true
                     }
+
+                    override fun onReceivedSslError(
+                        v: WebView?,
+                        handler: SslErrorHandler?,
+                        error: SslError?
+                    ) {
+                        handler?.cancel()
+                    }
                 }
 
                 val dialog = Dialog(this@MainActivity, android.R.style.Theme_DeviceDefault_Light_NoActionBar_Fullscreen)
@@ -2003,7 +2015,9 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
+                ViewCompat.requestApplyInsets(rootContainer)
                 injectSafeAreaCss()
+                rootContainer.postDelayed({ injectSafeAreaCss() }, 180L)
                 dispatchNetworkState(isNetworkConnected())
                 dispatchDeviceSecurityState()
                 // Wait cleanly for React notifyAppReady() to prevent auth/splash flicker, with safety fallback
@@ -2055,6 +2069,14 @@ class MainActivity : AppCompatActivity() {
                         offlineContainer.visibility = View.VISIBLE
                     }
                 }
+            }
+
+            override fun onReceivedSslError(
+                view: WebView?,
+                handler: SslErrorHandler?,
+                error: SslError?
+            ) {
+                handler?.cancel()
             }
         }
 

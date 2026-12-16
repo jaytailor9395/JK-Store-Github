@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminPanelView-WTf-gCgy.js","assets/user-x-DOoVbWPI.js","assets/FirestoreManagerApp-vuuQaVL_.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminPanelView-C9aD8NUI.js","assets/user-x-p0tdl0vH.js","assets/FirestoreManagerApp-CPu3DYDF.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -122259,8 +122259,8 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // src/App.tsx
-var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-WTf-gCgy.js"), __vite__mapDeps([0,1])));
-var LazyFirestoreManagerApp = (0, import_react.lazy)(() => __vitePreload(() => import("./FirestoreManagerApp-vuuQaVL_.js").then((m) => ({ default: m.FirestoreManagerApp })), __vite__mapDeps([2,1])));
+var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-C9aD8NUI.js"), __vite__mapDeps([0,1])));
+var LazyFirestoreManagerApp = (0, import_react.lazy)(() => __vitePreload(() => import("./FirestoreManagerApp-CPu3DYDF.js").then((m) => ({ default: m.FirestoreManagerApp })), __vite__mapDeps([2,1])));
 var INSTALLED_APPS_KEY = "jk_store_installed_apps_v1";
 var STORE_CLIENT_VER_KEY = "jk_store_client_version_v1";
 var ADMIN_SESSION_MODE_KEY = "jk_store_session_mode_v1";
@@ -122607,8 +122607,8 @@ function AppShell() {
 	const isActiveAdminMode = isVerifiedAdmin && sessionMode === "admin";
 	const isAuthenticated = Boolean(user);
 	(0, import_react.useEffect)(() => {
-		setNativeAdminScreenProtectionExempt(isActiveAdminMode || standaloneManagerMode && (isVerifiedAdmin || launchedFromManagerApk));
-		if (isActiveAdminMode || standaloneManagerMode) {
+		setNativeAdminScreenProtectionExempt(isActiveAdminMode && !standaloneManagerMode && !launchedFromManagerApk);
+		if (isActiveAdminMode && !standaloneManagerMode && !launchedFromManagerApk) {
 			setPrivacyCurtainActive(false);
 			return;
 		}
@@ -122733,6 +122733,67 @@ function AppShell() {
 			bannerTimerRef.current = null;
 		}, 6500);
 	}, [fireBrowserNotification]);
+	const [managerTotpChallenges, setManagerTotpChallenges] = (0, import_react.useState)([]);
+	const [managerTotpOffsetMs, setManagerTotpOffsetMs] = (0, import_react.useState)(0);
+	const seenManagerTotpIdsRef = (0, import_react.useRef)(/* @__PURE__ */ new Set());
+	(0, import_react.useEffect)(() => {
+		if (!user || !isVerifiedAdmin || standaloneManagerMode || launchedFromManagerApk) {
+			setManagerTotpChallenges([]);
+			return;
+		}
+		let cancelled = false;
+		let timerId = null;
+		let hasLiveChallenge = false;
+		const pollActiveTotp = async () => {
+			try {
+				const idToken = await user.getIdToken();
+				const resp = await fetch(resolveApiUrl("/api/admin/manager-totp/active"), { headers: { Authorization: `Bearer ${idToken}` } });
+				if (!resp.ok || cancelled) return;
+				const payload = await resp.json().catch(() => ({}));
+				if (cancelled) return;
+				const offset = typeof payload.serverNow === "number" ? Date.now() - payload.serverNow : 0;
+				const list = Array.isArray(payload.activeChallenges) ? payload.activeChallenges : [];
+				hasLiveChallenge = list.length > 0;
+				setManagerTotpOffsetMs(offset);
+				setManagerTotpChallenges(list);
+				for (const ch of list) {
+					if (!ch.challengeId || seenManagerTotpIdsRef.current.has(ch.challengeId)) continue;
+					seenManagerTotpIdsRef.current.add(ch.challengeId);
+					if (seenManagerTotpIdsRef.current.size > 100) {
+						seenManagerTotpIdsRef.current.clear();
+						seenManagerTotpIdsRef.current.add(ch.challengeId);
+					}
+					showTopHeadsUpAlert({
+						id: `mgr-totp-${ch.challengeId}`,
+						title: `JK Manager Code: ${ch.code}`,
+						body: `30s login TOTP for ${ch.email} (${ch.deviceHint || "Manager"})`,
+						kind: "announcement",
+						targetAppId: "",
+						actionUrl: "",
+						active: true,
+						createdBy: "system",
+						createdAtMs: Date.now()
+					}, true, true);
+				}
+			} catch {}
+		};
+		pollActiveTotp();
+		const intervalMs = isActiveAdminMode ? 2500 : 5e3;
+		timerId = window.setInterval(() => {
+			if (!document.hidden || hasLiveChallenge) pollActiveTotp();
+		}, intervalMs);
+		return () => {
+			cancelled = true;
+			if (timerId !== null) window.clearInterval(timerId);
+		};
+	}, [
+		user,
+		isVerifiedAdmin,
+		isActiveAdminMode,
+		standaloneManagerMode,
+		launchedFromManagerApk,
+		showTopHeadsUpAlert
+	]);
 	const forceSignOutDisabledAccount = (0, import_react.useCallback)(async () => {
 		clearLocalSessionVault();
 		activeSessionIdRef.current = null;
@@ -124883,6 +124944,8 @@ function AppShell() {
 				storeReleases,
 				notifications,
 				storeConfig: effectiveStoreConfig,
+				managerTotpChallenges,
+				managerTotpServerOffsetMs: managerTotpOffsetMs,
 				onExitAdminMode: () => handleSelectSessionMode("normal"),
 				onOpenFirestoreManager: () => {
 					setShowModeChooser(false);
@@ -125845,4 +125908,4 @@ function App() {
 }
 // src/main.tsx
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));
-export { toggleStoreReleasePublished as $, Copy as $n, updateDoc as $t, createPushNotification as A, RefreshCw as An, formatTimestamp as At, isPrivateAiStudioDevUrl as B, LogOut as Bn, signInWithEmail as Bt, sendAdminGuestTicketReply as C, ShieldAlert as Cn, subscribeToSecurityAlerts as Ct, computeMaintenanceMetrics as D, RotateCcw as Dn, formatDateTimeIST as Dt, MaintenanceView as E, Search as En, formatBytes as Et, deleteUserReview as F, OctagonAlert as Fn, parseApkIdentity as Ft, saveStoreConfig as G, Headphones as Gn, getCountFromServer as Gt, pushAppVersionUpdate as H, LoaderCircle as Hn, startNativeApkDownload as Ht, fetchAppReviews as I, MessageSquare as In, db as It, subscribeToAllUsers as J, Flame as Jn, limit as Jt, setAdminServerUrl as K, Globe as Kn, getDoc as Kt, fetchGitHubReleases as L, MessageSquarePlus as Ln, isNativeAndroidApk as Lt, deleteAppListing as M, Play as Mn, isAdminEmail as Mt, deletePushNotification as N, Pencil as Nn, isNotificationExpired24h as Nt, browseGitHubRepo as O, Rocket as On, formatDownloads as Ot, deleteStoreRelease as P, Package as Pn, normalizeGitHubUrl as Pt, toggleReviewVisibility as Q, Crown as Qn, startAfter as Qt, fetchGitHubServerStatus as R, Megaphone as Rn, resetPasswordByEmail as Rt, pingAdminPresence as S, ShieldCheck as Sn, subscribeToAllDeviceSessions as St, usePreferences as T, Send as Tn, APP_CATEGORIES as Tt, repushNotification as U, Layers$1 as Un, triggerNativeHaptic as Ut, parseApiJson as V, Lock as Vn, signInWithGoogle as Vt, resolveApiUrl as W, KeyRound as Wn, deleteDoc as Wt, syncReleaseDocsToGitHub as X, Download as Xn, query as Xt, syncGitHubReadme as Y, ExternalLink as Yn, orderBy as Yt, toggleNotificationActive as Z, Database as Zn, setDoc as Zt, LanguageSwitcher3D as _, Store as _n, __toESM as _r, banUserEverywhere as _t, sendSupportMessage as a, deleteField as an, ChevronRight as ar, adminPostPro as at, deleteAdminGuestTicket as b, Smartphone as bn, revokeDeviceSession as bt, adminUpdateCommunityRequest as c, Wrench as cn, CheckCheck as cr, addUpcomingDrop as ct, fetchCommunityRequests as d, UserCheck as dn, ArrowLeft as dr, removeUpcomingDrop as dt, where as en, Clock as er, updateAppListing as et, DEFAULT_COMPLIANCE_POLICY as f, Upload as fn, Activity as fr, setAdminReviewReply as ft, saveAdminCompliancePolicy as g, ThumbsUp as gn, require_react as gr, useStoreExtras as gt, fetchAdminComplianceDashboard as h, Ticket as hn, require_react_dom as hr, upsertCuratedCollection as ht, adminUpdateSupportTicket as i, collection as in, ChevronUp as ir, uploadFileToGitHub as it, createStoreRelease as j, Plus as jn, getAverageRating as jt, createAppListing as k, Reply as kn, formatNotificationRemaining24h as kt, checkMirrorUrlsHealth as l, Vote as ln, Bot as lr, deleteCuratedCollection as lt, adminReopenComplianceAccount as m, Trash2 as mn, require_jsx_runtime as mr, updateScheduledBroadcastStatus as mt, REAL_CATEGORY_APPS as n, Timestamp as nn, CirclePause as nr, updateStoreRelease as nt, subscribeToAllTickets as o, serverTimestamp as on, ChevronDown as or, fetchAdminProOverview as ot, adminIssueComplianceWarning as p, TriangleAlert as pn, createLucideIcon as pr, updateAppControl as pt, setUserDisabledStatus as q, FolderOpen as qn, getDocs as qt, adminDeleteSupportTicket as r, Ye as rn, CircleCheck as rr, uploadBinaryToGitHubRelease as rt, subscribeToTicketMessages as s, X$1 as sn, Check as sr, addScheduledBroadcast as st, JkAiCopilot as t, writeBatch as tn, CircleX as tr, updatePushNotification as tt, dispatchBackgroundPushFeed as u, Users as un, Bell as ur, deleteScheduledBroadcast as ut, ThemeToggle3D as v, Star as vn, resolveSecurityAlert as vt, updateAdminGuestTicket as w, Share2 as wn, unbanUserAccount as wt, fetchAdminGuestTickets as x, Shield as xn, subscribeToAllActivityLogs as xt, AppIcon as y, Sparkles as yn, revokeAllUserSessions as yt, getAdminServerUrl as z, Mail as zn, shareNativeText as zt };
+export { toggleStoreReleasePublished as $, Crown as $n, updateDoc as $t, createPushNotification as A, Reply as An, formatTimestamp as At, isPrivateAiStudioDevUrl as B, Mail as Bn, signInWithEmail as Bt, sendAdminGuestTicketReply as C, ShieldCheck as Cn, subscribeToSecurityAlerts as Ct, computeMaintenanceMetrics as D, Search as Dn, formatDateTimeIST as Dt, MaintenanceView as E, Send as En, formatBytes as Et, deleteUserReview as F, Package as Fn, parseApkIdentity as Ft, saveStoreConfig as G, KeyRound as Gn, getCountFromServer as Gt, pushAppVersionUpdate as H, Lock as Hn, startNativeApkDownload as Ht, fetchAppReviews as I, OctagonAlert as In, db as It, subscribeToAllUsers as J, FolderOpen as Jn, limit as Jt, setAdminServerUrl as K, Headphones as Kn, getDoc as Kt, fetchGitHubReleases as L, MessageSquare as Ln, isNativeAndroidApk as Lt, deleteAppListing as M, Plus as Mn, isAdminEmail as Mt, deletePushNotification as N, Play as Nn, isNotificationExpired24h as Nt, browseGitHubRepo as O, RotateCcw as On, formatDownloads as Ot, deleteStoreRelease as P, Pencil as Pn, normalizeGitHubUrl as Pt, toggleReviewVisibility as Q, Database as Qn, startAfter as Qt, fetchGitHubServerStatus as R, MessageSquarePlus as Rn, resetPasswordByEmail as Rt, pingAdminPresence as S, Shield as Sn, subscribeToAllDeviceSessions as St, usePreferences as T, Share2 as Tn, APP_CATEGORIES as Tt, repushNotification as U, LoaderCircle as Un, triggerNativeHaptic as Ut, parseApiJson as V, LogOut as Vn, signInWithGoogle as Vt, resolveApiUrl as W, Layers$1 as Wn, deleteDoc as Wt, syncReleaseDocsToGitHub as X, ExternalLink as Xn, query as Xt, syncGitHubReadme as Y, Flame as Yn, orderBy as Yt, toggleNotificationActive as Z, Download as Zn, setDoc as Zt, LanguageSwitcher3D as _, ThumbsUp as _n, require_react_dom as _r, banUserEverywhere as _t, sendSupportMessage as a, deleteField as an, ChevronUp as ar, adminPostPro as at, deleteAdminGuestTicket as b, Sparkles as bn, revokeDeviceSession as bt, adminUpdateCommunityRequest as c, Wrench as cn, Check as cr, addUpcomingDrop as ct, fetchCommunityRequests as d, UserCheck as dn, Bell as dr, removeUpcomingDrop as dt, where as en, Copy as er, updateAppListing as et, DEFAULT_COMPLIANCE_POLICY as f, Upload as fn, BellRing as fr, setAdminReviewReply as ft, saveAdminCompliancePolicy as g, Ticket as gn, require_jsx_runtime as gr, useStoreExtras as gt, fetchAdminComplianceDashboard as h, Timer as hn, createLucideIcon as hr, upsertCuratedCollection as ht, adminUpdateSupportTicket as i, collection as in, CircleCheck as ir, uploadFileToGitHub as it, createStoreRelease as j, RefreshCw as jn, getAverageRating as jt, createAppListing as k, Rocket as kn, formatNotificationRemaining24h as kt, checkMirrorUrlsHealth as l, Vote as ln, CheckCheck as lr, deleteCuratedCollection as lt, adminReopenComplianceAccount as m, Trash2 as mn, Activity as mr, updateScheduledBroadcastStatus as mt, REAL_CATEGORY_APPS as n, Timestamp as nn, CircleX as nr, updateStoreRelease as nt, subscribeToAllTickets as o, serverTimestamp as on, ChevronRight as or, fetchAdminProOverview as ot, adminIssueComplianceWarning as p, TriangleAlert as pn, ArrowLeft as pr, updateAppControl as pt, setUserDisabledStatus as q, Globe as qn, getDocs as qt, adminDeleteSupportTicket as r, Ye as rn, CirclePause as rr, uploadBinaryToGitHubRelease as rt, subscribeToTicketMessages as s, X$1 as sn, ChevronDown as sr, addScheduledBroadcast as st, JkAiCopilot as t, writeBatch as tn, Clock as tr, updatePushNotification as tt, dispatchBackgroundPushFeed as u, Users as un, Bot as ur, deleteScheduledBroadcast as ut, ThemeToggle3D as v, Store as vn, require_react as vr, resolveSecurityAlert as vt, updateAdminGuestTicket as w, ShieldAlert as wn, unbanUserAccount as wt, fetchAdminGuestTickets as x, Smartphone as xn, subscribeToAllActivityLogs as xt, AppIcon as y, Star as yn, __toESM as yr, revokeAllUserSessions as yt, getAdminServerUrl as z, Megaphone as zn, shareNativeText as zt };
