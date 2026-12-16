@@ -97,8 +97,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val LOCAL_APP_HOST = "appassets.androidplatform.net"
-        private const val LOCAL_APP_URL = "https://appassets.androidplatform.net/index.html"
-        private const val IS_MANAGER_FLAVOR = false
+        private const val LOCAL_APP_URL = "https://appassets.androidplatform.net/index.html?app=manager"
+        private const val IS_MANAGER_FLAVOR = true
         private const val EXPECTED_SIGNING_SHA1 = "7578393fef03a61e20e3f11011b7367cdbb27c85"
         const val CHANNEL_ALERTS = "jk_store_alerts"
         const val CHANNEL_UPDATES = "jk_store_updates"

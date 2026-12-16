@@ -1,4 +1,1 @@
-### JK Store v3.0.5 (Build 305)
-- Google Play Protect Clean-Build compliance: transparent non-obfuscated DEX, minimal permissions, WebView Safe Browsing, zero shell/root exec, and V1/V2/V3 apksigner verification.
-- OS-compliant FCM + WorkManager background push notifications & live update alerts.
-- Permanently signed Android APK supporting seamless in-place updates.
+JK Manager v1.0.1 (Build 101) · Data Center UI, 30s Admin TOTP 2FA & Hardened WebView
