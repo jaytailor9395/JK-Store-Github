@@ -1,3 +1,4 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminPanelView-WTf-gCgy.js","assets/user-x-DOoVbWPI.js","assets/FirestoreManagerApp-vuuQaVL_.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -43565,6 +43566,13 @@ var RE2JS = class RE2JS {
 * limitations under the License.
 */
 /**
+* Concrete implementation of the Aggregate type.
+*/ var Ve = class {
+	constructor(e, t, n) {
+		this.alias = e, this.aggregateType = t, this.fieldPath = n;
+	}
+};
+/**
 * @license
 * Copyright 2017 Google LLC
 *
@@ -47516,6 +47524,15 @@ function __PRIVATE_isDocumentQuery$1(e) {
 	const t = __PRIVATE_debugCast(e);
 	return t.Be || (t.Be = __PRIVATE__queryToTarget(t, ge(e))), t.Be;
 }
+/**
+* Converts this `Query` instance to its corresponding `Target` representation,
+* for use within an aggregate query. Unlike targets for non-aggregate queries,
+* aggregate query targets do not contain normalized order-bys, they only
+* contain explicit order-bys.
+*/ function __PRIVATE_queryToAggregateTarget(e) {
+	const t = __PRIVATE_debugCast(e);
+	return t.Le || (t.Le = __PRIVATE__queryToTarget(t, e.explicitOrderBy)), t.Le;
+}
 function __PRIVATE__queryToTarget(e, t) {
 	if ("F" === e.limitType) return __PRIVATE_newTarget(e.path, e.collectionGroup, t, e.filters, e.limit, e.startAt, e.endAt);
 	{
@@ -47537,6 +47554,9 @@ function de(e, t) {
 }
 function le(e, t, n) {
 	return new __PRIVATE_QueryImpl(e.path, e.collectionGroup, e.explicitOrderBy.slice(), e.filters.slice(), t, n, e.startAt, e.endAt);
+}
+function he(e, t) {
+	return new __PRIVATE_QueryImpl(e.path, e.collectionGroup, e.explicitOrderBy.slice(), e.filters.slice(), e.limit, e.limitType, t, e.endAt);
 }
 function __PRIVATE_queryEquals(e, t) {
 	return __PRIVATE_targetEquals(__PRIVATE_queryToTarget(e), __PRIVATE_queryToTarget(t)) && e.limitType === t.limitType;
@@ -48642,6 +48662,33 @@ function __PRIVATE_toQueryTarget(e, t) {
 	}(t.endAt)), {
 		$t: n,
 		parent: i
+	};
+}
+function __PRIVATE_toRunAggregationQueryRequest(e, t, n, r) {
+	const { $t: i, parent: s } = __PRIVATE_toQueryTarget(e, t), _ = {}, o = [];
+	let a = 0;
+	return n.forEach((e) => {
+		const t = r ? e.alias : "aggregate_" + a++;
+		_[t] = e.alias, "count" === e.aggregateType ? o.push({
+			alias: t,
+			count: {}
+		}) : "avg" === e.aggregateType ? o.push({
+			alias: t,
+			avg: { field: __PRIVATE_toFieldPathReference(e.fieldPath) }
+		}) : "sum" === e.aggregateType && o.push({
+			alias: t,
+			sum: { field: __PRIVATE_toFieldPathReference(e.fieldPath) }
+		});
+	}), {
+		request: {
+			structuredAggregationQuery: {
+				aggregations: o,
+				structuredQuery: i.structuredQuery
+			},
+			parent: i.parent
+		},
+		Ut: _,
+		parent: s
 	};
 }
 function __PRIVATE_convertQueryTargetToQuery(e) {
@@ -51686,6 +51733,12 @@ function __PRIVATE_isFirestoreValue(e) {
 	}(e.functionValue)) || "pipelineValue" in e && (null === e.pipelineValue || function __PRIVATE_isIPipeline(e) {
 		return "object" == typeof e && null !== e && !(!("stages" in e) || null !== e.stages && !Array.isArray(e.stages));
 	}(e.pipelineValue)));
+}
+/**
+* Returns a sentinel for use with {@link @firebase/firestore/lite#(updateDoc:1)} or
+* {@link @firebase/firestore/lite#(setDoc:1)} with `{merge: true}` to mark a field for deletion.
+*/ function deleteField() {
+	return new __PRIVATE_DeleteFieldValueImpl("deleteField");
 }
 /**
 * Returns a sentinel used with {@link @firebase/firestore/lite#(setDoc:1)} or {@link @firebase/firestore/lite#(updateDoc:1)} to
@@ -60059,6 +60112,9 @@ async function __PRIVATE_ensureOnlineComponents(e) {
 function __PRIVATE_getSyncEngine(e) {
 	return __PRIVATE_ensureOnlineComponents(e).then((e) => e.syncEngine);
 }
+function __PRIVATE_getDatastore(e) {
+	return __PRIVATE_ensureOnlineComponents(e).then((e) => e.datastore);
+}
 async function __PRIVATE_getEventManager(e) {
 	const t = await __PRIVATE_ensureOnlineComponents(e), n = t.eventManager;
 	return n.onListen = __PRIVATE_syncEngineListen.bind(null, t.syncEngine), n.onUnlisten = __PRIVATE_syncEngineUnlisten.bind(null, t.syncEngine), n.onFirstRemoteStoreListen = __PRIVATE_triggerRemoteStoreListen.bind(null, t.syncEngine), n.onLastRemoteStoreUnlisten = __PRIVATE_triggerRemoteStoreUnlisten.bind(null, t.syncEngine), n;
@@ -60104,6 +60160,24 @@ function Ke(e, t, n = {}) {
 		});
 		return __PRIVATE_eventManagerListen(e, _);
 	}(await __PRIVATE_getEventManager(e), e.asyncQueue, t, n, r)), r.promise;
+}
+function Re(e, t, n) {
+	const r = new __PRIVATE_Deferred();
+	return e.asyncQueue.enqueueAndForget(async () => {
+		try {
+			const i = await __PRIVATE_getDatastore(e);
+			r.resolve(async function __PRIVATE_invokeRunAggregationQueryRpc(e, t, n) {
+				const r = __PRIVATE_debugCast(e), { request: i, Ut: s, parent: _ } = __PRIVATE_toRunAggregationQueryRequest(r.serializer, __PRIVATE_queryToAggregateTarget(t), n);
+				r.connection.hn || delete i.parent;
+				const o = (await r.fn("RunAggregationQuery", r.serializer.databaseId, _, i, 1)).filter((e) => !!e.result);
+				__PRIVATE_hardAssert(1 === o.length, 64727);
+				const a = o[0].result?.aggregateFields;
+				return Object.keys(a).reduce((e, t) => (e[s[t]] = a[t], e), {});
+			}(i, t, n));
+		} catch (e) {
+			r.reject(e);
+		}
+	}), r.promise;
 }
 function He(e, t) {
 	const n = new __PRIVATE_Deferred();
@@ -60951,6 +61025,51 @@ function __PRIVATE_resultChangeType(e) {
 * limitations under the License.
 */
 /**
+* Represents an aggregation that can be performed by Firestore.
+*/
+var AggregateField = class {
+	/**
+	* Create a new AggregateField<T>
+	* @param aggregateType - Specifies the type of aggregation operation to perform.
+	* @param _internalFieldPath - Optionally specifies the field that is aggregated.
+	* @internal
+	*/
+	constructor(e = "count", t) {
+		this._internalFieldPath = t, this.type = "AggregateField", this.aggregateType = e;
+	}
+};
+/**
+* The results of executing an aggregation query.
+*/ var AggregateQuerySnapshot = class {
+	/** @hideconstructor */
+	constructor(e, t, n) {
+		this._userDataWriter = t, this._data = n, this.type = "AggregateQuerySnapshot", this.query = e;
+	}
+	/**
+	* Returns the results of the aggregations performed over the underlying
+	* query.
+	*
+	* The keys of the returned object will be the same as those of the
+	* `AggregateSpec` object specified to the aggregation method, and the values
+	* will be the corresponding aggregation result.
+	*
+	* @returns The results of the aggregations performed over the underlying
+	* query.
+	*/ data() {
+		return this._userDataWriter.convertObjectMap(this._data);
+	}
+	/**
+	* @internal
+	* @private
+	*
+	* Retrieves all fields in the snapshot as a proto value.
+	*
+	* @returns An `Object` containing all fields in the snapshot.
+	*/ _fieldsProto() {
+		return new ae({ mapValue: { fields: this._data } }).clone().value.mapValue.fields;
+	}
+};
+/**
 * @license
 * Copyright 2020 Google LLC
 *
@@ -61166,6 +61285,70 @@ function query(e, t, ...n) {
 */ function limit(e) {
 	return _e("limit", e), QueryLimitConstraint._create("limit", e, "F");
 }
+/**
+* A `QueryStartAtConstraint` is used to exclude documents from the start of a
+* result set returned by a Firestore query.
+* `QueryStartAtConstraint`s are created by invoking {@link (startAt:1)} or
+* {@link (startAfter:1)} and can then be passed to {@link (query:1)} to create a
+* new query instance that also contains this `QueryStartAtConstraint`.
+*/ var QueryStartAtConstraint = class QueryStartAtConstraint extends QueryConstraint {
+	/**
+	* @internal
+	*/
+	constructor(e, t, n) {
+		super(), this.type = e, this._docOrFields = t, this._inclusive = n;
+	}
+	static _create(e, t, n) {
+		return new QueryStartAtConstraint(e, t, n);
+	}
+	_apply(e) {
+		const t = __PRIVATE_newQueryBoundFromDocOrFields(e, this.type, this._docOrFields, this._inclusive);
+		return new ie(e.firestore, e.converter, he(e._query, t));
+	}
+};
+function startAfter(...e) {
+	return QueryStartAtConstraint._create("startAfter", e, false);
+}
+/** Helper function to create a bound from a document or fields */ function __PRIVATE_newQueryBoundFromDocOrFields(e, t, n, r) {
+	if (n[0] = getModularInstance(n[0]), n[0] instanceof fe) return function __PRIVATE_newQueryBoundFromDocument(e, t, n, r, s) {
+		if (!r) throw new J(K.NOT_FOUND, `Can't use a DocumentSnapshot that doesn't exist for ${n}().`);
+		const a = [];
+		for (const n of ge(e)) if (n.field.isKeyField()) a.push(we(t, r.key));
+		else {
+			const e = r.data.field(n.field);
+			if (Ie(e)) throw new J(K.INVALID_ARGUMENT, "Invalid query. You are trying to start or end a query using a document for which the field \"" + n.field + "\" is an uncommitted server timestamp. (Since the value of this field is unknown, you cannot start/end a query with it.)");
+			if (null === e) {
+				const e = n.field.canonicalString();
+				throw new J(K.INVALID_ARGUMENT, `Invalid query. You are trying to start or end a query using a document for which the field '${e}' (used as the orderBy) does not exist.`);
+			}
+			a.push(e);
+		}
+		return new Ae(a, s);
+	}(e._query, e.firestore._databaseId, t, n[0]._document, r);
+	{
+		const s = da(e.firestore);
+		return function __PRIVATE_newQueryBoundFromFields(e, t, n, r, s, a) {
+			const o = e.explicitOrderBy;
+			if (s.length > o.length) throw new J(K.INVALID_ARGUMENT, `Too many arguments provided to ${r}(). The number of arguments must be less than or equal to the number of orderBy() clauses`);
+			const i = [];
+			for (let a = 0; a < s.length; a++) {
+				const c = s[a];
+				if (o[a].field.isKeyField()) {
+					if ("string" != typeof c) throw new J(K.INVALID_ARGUMENT, `Invalid query. Expected a string for document ID in ${r}(), but got a ${typeof c}`);
+					if (!Te(e) && -1 !== c.indexOf("/")) throw new J(K.INVALID_ARGUMENT, `Invalid query. When querying a collection and ordering by documentId(), the value passed to ${r}() must be a plain document ID, but '${c}' contains a slash.`);
+					const n = e.path.child(be.fromString(c));
+					if (!Ee.isDocumentKey(n)) throw new J(K.INVALID_ARGUMENT, `Invalid query. When querying a collection group and ordering by documentId(), the value passed to ${r}() must result in a valid document path, but '${n}' is not because it contains an odd number of segments.`);
+					const s = new Ee(n);
+					i.push(we(t, s));
+				} else {
+					const e = me(n, r, c);
+					i.push(e);
+				}
+			}
+			return new Ae(i, a);
+		}(e._query, e.firestore._databaseId, s, t, n, r);
+	}
+}
 function __PRIVATE_parseDocumentIdValue(e, t, n) {
 	if ("string" == typeof (n = getModularInstance(n))) {
 		if ("" === n) throw new J(K.INVALID_ARGUMENT, "Invalid query. When querying with documentId(), you must provide a valid document ID, but it was an empty string.");
@@ -61202,6 +61385,12 @@ function __PRIVATE_validateNewFieldFilter(e, t) {
 		}
 	}(t.op));
 	if (null !== n) throw n === t.op ? new J(K.INVALID_ARGUMENT, `Invalid query. You cannot use more than one '${t.op.toString()}' filter.`) : new J(K.INVALID_ARGUMENT, `Invalid query. You cannot use '${t.op.toString()}' filters with '${n.toString()}' filters.`);
+}
+/**
+* Create an AggregateField object that can be used to compute the count of
+* documents in the result set of a query.
+*/ function count() {
+	return new AggregateField("count");
 }
 /**
 * @license
@@ -61250,22 +61439,63 @@ function __PRIVATE_validateNewFieldFilter(e, t) {
 	* limitations under the License.
 	*/
 }
+function getCountFromServer(e) {
+	return getAggregateFromServer(e, { count: count() });
+}
 /**
-* @license
-* Copyright 2023 Google LLC
+* Calculates the specified aggregations over the documents in the result
+* set of the given query without actually downloading the documents.
 *
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
+* Using this function to perform aggregations is efficient because only the
+* final aggregation values, not the documents' data, are downloaded. This
+* function can perform aggregations of the documents in cases where the result
+* set is prohibitively large to download entirely (thousands of documents).
 *
-*   http://www.apache.org/licenses/LICENSE-2.0
+* The result received from the server is presented, unaltered, without
+* considering any local state. That is, documents in the local cache are not
+* taken into consideration, neither are local modifications not yet
+* synchronized with the server. Previously-downloaded results, if any, are not
+* used. Every invocation of this function necessarily involves a round trip to
+* the server.
 *
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+* @param query - The query whose result set is aggregated over.
+* @param aggregateSpec - An `AggregateSpec` object that specifies the aggregates
+* to perform over the result set. The AggregateSpec specifies aliases for each
+* aggregate, which can be used to retrieve the aggregate result.
+* @example
+* ```typescript
+* const aggregateSnapshot = await getAggregateFromServer(query, {
+*   countOfDocs: count(),
+*   totalHours: sum('hours'),
+*   averageScore: average('score')
+* });
+*
+* const countOfDocs: number = aggregateSnapshot.data().countOfDocs;
+* const totalHours: number = aggregateSnapshot.data().totalHours;
+* const averageScore: number | null = aggregateSnapshot.data().averageScore;
+* ```
+*/ function getAggregateFromServer(e, t) {
+	const n = ua(e.firestore, fa), r = ha(n), s = ve(t, (e, t) => new Ve(t, e.aggregateType, e._internalFieldPath));
+	return Re(r, e._query, s).then((t) => function __PRIVATE_convertToAggregateQuerySnapshot(e, t, n) {
+		return new AggregateQuerySnapshot(t, new pa(e), n);
+	}(n, e, t));
+	/**
+	* @license
+	* Copyright 2023 Google LLC
+	*
+	* Licensed under the Apache License, Version 2.0 (the "License");
+	* you may not use this file except in compliance with the License.
+	* You may obtain a copy of the License at
+	*
+	*   http://www.apache.org/licenses/LICENSE-2.0
+	*
+	* Unless required by applicable law or agreed to in writing, software
+	* distributed under the License is distributed on an "AS IS" BASIS,
+	* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+	* See the License for the specific language governing permissions and
+	* limitations under the License.
+	*/
+}
 /**
 * @license
 * Copyright 2022 Google LLC
@@ -122029,7 +122259,8 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // src/App.tsx
-var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-DBOGM6n4.js"), []));
+var LazyAdminPanelView = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminPanelView-WTf-gCgy.js"), __vite__mapDeps([0,1])));
+var LazyFirestoreManagerApp = (0, import_react.lazy)(() => __vitePreload(() => import("./FirestoreManagerApp-vuuQaVL_.js").then((m) => ({ default: m.FirestoreManagerApp })), __vite__mapDeps([2,1])));
 var INSTALLED_APPS_KEY = "jk_store_installed_apps_v1";
 var STORE_CLIENT_VER_KEY = "jk_store_client_version_v1";
 var ADMIN_SESSION_MODE_KEY = "jk_store_session_mode_v1";
@@ -122152,6 +122383,23 @@ function AppShell() {
 	const [user, setUser] = (0, import_react.useState)(() => auth.currentUser);
 	const [userProfile, setUserProfile] = (0, import_react.useState)(null);
 	const [isVerifiedAdmin, setIsVerifiedAdmin] = (0, import_react.useState)(false);
+	const [launchedFromManagerApk] = (0, import_react.useState)(() => {
+		if (typeof window === "undefined") return false;
+		try {
+			return new URLSearchParams(window.location.search).get("app") === "manager";
+		} catch {
+			return false;
+		}
+	});
+	const [standaloneManagerMode, setStandaloneManagerMode] = (0, import_react.useState)(() => {
+		if (typeof window === "undefined") return false;
+		try {
+			return new URLSearchParams(window.location.search).get("app") === "manager";
+		} catch {
+			return false;
+		}
+	});
+	const [managerInitialTab, setManagerInitialTab] = (0, import_react.useState)(void 0);
 	const [sessionMode, setSessionMode] = (0, import_react.useState)("normal");
 	const [showModeChooser, setShowModeChooser] = (0, import_react.useState)(false);
 	const [activeSessionId, setActiveSessionId] = (0, import_react.useState)(null);
@@ -122359,8 +122607,8 @@ function AppShell() {
 	const isActiveAdminMode = isVerifiedAdmin && sessionMode === "admin";
 	const isAuthenticated = Boolean(user);
 	(0, import_react.useEffect)(() => {
-		setNativeAdminScreenProtectionExempt(isActiveAdminMode);
-		if (isActiveAdminMode) {
+		setNativeAdminScreenProtectionExempt(isActiveAdminMode || standaloneManagerMode && (isVerifiedAdmin || launchedFromManagerApk));
+		if (isActiveAdminMode || standaloneManagerMode) {
 			setPrivacyCurtainActive(false);
 			return;
 		}
@@ -122387,7 +122635,13 @@ function AppShell() {
 			document.removeEventListener("visibilitychange", handleVisibility);
 			setPrivacyCurtainActive(false);
 		};
-	}, [isActiveAdminMode, setToast]);
+	}, [
+		isActiveAdminMode,
+		standaloneManagerMode,
+		isVerifiedAdmin,
+		launchedFromManagerApk,
+		setToast
+	]);
 	(0, import_react.useEffect)(() => {
 		if (!isActiveAdminMode) return;
 		pingAdminPresence(true).catch(() => {});
@@ -123032,7 +123286,7 @@ function AppShell() {
 				};
 				setActiveDownload((prev) => ({
 					key,
-					title: prev?.key === key ? prev.title : "App Update",
+					title: prev?.key === key ? prev.title : key === "manager_self" ? "JK Manager APK" : "App Update",
 					version: prev?.key === key ? prev.version : "",
 					status: ev.status === "installing" ? "installing" : "downloading",
 					progress: Math.max(0, Math.min(100, Number(ev.progress) || 0)),
@@ -123045,7 +123299,11 @@ function AppShell() {
 				setDownloadEtaSec(0);
 				setActiveDownload((prev) => prev?.key === key ? null : prev);
 				if (Number(ev.totalBytes) > 0) recordRealDownloadBytes(Number(ev.totalBytes));
-				if (key === "store_self") {
+				if (key === "manager_self") setToast({
+					message: "JK Manager APK is ready! Confirm Android installer to finish updating.",
+					tone: "success"
+				});
+				else if (key === "store_self") {
 					setPushUpdateModalRelease(null);
 					const nativeSelf = getNativeSelfAppVersion();
 					if (nativeSelf) {
@@ -123174,6 +123432,31 @@ function AppShell() {
 				if (isAuthenticated) setNotifOpen(true);
 				return;
 			}
+			if (target === "manager_collections") {
+				setManagerInitialTab("collections");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_docs") {
+				setManagerInitialTab("docs");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_controls") {
+				setManagerInitialTab("controls");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_rules") {
+				setManagerInitialTab("rules");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
+			if (target === "manager_apk") {
+				setManagerInitialTab("apk");
+				if (isVerifiedAdmin || launchedFromManagerApk) setStandaloneManagerMode(true);
+				return;
+			}
 			if (target.startsWith("app:")) {
 				const appId = target.slice(4).trim();
 				const found = publishedApps.find((a) => a.id === appId);
@@ -123192,11 +123475,22 @@ function AppShell() {
 	}, [
 		nativeApp,
 		isAuthenticated,
+		isVerifiedAdmin,
+		launchedFromManagerApk,
 		publishedApps
 	]);
 	(0, import_react.useEffect)(() => {
 		window.__jkHandleHardwareBack = () => {
-			if (deviceSecurity.blocked || !onboardingDone) return false;
+			if (deviceSecurity.blocked) return false;
+			if (standaloneManagerMode) {
+				if (toast) {
+					setToast(null);
+					return true;
+				}
+				if (subBackHandlerRef.current && subBackHandlerRef.current()) return true;
+				return false;
+			}
+			if (!onboardingDone) return false;
 			if (quickRunnerOpen) {
 				setQuickRunnerOpen(false);
 				return true;
@@ -123282,6 +123576,7 @@ function AppShell() {
 				return;
 			}
 			if (subBackHandlerRef.current && subBackHandlerRef.current()) return;
+			if (standaloneManagerMode) return;
 			if (route === "detail") {
 				setRoute(lastBrowseTab);
 				return;
@@ -123303,6 +123598,7 @@ function AppShell() {
 		};
 	}, [
 		deviceSecurity.blocked,
+		standaloneManagerMode,
 		onboardingDone,
 		quickRunnerOpen,
 		vaultModalMode,
@@ -124282,63 +124578,118 @@ function AppShell() {
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: () => handleSelectSessionMode("normal"),
-					className: "w-full text-left p-4 border border-slate-200 hover:border-slate-400 rounded-xl bg-white hover:bg-slate-50 transition-colors flex items-start gap-3.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "w-5 h-5" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-0.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => handleSelectSessionMode("normal"),
+						className: "w-full text-left p-4 border border-slate-200 hover:border-slate-400 rounded-xl bg-white hover:bg-slate-50 transition-colors flex items-start gap-3.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-sm font-semibold text-slate-900",
-							children: "Enter Normal Mode"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-xs text-slate-500",
-							children: "View the store exactly as public visitors see it, with all admin controls hidden."
+							className: "w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "w-5 h-5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900",
+								children: "Enter Normal Mode"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-xs text-slate-500",
+								children: "View the store exactly as public visitors see it, with all admin controls hidden."
+							})]
 						})]
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: () => handleSelectSessionMode("admin"),
-					className: "w-full text-left p-4 border border-emerald-200 hover:border-emerald-500 rounded-xl bg-emerald-50/50 hover:bg-emerald-50 transition-colors flex items-start gap-3.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shield, { className: "w-5 h-5" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-0.5",
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => handleSelectSessionMode("admin"),
+						className: "w-full text-left p-4 border border-emerald-200 hover:border-emerald-500 rounded-xl bg-emerald-50/50 hover:bg-emerald-50 transition-colors flex items-start gap-3.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-sm font-semibold text-slate-900",
-							children: "Enter Admin Mode"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-xs text-slate-600",
-							children: "Manage apps, maintenance mode, push updates & alerts, users, and reviews."
+							className: "w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shield, { className: "w-5 h-5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-slate-900",
+								children: "Enter Admin Mode"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-xs text-slate-600",
+								children: "Manage apps, maintenance mode, push updates & alerts, users, and reviews."
+							})]
 						})]
-					})]
-				})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => {
+							setShowModeChooser(false);
+							setStandaloneManagerMode(true);
+						},
+						className: "w-full text-left p-4 border border-slate-200 hover:border-emerald-600 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-start gap-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, { className: "w-5 h-5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-sm font-semibold text-white",
+								children: "Open JK Manager (Firestore App)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-xs text-slate-300",
+								children: "Browse & edit any Firestore collection/document easily or build the separate Manager APK."
+							})]
+						})]
+					})
+				]
 			})]
 		})
 	}) : null;
-	if (deviceSecurity.blocked) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DeviceSecurityOverlay, {
+	if (!standaloneManagerMode && deviceSecurity.blocked) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DeviceSecurityOverlay, {
 		storeName: storeConfig.storeName,
 		status: deviceSecurity,
 		onRecheck: recheckDeviceSecurity
 	});
 	if (!isOnline) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineOverlay, {
-		storeName: storeConfig.storeName,
+		storeName: standaloneManagerMode ? "JK Manager" : storeConfig.storeName,
 		onRetry: checkConnectivityNow
-	});
-	if (!onboardingDone) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OnboardingTourModal, {
-		storeName: storeConfig.storeName,
-		onComplete: () => setOnboardingDone(true)
 	});
 	if (!authReady || !launchSplashDone) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandedSplashScreen, {
 		active: true,
-		storeName: storeConfig.storeName,
+		storeName: standaloneManagerMode ? "JK Manager" : storeConfig.storeName,
 		appVersion: installedStoreVersion.version,
 		buildCode: installedStoreVersion.versionCode,
-		statusText: "Preparing your verified store…"
+		statusText: standaloneManagerMode ? "Connecting to Firestore Manager Studio…" : "Preparing your verified store…"
+	});
+	if (standaloneManagerMode) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.Suspense, {
+		fallback: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-9 h-9 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" })
+		}),
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LazyFirestoreManagerApp, {
+			user,
+			isAdmin: isVerifiedAdmin,
+			storeConfig: effectiveStoreConfig,
+			isStandaloneApk: nativeApp && launchedFromManagerApk,
+			initialTab: managerInitialTab,
+			activeApkDownload: activeDownload,
+			onCancelApkDownload: () => {
+				cancelNativeApkDownload();
+				setActiveDownload(null);
+			},
+			onRegisterBackHandler: registerSubBackHandler,
+			onNotify: (message, tone = "success") => setToast({
+				message,
+				tone
+			}),
+			onSignOut: () => void handleSignOut(),
+			onOpenStorefront: nativeApp && launchedFromManagerApk ? void 0 : () => {
+				setStandaloneManagerMode(false);
+				setShowModeChooser(false);
+			}
+		})
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppAlertPopup, {
+		alert: toast,
+		onClose: () => setToast(null)
+	})] });
+	if (!onboardingDone) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OnboardingTourModal, {
+		storeName: storeConfig.storeName,
+		onComplete: () => setOnboardingDone(true)
 	});
 	const maintenanceWindowExpired = Boolean(effectiveStoreConfig.maintenanceAutoRestore && effectiveStoreConfig.maintenanceEndIso && Number.isFinite(Date.parse(effectiveStoreConfig.maintenanceEndIso)) && Date.now() >= Date.parse(effectiveStoreConfig.maintenanceEndIso));
 	if (effectiveStoreConfig.maintenanceEnabled && !isActiveAdminMode && !maintenanceAutoRestored && !maintenanceWindowExpired) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
@@ -124533,6 +124884,10 @@ function AppShell() {
 				notifications,
 				storeConfig: effectiveStoreConfig,
 				onExitAdminMode: () => handleSelectSessionMode("normal"),
+				onOpenFirestoreManager: () => {
+					setShowModeChooser(false);
+					setStandaloneManagerMode(true);
+				},
 				onStartPreviewMode: (mode) => {
 					setAdminPreviewMode(mode);
 					if (mode === "kids") updateProPrefs((p) => ({
@@ -125490,4 +125845,4 @@ function App() {
 }
 // src/main.tsx
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));
-export { toggleStoreReleasePublished as $, Shield as $t, createPushNotification as A, ChevronUp as An, formatTimestamp as At, isPrivateAiStudioDevUrl as B, require_jsx_runtime as Bn, Wrench as Bt, sendAdminGuestTicketReply as C, Database as Cn, subscribeToSecurityAlerts as Ct, computeMaintenanceMetrics as D, CircleX as Dn, formatDateTimeIST as Dt, MaintenanceView as E, Clock as En, formatBytes as Et, deleteUserReview as F, Bot as Fn, parseApkIdentity as Ft, saveStoreConfig as G, TriangleAlert as Gt, pushAppVersionUpdate as H, require_react as Hn, Users as Ht, fetchAppReviews as I, Bell as In, isNativeAndroidApk as It, subscribeToAllUsers as J, ThumbsUp as Jt, setAdminServerUrl as K, Trash2 as Kt, fetchGitHubReleases as L, ArrowLeft as Ln, startNativeApkDownload as Lt, deleteAppListing as M, ChevronDown as Mn, isAdminEmail as Mt, deletePushNotification as N, Check as Nn, isNotificationExpired24h as Nt, browseGitHubRepo as O, CirclePause as On, formatDownloads as Ot, deleteStoreRelease as P, CheckCheck as Pn, normalizeGitHubUrl as Pt, toggleReviewVisibility as Q, Smartphone as Qt, fetchGitHubServerStatus as R, Activity as Rn, triggerNativeHaptic as Rt, pingAdminPresence as S, Download as Sn, subscribeToAllDeviceSessions as St, usePreferences as T, Copy as Tn, APP_CATEGORIES as Tt, repushNotification as U, __toESM as Un, UserCheck as Ut, parseApiJson as V, require_react_dom as Vn, Vote as Vt, resolveApiUrl as W, Upload as Wt, syncReleaseDocsToGitHub as X, Star as Xt, syncGitHubReadme as Y, Store as Yt, toggleNotificationActive as Z, Sparkles as Zt, LanguageSwitcher3D as _, LoaderCircle as _n, banUserEverywhere as _t, sendSupportMessage as a, Rocket as an, adminPostPro as at, deleteAdminGuestTicket as b, Globe as bn, revokeDeviceSession as bt, adminUpdateCommunityRequest as c, Plus as cn, addUpcomingDrop as ct, fetchCommunityRequests as d, OctagonAlert as dn, removeUpcomingDrop as dt, ShieldCheck as en, updateAppListing as et, DEFAULT_COMPLIANCE_POLICY as f, MessageSquare as fn, setAdminReviewReply as ft, saveAdminCompliancePolicy as g, LogOut as gn, useStoreExtras as gt, fetchAdminComplianceDashboard as h, Mail as hn, upsertCuratedCollection as ht, adminUpdateSupportTicket as i, RotateCcw as in, uploadFileToGitHub as it, createStoreRelease as j, ChevronRight as jn, getAverageRating as jt, createAppListing as k, CircleCheck as kn, formatNotificationRemaining24h as kt, checkMirrorUrlsHealth as l, Pencil as ln, deleteCuratedCollection as lt, adminReopenComplianceAccount as m, Megaphone as mn, updateScheduledBroadcastStatus as mt, REAL_CATEGORY_APPS as n, Send as nn, updateStoreRelease as nt, subscribeToAllTickets as o, Reply as on, fetchAdminProOverview as ot, adminIssueComplianceWarning as p, MessageSquarePlus as pn, updateAppControl as pt, setUserDisabledStatus as q, Ticket as qt, adminDeleteSupportTicket as r, Search as rn, uploadBinaryToGitHubRelease as rt, subscribeToTicketMessages as s, RefreshCw as sn, addScheduledBroadcast as st, JkAiCopilot as t, ShieldAlert as tn, updatePushNotification as tt, dispatchBackgroundPushFeed as u, Package as un, deleteScheduledBroadcast as ut, ThemeToggle3D as v, Layers$1 as vn, resolveSecurityAlert as vt, updateAdminGuestTicket as w, Crown as wn, unbanUserAccount as wt, fetchAdminGuestTickets as x, Flame as xn, subscribeToAllActivityLogs as xt, AppIcon as y, Headphones as yn, revokeAllUserSessions as yt, getAdminServerUrl as z, createLucideIcon as zn, X$1 as zt };
+export { toggleStoreReleasePublished as $, Copy as $n, updateDoc as $t, createPushNotification as A, RefreshCw as An, formatTimestamp as At, isPrivateAiStudioDevUrl as B, LogOut as Bn, signInWithEmail as Bt, sendAdminGuestTicketReply as C, ShieldAlert as Cn, subscribeToSecurityAlerts as Ct, computeMaintenanceMetrics as D, RotateCcw as Dn, formatDateTimeIST as Dt, MaintenanceView as E, Search as En, formatBytes as Et, deleteUserReview as F, OctagonAlert as Fn, parseApkIdentity as Ft, saveStoreConfig as G, Headphones as Gn, getCountFromServer as Gt, pushAppVersionUpdate as H, LoaderCircle as Hn, startNativeApkDownload as Ht, fetchAppReviews as I, MessageSquare as In, db as It, subscribeToAllUsers as J, Flame as Jn, limit as Jt, setAdminServerUrl as K, Globe as Kn, getDoc as Kt, fetchGitHubReleases as L, MessageSquarePlus as Ln, isNativeAndroidApk as Lt, deleteAppListing as M, Play as Mn, isAdminEmail as Mt, deletePushNotification as N, Pencil as Nn, isNotificationExpired24h as Nt, browseGitHubRepo as O, Rocket as On, formatDownloads as Ot, deleteStoreRelease as P, Package as Pn, normalizeGitHubUrl as Pt, toggleReviewVisibility as Q, Crown as Qn, startAfter as Qt, fetchGitHubServerStatus as R, Megaphone as Rn, resetPasswordByEmail as Rt, pingAdminPresence as S, ShieldCheck as Sn, subscribeToAllDeviceSessions as St, usePreferences as T, Send as Tn, APP_CATEGORIES as Tt, repushNotification as U, Layers$1 as Un, triggerNativeHaptic as Ut, parseApiJson as V, Lock as Vn, signInWithGoogle as Vt, resolveApiUrl as W, KeyRound as Wn, deleteDoc as Wt, syncReleaseDocsToGitHub as X, Download as Xn, query as Xt, syncGitHubReadme as Y, ExternalLink as Yn, orderBy as Yt, toggleNotificationActive as Z, Database as Zn, setDoc as Zt, LanguageSwitcher3D as _, Store as _n, __toESM as _r, banUserEverywhere as _t, sendSupportMessage as a, deleteField as an, ChevronRight as ar, adminPostPro as at, deleteAdminGuestTicket as b, Smartphone as bn, revokeDeviceSession as bt, adminUpdateCommunityRequest as c, Wrench as cn, CheckCheck as cr, addUpcomingDrop as ct, fetchCommunityRequests as d, UserCheck as dn, ArrowLeft as dr, removeUpcomingDrop as dt, where as en, Clock as er, updateAppListing as et, DEFAULT_COMPLIANCE_POLICY as f, Upload as fn, Activity as fr, setAdminReviewReply as ft, saveAdminCompliancePolicy as g, ThumbsUp as gn, require_react as gr, useStoreExtras as gt, fetchAdminComplianceDashboard as h, Ticket as hn, require_react_dom as hr, upsertCuratedCollection as ht, adminUpdateSupportTicket as i, collection as in, ChevronUp as ir, uploadFileToGitHub as it, createStoreRelease as j, Plus as jn, getAverageRating as jt, createAppListing as k, Reply as kn, formatNotificationRemaining24h as kt, checkMirrorUrlsHealth as l, Vote as ln, Bot as lr, deleteCuratedCollection as lt, adminReopenComplianceAccount as m, Trash2 as mn, require_jsx_runtime as mr, updateScheduledBroadcastStatus as mt, REAL_CATEGORY_APPS as n, Timestamp as nn, CirclePause as nr, updateStoreRelease as nt, subscribeToAllTickets as o, serverTimestamp as on, ChevronDown as or, fetchAdminProOverview as ot, adminIssueComplianceWarning as p, TriangleAlert as pn, createLucideIcon as pr, updateAppControl as pt, setUserDisabledStatus as q, FolderOpen as qn, getDocs as qt, adminDeleteSupportTicket as r, Ye as rn, CircleCheck as rr, uploadBinaryToGitHubRelease as rt, subscribeToTicketMessages as s, X$1 as sn, Check as sr, addScheduledBroadcast as st, JkAiCopilot as t, writeBatch as tn, CircleX as tr, updatePushNotification as tt, dispatchBackgroundPushFeed as u, Users as un, Bell as ur, deleteScheduledBroadcast as ut, ThemeToggle3D as v, Star as vn, resolveSecurityAlert as vt, updateAdminGuestTicket as w, Share2 as wn, unbanUserAccount as wt, fetchAdminGuestTickets as x, Shield as xn, subscribeToAllActivityLogs as xt, AppIcon as y, Sparkles as yn, revokeAllUserSessions as yt, getAdminServerUrl as z, Mail as zn, shareNativeText as zt };

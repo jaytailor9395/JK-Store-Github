@@ -1,4 +1,5 @@
-import { $ as toggleStoreReleasePublished, $t as Shield, A as createPushNotification, An as ChevronUp, At as formatTimestamp, B as isPrivateAiStudioDevUrl, Bn as require_jsx_runtime, Bt as Wrench, C as sendAdminGuestTicketReply, Cn as Database, Ct as subscribeToSecurityAlerts, D as computeMaintenanceMetrics, Dn as CircleX, Dt as formatDateTimeIST, E as MaintenanceView, En as Clock, Et as formatBytes, F as deleteUserReview, Fn as Bot, Ft as parseApkIdentity, G as saveStoreConfig, Gt as TriangleAlert, H as pushAppVersionUpdate, Hn as require_react, Ht as Users, I as fetchAppReviews, In as Bell, It as isNativeAndroidApk, J as subscribeToAllUsers, Jt as ThumbsUp, K as setAdminServerUrl, Kt as Trash2, L as fetchGitHubReleases, Ln as ArrowLeft, Lt as startNativeApkDownload, M as deleteAppListing, Mn as ChevronDown, Mt as isAdminEmail, N as deletePushNotification, Nn as Check, Nt as isNotificationExpired24h, O as browseGitHubRepo, On as CirclePause, Ot as formatDownloads, P as deleteStoreRelease, Pn as CheckCheck, Pt as normalizeGitHubUrl, Q as toggleReviewVisibility, Qt as Smartphone, R as fetchGitHubServerStatus, Rn as Activity, Rt as triggerNativeHaptic, S as pingAdminPresence, Sn as Download, St as subscribeToAllDeviceSessions, T as usePreferences, Tn as Copy, Tt as APP_CATEGORIES, U as repushNotification, Un as __toESM, Ut as UserCheck, V as parseApiJson, Vn as require_react_dom, Vt as Vote, W as resolveApiUrl, Wt as Upload, X as syncReleaseDocsToGitHub, Xt as Star, Y as syncGitHubReadme, Yt as Store, Z as toggleNotificationActive, Zt as Sparkles, _ as LanguageSwitcher3D, _n as LoaderCircle, _t as banUserEverywhere, a as sendSupportMessage, an as Rocket, at as adminPostPro, b as deleteAdminGuestTicket, bn as Globe, bt as revokeDeviceSession, c as adminUpdateCommunityRequest, cn as Plus, ct as addUpcomingDrop, d as fetchCommunityRequests, dn as OctagonAlert, dt as removeUpcomingDrop, en as ShieldCheck, et as updateAppListing, f as DEFAULT_COMPLIANCE_POLICY, fn as MessageSquare, ft as setAdminReviewReply, g as saveAdminCompliancePolicy, gn as LogOut, gt as useStoreExtras, h as fetchAdminComplianceDashboard, hn as Mail, ht as upsertCuratedCollection, i as adminUpdateSupportTicket, in as RotateCcw, it as uploadFileToGitHub, j as createStoreRelease, jn as ChevronRight, jt as getAverageRating, k as createAppListing, kn as CircleCheck, kt as formatNotificationRemaining24h, l as checkMirrorUrlsHealth, ln as Pencil, lt as deleteCuratedCollection, m as adminReopenComplianceAccount, mn as Megaphone, mt as updateScheduledBroadcastStatus, n as REAL_CATEGORY_APPS, nn as Send, nt as updateStoreRelease, o as subscribeToAllTickets, on as Reply, ot as fetchAdminProOverview, p as adminIssueComplianceWarning, pn as MessageSquarePlus, pt as updateAppControl, q as setUserDisabledStatus, qt as Ticket, r as adminDeleteSupportTicket, rn as Search, rt as uploadBinaryToGitHubRelease, s as subscribeToTicketMessages, sn as RefreshCw, st as addScheduledBroadcast, t as JkAiCopilot, tn as ShieldAlert, tt as updatePushNotification, u as dispatchBackgroundPushFeed, un as Package, ut as deleteScheduledBroadcast, v as ThemeToggle3D, vn as Layers, vt as resolveSecurityAlert, w as updateAdminGuestTicket, wn as Crown, wt as unbanUserAccount, x as fetchAdminGuestTickets, xn as Flame, xt as subscribeToAllActivityLogs, y as AppIcon, yn as Headphones, yt as revokeAllUserSessions, z as getAdminServerUrl, zn as createLucideIcon, zt as X } from "./index-BgWGviq-.js";
+import { $ as toggleStoreReleasePublished, $n as Copy, A as createPushNotification, An as RefreshCw, At as formatTimestamp, B as isPrivateAiStudioDevUrl, Bn as LogOut, C as sendAdminGuestTicketReply, Cn as ShieldAlert, Ct as subscribeToSecurityAlerts, D as computeMaintenanceMetrics, Dn as RotateCcw, Dt as formatDateTimeIST, E as MaintenanceView, En as Search, Et as formatBytes, F as deleteUserReview, Fn as OctagonAlert, Ft as parseApkIdentity, G as saveStoreConfig, Gn as Headphones, H as pushAppVersionUpdate, Hn as LoaderCircle, Ht as startNativeApkDownload, I as fetchAppReviews, In as MessageSquare, J as subscribeToAllUsers, Jn as Flame, K as setAdminServerUrl, Kn as Globe, L as fetchGitHubReleases, Ln as MessageSquarePlus, Lt as isNativeAndroidApk, M as deleteAppListing, Mt as isAdminEmail, N as deletePushNotification, Nn as Pencil, Nt as isNotificationExpired24h, O as browseGitHubRepo, On as Rocket, Ot as formatDownloads, P as deleteStoreRelease, Pn as Package, Pt as normalizeGitHubUrl, Q as toggleReviewVisibility, Qn as Crown, R as fetchGitHubServerStatus, Rn as Megaphone, S as pingAdminPresence, Sn as ShieldCheck, St as subscribeToAllDeviceSessions, T as usePreferences, Tn as Send, Tt as APP_CATEGORIES, U as repushNotification, Un as Layers, Ut as triggerNativeHaptic, V as parseApiJson, W as resolveApiUrl, X as syncReleaseDocsToGitHub, Xn as Download, Y as syncGitHubReadme, Z as toggleNotificationActive, Zn as Database, _ as LanguageSwitcher3D, _n as Store, _r as __toESM, _t as banUserEverywhere, a as sendSupportMessage, ar as ChevronRight, at as adminPostPro, b as deleteAdminGuestTicket, bn as Smartphone, bt as revokeDeviceSession, c as adminUpdateCommunityRequest, cn as Wrench, cr as CheckCheck, ct as addUpcomingDrop, d as fetchCommunityRequests, dn as UserCheck, dr as ArrowLeft, dt as removeUpcomingDrop, er as Clock, et as updateAppListing, f as DEFAULT_COMPLIANCE_POLICY, fn as Upload, fr as Activity, ft as setAdminReviewReply, g as saveAdminCompliancePolicy, gn as ThumbsUp, gr as require_react, gt as useStoreExtras, h as fetchAdminComplianceDashboard, hn as Ticket, hr as require_react_dom, ht as upsertCuratedCollection, i as adminUpdateSupportTicket, ir as ChevronUp, it as uploadFileToGitHub, j as createStoreRelease, jn as Plus, jt as getAverageRating, k as createAppListing, kn as Reply, kt as formatNotificationRemaining24h, l as checkMirrorUrlsHealth, ln as Vote, lr as Bot, lt as deleteCuratedCollection, m as adminReopenComplianceAccount, mn as Trash2, mr as require_jsx_runtime, mt as updateScheduledBroadcastStatus, n as REAL_CATEGORY_APPS, nr as CirclePause, nt as updateStoreRelease, o as subscribeToAllTickets, or as ChevronDown, ot as fetchAdminProOverview, p as adminIssueComplianceWarning, pn as TriangleAlert, pr as createLucideIcon, pt as updateAppControl, q as setUserDisabledStatus, r as adminDeleteSupportTicket, rr as CircleCheck, rt as uploadBinaryToGitHubRelease, s as subscribeToTicketMessages, sn as X, sr as Check, st as addScheduledBroadcast, t as JkAiCopilot, tr as CircleX, tt as updatePushNotification, u as dispatchBackgroundPushFeed, un as Users, ur as Bell, ut as deleteScheduledBroadcast, v as ThemeToggle3D, vn as Star, vt as resolveSecurityAlert, w as updateAdminGuestTicket, wt as unbanUserAccount, x as fetchAdminGuestTickets, xn as Shield, xt as subscribeToAllActivityLogs, y as AppIcon, yn as Sparkles, yt as revokeAllUserSessions, z as getAdminServerUrl, zn as Mail } from "./index-DkGK6EdU.js";
+import { i as FileCode2, n as SlidersVertical, r as Save, t as UserX } from "./user-x-DOoVbWPI.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -178,30 +179,6 @@ var Eye = createLucideIcon("eye", [["path", {
 	r: "3",
 	key: "1v7zrd"
 }]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var FileCode2 = createLucideIcon("file-code-2", [
-	["path", {
-		d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4",
-		key: "1pf5j1"
-	}],
-	["path", {
-		d: "M14 2v4a2 2 0 0 0 2 2h4",
-		key: "tnqrlb"
-	}],
-	["path", {
-		d: "m5 12-3 3 3 3",
-		key: "oke12k"
-	}],
-	["path", {
-		d: "m9 18 3-3-3-3",
-		key: "112psh"
-	}]
-]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -487,70 +464,6 @@ var Monitor = createLucideIcon("monitor", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Save = createLucideIcon("save", [
-	["path", {
-		d: "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
-		key: "1c8476"
-	}],
-	["path", {
-		d: "M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7",
-		key: "1ydtos"
-	}],
-	["path", {
-		d: "M7 3v4a1 1 0 0 0 1 1h7",
-		key: "t51u73"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var SlidersVertical = createLucideIcon("sliders-vertical", [
-	["path", {
-		d: "M10 8h4",
-		key: "1sr2af"
-	}],
-	["path", {
-		d: "M12 21v-9",
-		key: "17s77i"
-	}],
-	["path", {
-		d: "M12 8V3",
-		key: "13r4qs"
-	}],
-	["path", {
-		d: "M17 16h4",
-		key: "h1uq16"
-	}],
-	["path", {
-		d: "M19 12V3",
-		key: "o1uvq1"
-	}],
-	["path", {
-		d: "M19 21v-5",
-		key: "qua636"
-	}],
-	["path", {
-		d: "M3 14h4",
-		key: "bcjad9"
-	}],
-	["path", {
-		d: "M5 10V3",
-		key: "cb8scm"
-	}],
-	["path", {
-		d: "M5 21v-7",
-		key: "1w1uti"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Terminal = createLucideIcon("terminal", [["path", {
 	d: "M12 19h8",
 	key: "baeox8"
@@ -571,38 +484,6 @@ var TrendingUp = createLucideIcon("trending-up", [["path", {
 	d: "m22 7-8.5 8.5-5-5L2 17",
 	key: "1t1m79"
 }]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserX = createLucideIcon("user-x", [
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}],
-	["line", {
-		x1: "17",
-		x2: "22",
-		y1: "8",
-		y2: "13",
-		key: "3nzzx3"
-	}],
-	["line", {
-		x1: "22",
-		x2: "17",
-		y1: "8",
-		y2: "13",
-		key: "1swrse"
-	}]
-]);
 // src/components/GitHubAssetPickerModal.tsx
 var import_react_dom = require_react_dom();
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -6794,7 +6675,7 @@ function emptyAppForm(defaultRepo) {
 		published: true
 	};
 }
-function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, storeConfig, onExitAdminMode, onStartPreviewMode, onRefreshBootstrap, onSignOut, onRefreshAll, onNotify, onRegisterBackHandler, onPreviewTopNotification }) {
+function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, storeConfig, onExitAdminMode, onOpenFirestoreManager, onStartPreviewMode, onRefreshBootstrap, onSignOut, onRefreshAll, onNotify, onRegisterBackHandler, onPreviewTopNotification }) {
 	const { lang, setLang, theme, toggleTheme, t } = usePreferences();
 	const extras = useStoreExtras();
 	const [activeTab, setActiveTab] = (0, import_react.useState)("overview");
@@ -8371,6 +8252,19 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 									children: "Admin AI"
 								})]
 							}),
+							onOpenFirestoreManager && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									triggerNativeHaptic();
+									onOpenFirestoreManager();
+								},
+								title: "Open Standalone JK Manager (Firestore App + Separate APK)",
+								className: "inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-xs font-bold rounded-xl border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 transition-colors whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "hidden sm:inline",
+									children: "Firestore App"
+								})]
+							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => selectAdminTab("updater"),
@@ -8573,11 +8467,22 @@ function AdminPanelView({ user, isAdmin, apps, storeReleases, notifications, sto
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "text-sm text-slate-500 mt-0.5",
 											children: "Manage free apps, GitHub-hosted binaries, and store updates."
-										})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: openNewAppEditor,
-											className: "inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-colors whitespace-nowrap shrink-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), "Upload New App"]
+										})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center gap-2.5 shrink-0",
+											children: [onOpenFirestoreManager && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => {
+													triggerNativeHaptic();
+													onOpenFirestoreManager();
+												},
+												className: "inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl transition-colors whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, { className: "w-4 h-4 text-emerald-700" }), "Firestore Studio & Manager APK"]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: openNewAppEditor,
+												className: "inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-colors whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), "Upload New App"]
+											})]
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdminExecutiveStrip, {

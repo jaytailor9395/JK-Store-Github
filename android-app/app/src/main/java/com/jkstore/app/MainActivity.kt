@@ -95,7 +95,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val LOCAL_APP_HOST = "appassets.androidplatform.net"
-        private const val LOCAL_APP_URL = "https://appassets.androidplatform.net/index.html"
+        private const val LOCAL_APP_URL = "https://appassets.androidplatform.net/index.html?app=manager"
+        private const val IS_MANAGER_FLAVOR = true
         private const val EXPECTED_SIGNING_SHA1 = "7578393fef03a61e20e3f11011b7367cdbb27c85"
         const val CHANNEL_ALERTS = "jk_store_alerts"
         const val CHANNEL_UPDATES = "jk_store_updates"
@@ -412,15 +413,17 @@ class MainActivity : AppCompatActivity() {
         val vpn = isVpnActive()
         val dev = isDeveloperModeEnabled()
         val rooted = isDeviceRooted()
+        val blocked = if (IS_MANAGER_FLAVOR) false else (vpn || dev || rooted)
         return JSONObject().apply {
             put("vpnActive", vpn)
             put("developerMode", dev)
             put("rooted", rooted)
-            put("blocked", vpn || dev || rooted)
+            put("blocked", blocked)
         }.toString()
     }
 
     private fun isDeviceSecurityBlocked(): Boolean {
+        if (IS_MANAGER_FLAVOR) return false
         return isVpnActive() || isDeveloperModeEnabled() || isDeviceRooted()
     }
 
@@ -1389,8 +1392,9 @@ class MainActivity : AppCompatActivity() {
         offlineContainer = findViewById(R.id.offlineContainer)
         retryButton = findViewById(R.id.retryButton)
 
-        // Default-LOCKED: Block screenshots, screen recorders, and third-party sticky overlays for non-admin users
-        applyScreenAndOverlayProtection(false)
+        // Default-LOCKED for store users; Manager APK permits admin screenshots by default
+        screenProtectionExempt = IS_MANAGER_FLAVOR
+        applyScreenAndOverlayProtection(screenProtectionExempt)
 
         // Zero-flicker cold-launch dark/light surface alignment
         val savedDark = try {
