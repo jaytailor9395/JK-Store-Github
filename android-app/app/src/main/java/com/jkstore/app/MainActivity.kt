@@ -44,6 +44,7 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -1402,9 +1403,33 @@ class MainActivity : AppCompatActivity() {
             rootContainer.setBackgroundColor(darkBg)
             splashOverlay.setBackgroundColor(darkBg)
             webView.setBackgroundColor(darkBg)
+            findViewById<TextView?>(R.id.splashTitleText)?.setTextColor(Color.WHITE)
+            findViewById<TextView?>(R.id.splashVersionText)?.setTextColor(Color.parseColor("#CBD5E1"))
+            findViewById<TextView?>(R.id.splashMadeInIndiaTitle)?.setTextColor(Color.WHITE)
+            findViewById<TextView?>(R.id.splashMadeInIndiaSub)?.setTextColor(Color.parseColor("#94A3B8"))
             val controller = WindowInsetsControllerCompat(window, window.decorView)
             controller.isAppearanceLightStatusBars = false
             controller.isAppearanceLightNavigationBars = false
+        }
+
+        // Show live installed app version below App Name + smooth 3D physics tilt on Made in India badge
+        findViewById<TextView?>(R.id.splashVersionText)?.text =
+            "Version v${BuildConfig.VERSION_NAME} · Build ${BuildConfig.VERSION_CODE}"
+        findViewById<View?>(R.id.splashMadeInIndiaCard)?.let { badge ->
+            val density = resources.displayMetrics.density
+            badge.cameraDistance = 6000f * density
+            android.animation.ObjectAnimator.ofFloat(badge, "rotationY", -6f, 6f, -6f).apply {
+                duration = 3200L
+                repeatCount = android.animation.ValueAnimator.INFINITE
+                interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+                start()
+            }
+            android.animation.ObjectAnimator.ofFloat(badge, "translationY", 0f, -6f * density, 0f).apply {
+                duration = 2800L
+                repeatCount = android.animation.ValueAnimator.INFINITE
+                interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+                start()
+            }
         }
 
         applyResponsiveSystemInsets()
@@ -2221,7 +2246,7 @@ class MainActivity : AppCompatActivity() {
             }
             val rawName = guessed
                 .replace(Regex("[^a-zA-Z0-9._-]"), "_")
-                .replace(Regex("\.{2,}"), ".")
+                .replace(Regex("[.]{2,}"), ".")
                 .trimStart('.')
                 .ifBlank { "jk_store_download.apk" }
             val isApk = rawName.endsWith(".apk", ignoreCase = true) ||
@@ -2284,7 +2309,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun installDownloadedApk(fileName: String) {
         val downloadsDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
-        val safeName = fileName.replace(Regex("[^a-zA-Z0-9._-]"), "_").replace(Regex("\.{2,}"), ".").trimStart('.')
+        val safeName = fileName.replace(Regex("[^a-zA-Z0-9._-]"), "_").replace(Regex("[.]{2,}"), ".").trimStart('.')
         if (safeName.isBlank()) return
         val target = File(downloadsDir, safeName)
         val baseCanonical = downloadsDir.canonicalPath + File.separator
